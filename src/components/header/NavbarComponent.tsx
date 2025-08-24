@@ -75,7 +75,6 @@ export default function NavbarComponent() {
               </Link>
             ))}
           </div>
-
           {/* Desktop Right Section */}
           <div className="hidden md:flex items-center space-x-4">
             {/* Dark / Light Toggle */}

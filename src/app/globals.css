@@ -1,7 +1,7 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
-@import "tw-animate-css";
+@import 'tw-animate-css';
 
 /* Base font family */
 @layer base {
@@ -13,25 +13,27 @@
 /* Custom color variables */
 @layer base {
   :root {
-    --primary: #1E2A38;
-    --secondary: #2563EB;
-    --accent: #F59E0B;
-    --hover: #D97706;
-    --light-bg: #F3F4F6;
-    --dark-bg: #0F172A;
-    --card-bg: #FFFFFF;
-    --light-text: #1E2A38;
-    --dark-text: #FFFFFF;
-    --discription-color: #4B4B4B;
+    --primary: #1e2a38;
+    --secondary: #2563eb;
+    --secondary-hover: #1e40af;
+    --accent: #f59e0b;
+    --hover: #d97706;
+    --light-bg: #f3f4f6;
+    --dark-bg: #0f172a;
+    --card-bg: #ffffff;
+    --light-text: #1e2a38;
+    --dark-text: #ffffff;
+    --text-color: #1e2a38;
+    --discription-color: #4b4b4b;
   }
 
   /* Dark mode variables */
   @media (prefers-color-scheme: dark) {
     :root {
-      --light-bg: #0F172A;
-      --dark-bg: #F3F4F6;
-      --card-bg: #1E2A38;
-      --text-color: #FFFFFF;
+      --light-bg: #0f172a;
+      --dark-bg: #f3f4f6;
+      --card-bg: #1e2a38;
+      --text-color: #ffffff;
     }
   }
 }
