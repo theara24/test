@@ -16,9 +16,9 @@ const ContactFooter: FC<ContactFooterProps> = ({
   line = '/images/line-56.svg',
 }) => {
   return (
-    <footer className="w-full bg-gray-900 text-gray-400">
+    <footer className="w-full bg-[var(--primary)] text-gray-400">
       {/* CTA Section */}
-      <div className="relative -top-16 w-[95%] max-w-6xl bg-[var(--accent)] rounded-xl py-12 px-6 text-center shadow-lg mx-auto">
+      <div className="relative -top-30 w-[95%] max-w-6xl bg-[var(--accent)] rounded-xl py-12 px-6 text-center shadow-lg mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-white">
           Ready to Get Started?
         </h2>

@@ -2,10 +2,12 @@
 
 import ContactFooter from '@/components/footer/Footer';
 import NavbarComponent from '@/components/header/NavbarComponent';
+import StickyBanner from '@/components/header/StickyBanner';
 
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
+      <StickyBanner />
       {/* Header/Navbar */}
       <NavbarComponent />
 

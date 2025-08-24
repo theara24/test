@@ -44,8 +44,8 @@ export default function NavbarComponent() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 border-b shadow-md 
-              bg-[var(--navbar-bg)] transition-colors duration-300`}
+      className={`fixed top-12 left-0 py-2 w-full z-40 border-b shadow-md 
+               bg-gray-50 dark:bg-gray-900 transition-colors duration-300`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
@@ -68,7 +68,7 @@ export default function NavbarComponent() {
                 className={`transition ${
                   pathname === item.path
                     ? 'text-[var(--accent)] font-semibold' // Active page stays accent
-                    : 'text-[var(--light-text)] dark:text-[var(--dark-text)] hover:text-[var(--accent)]'
+                    : 'text-gray-900 dark:text-gray-50 hover:text-[var(--accent)]'
                 }`}
               >
                 {item.name}
@@ -83,9 +83,9 @@ export default function NavbarComponent() {
               className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition"
             >
               {isDarkMode ? (
-                <Sun className="h-5 w-5 text-yellow-300" />
+                <Sun className="h-5 w-5 text-blue-500" />
               ) : (
-                <Moon className="h-5 w-5 text-gray-700" />
+                <Moon className="h-5 w-5 text-blue-500" />
               )}
             </button>
 
@@ -94,15 +94,15 @@ export default function NavbarComponent() {
               onClick={toggleLanguage}
               className="flex items-center space-x-2 cursor-pointer"
             >
-              <span className="w-5 h-5">
+              <span className="w-[50px] h-[30px]">
                 <img
                   src={
                     language === 'en'
-                      ? 'https://flagcdn.com/w20/gb.png'
-                      : 'https://flagcdn.com/w20/kh.png'
+                      ? 'https://img.freepik.com/free-vector/illustration-uk-flag_53876-18166.jpg?semt=ais_hybrid&w=740&q=80'
+                      : 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_Cambodia.svg/960px-Flag_of_Cambodia.svg.png'
                   }
                   alt={language === 'en' ? 'UK Flag' : 'Cambodia Flag'}
-                  className="rounded-2"
+                  className="rounded-[8px] w-full h-full"
                 />
               </span>
               <span className="text-[var(--light-text)] dark:text-[var(--dark-text)] font-medium">
