@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { Mail, Phone } from 'lucide-react';
+import Link from "next/link";
+import { Mail, Phone } from "lucide-react";
 
 export default function StickyBanner() {
   return (
-    <div className="fixed top-0 left-0 w-full z-50 bg-[var(--card-bg)] text-white py-3 px-2">
+    <div className="fixed top-0 left-0 w-full z-50 bg-[#1e2a38] text-white py-3 px-2">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Left Section - Contact Information */}
         <div className="flex items-center space-x-6">
           {/* Email */}
           <div className="flex items-center space-x-2">
-            <Mail className="h-4 w-4 text-[var(--accent)]" />
+            <Mail className="h-4 w-4 text-accent" />
             <a
               href="mailto:docuhub@gmail.com"
-              className="text-sm hover:text-[var(--accent)] transition-colors"
+              className="text-sm hover:text-accent transition-colors"
             >
               docuhub@gmail.com
             </a>
@@ -22,10 +22,10 @@ export default function StickyBanner() {
 
           {/* Phone */}
           <div className="flex items-center space-x-2">
-            <Phone className="h-4 w-4 text-[var(--accent)]" />
+            <Phone className="h-4 w-4 text-accent" />
             <a
               href="tel:+85512312123"
-              className="text-sm hover:text-[var(--accent)] transition-colors"
+              className="text-sm hover:text-accent transition-colors"
             >
               +855-123-12123
             </a>

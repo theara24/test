@@ -1,12 +1,27 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
-@import 'tw-animate-css';
+/* Theme configuration */
+@theme {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-background: var(--light-bg);
+  --color-foreground: var(--text-color);
+  --color-card: var(--card-bg);
+  --color-muted: var(--discription-color);
+
+  /* Additional semantic colors */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+}
 
 /* Base font family */
 @layer base {
   html {
-    font-family: 'Poppins', Helvetica, sans-serif;
+    font-family: "Poppins", Helvetica, sans-serif;
   }
 }
 
@@ -27,122 +42,71 @@
     --discription-color: #4b4b4b;
   }
 
-  /* Dark mode variables */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --light-bg: #0f172a;
-      --dark-bg: #f3f4f6;
-      --card-bg: #1e2a38;
-      --text-color: #ffffff;
-    }
+  /* Dark mode variables - triggered by .dark class */
+  .dark {
+    --primary: #ffffff;
+    --light-bg: #0f172a;
+    --dark-bg: #f3f4f6;
+    --card-bg: #1e2a38;
+    --text-color: #ffffff;
+    --discription-color: #9ca3af;
   }
 }
 
 /* Apply background + text */
 @layer base {
   body {
-    @apply bg-[var(--light-bg)] text-[var(--text-color)] transition-colors duration-300;
-  }
-
-  .dark body {
-    @apply bg-[var(--dark-bg)] text-[var(--text-color)];
+    @apply bg-background text-foreground transition-colors duration-300;
   }
 }
 
-/* Text styles */
+/* Text styles using theme colors */
 @layer utilities {
   .text-hero-title {
-    @apply text-6xl leading-[120px] font-bold text-[var(--primary)];
+    @apply text-6xl leading-[120px] font-bold text-primary;
   }
   .text-hero-subtitle {
-    @apply text-2xl font-semibold text-[var(--secondary)];
+    @apply text-2xl font-semibold text-secondary;
   }
   .text-section-headings {
-    @apply text-4xl font-bold text-[var(--primary)];
+    @apply text-4xl font-bold text-primary;
   }
   .text-subheadings {
-    @apply text-xl font-semibold text-[var(--text-color)];
+    @apply text-xl font-semibold text-foreground;
   }
   .text-body-text {
-    @apply text-base font-normal text-[var(--text-color)];
+    @apply text-base font-normal text-foreground;
   }
   .text-small-text {
-    @apply text-sm font-normal text-[var(--text-color)];
+    @apply text-sm font-normal text-muted;
   }
   .text-buttons {
     @apply text-base font-medium text-white;
   }
   .text-navigation-links {
-    @apply text-sm font-medium text-[var(--secondary)];
+    @apply text-sm font-medium text-secondary;
   }
   .text-footer-links {
-    @apply text-sm font-normal text-[var(--text-color)];
+    @apply text-sm font-normal text-muted;
   }
   .text-quote {
-    @apply text-xl italic text-[var(--accent)];
+    @apply text-xl italic text-accent;
   }
   .text-descriptions {
-    @apply text-xl font-normal text-[var(--text-color)];
+    @apply text-xl font-normal text-muted;
   }
   .text-text-60 {
-    @apply text-6xl leading-[120px] font-bold text-[var(--primary)];
+    @apply text-6xl leading-[120px] font-bold text-primary;
   }
   .text-text-96 {
-    @apply text-8xl font-bold text-[var(--primary)];
-  }
-}
-
-/* Dark mode text styles */
-@layer utilities {
-  .dark .text-hero-title {
-    @apply text-white;
-  }
-  .dark .text-hero-subtitle {
-    @apply text-[var(--secondary)];
-  }
-  .dark .text-section-headings {
-    @apply text-white;
-  }
-  .dark .text-subheadings {
-    @apply text-gray-300;
-  }
-  .dark .text-body-text {
-    @apply text-gray-400;
-  }
-  .dark .text-small-text {
-    @apply text-gray-500;
-  }
-  .dark .text-buttons {
-    @apply text-white;
-  }
-  .dark .text-navigation-links {
-    @apply text-[var(--secondary)];
-  }
-  .dark .text-footer-links {
-    @apply text-gray-400;
-  }
-  .dark .text-quote {
-    @apply text-[var(--accent)];
-  }
-  .dark .text-descriptions {
-    @apply text-gray-400;
-  }
-  .dark .text-text-60 {
-    @apply text-white;
-  }
-  .dark .text-text-96 {
-    @apply text-white;
+    @apply text-8xl font-bold text-primary;
   }
 }
 
 /* Card styles */
 @layer components {
   .card {
-    @apply bg-[var(--card-bg)] p-6 rounded-lg shadow-md;
-  }
-
-  .dark .card {
-    @apply bg-[var(--card-bg)];
+    @apply bg-card p-6 rounded-lg shadow-md;
   }
 }
 

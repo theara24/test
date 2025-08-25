@@ -13,7 +13,7 @@ interface ContactFooterProps {
 const ContactFooter: FC<ContactFooterProps> = ({
 }) => {
   return (
-    <footer className="w-full bg-[var(--primary)] mt-40 text-gray-400">
+    <footer className="w-full bg-[#1e2a38] text-gray-400">
       {/* CTA Section */}
       <div className="relative -top-30 w-[95%] max-w-6xl bg-[var(--accent)] rounded-xl py-12 px-6 text-center shadow-lg mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-white">
