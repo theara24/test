@@ -145,3 +145,17 @@
     @apply bg-[var(--card-bg)];
   }
 }
+
+/* Carousel animations */
+@keyframes infinite-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 20s linear infinite;
+}
