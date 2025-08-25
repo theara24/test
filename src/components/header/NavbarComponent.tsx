@@ -1,51 +1,54 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { Button } from '../ui/button';
-import { Moon, Sun } from 'lucide-react';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Button } from "../ui/button";
+import { Moon, Sun } from "lucide-react";
 
 export default function NavbarComponent() {
   const pathname = usePathname();
   const [isDarkMode, setIsDarkMode] = useState(true);
-  const [language, setLanguage] = useState<'en' | 'kh'>('en'); // default EN
+  const [language, setLanguage] = useState<"en" | "kh">("en"); // default EN
 
-  // Detect system preference and set initial mode
+  // Initialize dark mode from localStorage or system preference
   useEffect(() => {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    setIsDarkMode(prefersDark.matches);
+    const savedDarkMode = localStorage.getItem("darkMode");
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
 
-    const handleChange = (e: MediaQueryListEvent) => {
-      setIsDarkMode(e.matches);
-    };
+    const initialDarkMode =
+      savedDarkMode !== null ? savedDarkMode === "true" : prefersDark;
 
-    prefersDark.addEventListener('change', handleChange);
-    return () => prefersDark.removeEventListener('change', handleChange);
+    setIsDarkMode(initialDarkMode);
+    document.documentElement.classList.toggle("dark", initialDarkMode);
   }, []);
 
   // Toggle dark/light mode manually
   const toggleDarkMode = () => {
-    setIsDarkMode(!isDarkMode);
-    document.documentElement.classList.toggle('dark', !isDarkMode);
+    const newDarkMode = !isDarkMode;
+    setIsDarkMode(newDarkMode);
+    document.documentElement.classList.toggle("dark", newDarkMode);
+    localStorage.setItem("darkMode", newDarkMode.toString());
   };
 
   // Toggle language manually
   const toggleLanguage = () => {
-    setLanguage(language === 'en' ? 'kh' : 'en');
+    setLanguage(language === "en" ? "kh" : "en");
   };
 
   const navLinks = [
-    { path: '/', name: language === 'en' ? 'Home' : 'ទំព័រដើម' },
-    { path: '/browse', name: language === 'en' ? 'Browse' : 'រកមើល' },
-    { path: '/about', name: language === 'en' ? 'About Us' : 'អំពី​ពួក​យើង' },
-    { path: '/contact', name: language === 'en' ? 'Contact Us' : 'ទំនាក់ទំនង' },
+    { path: "/", name: language === "en" ? "Home" : "ទំព័រដើម" },
+    { path: "/browse", name: language === "en" ? "Browse" : "រកមើល" },
+    { path: "/about", name: language === "en" ? "About Us" : "អំពី​ពួក​យើង" },
+    { path: "/contact", name: language === "en" ? "Contact Us" : "ទំនាក់ទំនង" },
   ];
 
   return (
     <nav
-      className={`fixed top-12 left-0 py-2 w-full z-40 border-b shadow-md 
-               bg-gray-50 dark:bg-gray-900 transition-colors duration-300`}
+      className={`fixed top-12 left-0 py-2 w-full z-40 border-b shadow-md
+               bg-background border-border transition-colors duration-300`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
@@ -53,7 +56,7 @@ export default function NavbarComponent() {
           <div className="flex-shrink-0 text-2xl font-bold">
             <Link
               href="/"
-              className="text-blue-600 dark:text-orange-400 hover:text-orange-500 transition"
+              className="text-secondary hover:text-accent transition"
             >
               DocuHub
             </Link>
@@ -67,8 +70,8 @@ export default function NavbarComponent() {
                 href={item.path}
                 className={`transition ${
                   pathname === item.path
-                    ? 'text-[var(--accent)] font-semibold' // Active page stays accent
-                    : 'text-gray-900 dark:text-gray-50 hover:text-[var(--accent)]'
+                    ? "text-accent font-semibold" // Active page stays accent
+                    : "text-foreground hover:text-accent"
                 }`}
               >
                 {item.name}
@@ -80,12 +83,12 @@ export default function NavbarComponent() {
             {/* Dark / Light Toggle */}
             <button
               onClick={toggleDarkMode}
-              className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+              className="p-2 rounded-full hover:bg-muted transition"
             >
               {isDarkMode ? (
-                <Sun className="h-5 w-5 text-blue-500" />
+                <Sun className="h-5 w-5 text-secondary" />
               ) : (
-                <Moon className="h-5 w-5 text-blue-500" />
+                <Moon className="h-5 w-5 text-secondary" />
               )}
             </button>
 
@@ -97,23 +100,23 @@ export default function NavbarComponent() {
               <span className="w-[50px] h-[30px]">
                 <img
                   src={
-                    language === 'en'
-                      ? 'https://img.freepik.com/free-vector/illustration-uk-flag_53876-18166.jpg?semt=ais_hybrid&w=740&q=80'
-                      : 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_Cambodia.svg/960px-Flag_of_Cambodia.svg.png'
+                    language === "en"
+                      ? "https://img.freepik.com/free-vector/illustration-uk-flag_53876-18166.jpg?semt=ais_hybrid&w=740&q=80"
+                      : "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_Cambodia.svg/960px-Flag_of_Cambodia.svg.png"
                   }
-                  alt={language === 'en' ? 'UK Flag' : 'Cambodia Flag'}
+                  alt={language === "en" ? "UK Flag" : "Cambodia Flag"}
                   className="rounded-[8px] w-full h-full"
                 />
               </span>
-              <span className="text-[var(--light-text)] dark:text-[var(--dark-text)] font-medium">
-                {language === 'en' ? 'EN' : 'KH'}
+              <span className="text-foreground font-medium">
+                {language === "en" ? "EN" : "KH"}
               </span>
             </div>
 
             {/* Sign Up Button */}
-            <Button className="bg-[var(--accent)] text-white hover:bg-orange-600 transition-all font-semibold">
+            <Button className="bg-accent text-white hover:bg-accent/90 transition-all font-semibold">
               <Link href="/signup">
-                {language === 'en' ? 'Sign Up' : 'ចុះឈ្មោះ'}
+                {language === "en" ? "Sign Up" : "ចុះឈ្មោះ"}
               </Link>
             </Button>
           </div>
