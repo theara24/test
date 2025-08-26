@@ -22,7 +22,6 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({
   feedback,
   className = '',
   showBorder = true,
-  variant = 'default',
 }) => {
   // Render star ratings if provided
   const renderRating = (rating: number) => {

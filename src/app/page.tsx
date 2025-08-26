@@ -1,9 +1,6 @@
 'use client';
 
-import StickyBanner from '@/components/header/StickyBanner';
-import NavbarComponent from '@/components/header/NavbarComponent';
 import HomepageHeroSection from '@/components/heroSection/HomepageHeroSection';
-import ContactFooter from '@/components/footer/Footer';
 import ButtonScrollHorizontal from '@/components/scrollHorizontal/buttonScrollHorizontal';
 import VerticalCard from '@/components/card/verticalCard';
 import HorizontalCardCarousel from '@/components/carousel/horizontalCardCarousel';
@@ -163,92 +160,81 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <StickyBanner />
-      <NavbarComponent />
-      <main className="mt-20 bg-light-bg">
-        <HomepageHeroSection />
+      {/* Hero Section */}
+      <HomepageHeroSection />
 
-        {/* New Document Post */}
-        {/* New Document Post */}
-        <div className="container mx-auto px-4 py-8 mt-10 items-center justify-center">
-          <h2 className="text-section-headings text-center mb-20">
-            New Documents Post
-          </h2>
-          <ButtonScrollHorizontal />
-          {/* Research Papers Section */}
-          <div className="container mx-auto px-4 py-8">
-            <div className="flex flex-wrap justify-center gap-6">
-              {researchPapers.map((paper) => (
-                <VerticalCard
-                  key={paper.id}
-                  title={paper.title}
-                  authors={paper.authors}
-                  authorImage={paper.authorImage}
-                  journal={paper.journal}
-                  year={paper.year}
-                  citations={paper.citations}
-                  abstract={paper.abstract}
-                  tags={paper.tags}
-                  isBookmarked={paper.isBookmarked}
-                  image={paper.image}
-                  onViewPaper={() => handleViewPaper(paper.id)}
-                  onDownloadPDF={() => handleDownloadPDF(paper.id)}
-                  onToggleBookmark={() => handleToggleBookmark(paper.id)}
-                />
-              ))}
-            </div>
+      {/* New Document Post */}
+      <div className="container mx-auto px-4 py-8 mt-10 items-center justify-center">
+        <h2 className="text-section-headings text-center mb-20">
+          New Documents Post
+        </h2>
+        <ButtonScrollHorizontal />
+        <div className="container mx-auto px-4 py-8">
+          <div className="flex flex-wrap justify-center gap-6">
+            {researchPapers.map((paper) => (
+              <VerticalCard
+                key={paper.id}
+                title={paper.title}
+                authors={paper.authors}
+                authorImage={paper.authorImage}
+                journal={paper.journal}
+                year={paper.year}
+                citations={paper.citations}
+                abstract={paper.abstract}
+                tags={paper.tags}
+                isBookmarked={paper.isBookmarked}
+                image={paper.image}
+                onViewPaper={() => handleViewPaper(paper.id)}
+                onDownloadPDF={() => handleDownloadPDF(paper.id)}
+                onToggleBookmark={() => handleToggleBookmark(paper.id)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Most Popular Documents */}
+      <div className="w-full px-4 py-12 mt-10">
+        <h2 className="text-section-headings text-center mb-20">
+          The Most Popular Documents
+        </h2>
+        <HorizontalCardCarousel
+          papers={researchPapers}
+          onViewPaper={handleViewPaper}
+          onDownloadPDF={handleDownloadPDF}
+          onToggleBookmark={handleToggleBookmark}
+        />
+      </div>
+
+      {/* Feature Section */}
+      <FeatureCardGrid />
+      <AdventureSection />
+      <WorksCardGrid />
+
+      {/* Feedback Section */}
+      <div className="container py-12 overflow-visible my-0">
+        <div className="relative pl-20 pt-20 bg-[url('/banner/feedbackBanner.png')] bg-cover bg-center bg-no-repeat h-80">
+          <div className="absolute inset-0 bg-black/60"></div>
+          <div className="relative z-10">
+            <h1 className="text-4xl font-bold text-white mb-4">
+              We Prominent Truly Trusted
+            </h1>
+            <p className="text-xl text-gray-200">
+              Hear what our users have to say
+            </p>
           </div>
         </div>
 
-        {/* The most popular Document */}
-        <div className="w-full px-4 py-12 mt-10">
-          <h2 className="text-section-headings text-center mb-20">
-            The Most Popular Documents
-          </h2>
-
-          {/* Research Papers Section */}
-          <HorizontalCardCarousel
-            papers={researchPapers}
-            onViewPaper={handleViewPaper}
-            onDownloadPDF={handleDownloadPDF}
-            onToggleBookmark={handleToggleBookmark}
+        <div className="max-w-7xl mx-auto">
+          <FeedbackCardCarousel
+            feedbacks={feedbacksData}
+            autoPlay={true}
+            autoPlayInterval={6000}
+            showControls={true}
+            showIndicators={true}
           />
         </div>
-
-        {/* Feature Section */}
-
-        <FeatureCardGrid />
-        <AdventureSection />
-        <WorksCardGrid />
-        {/* Feedback Ssection */}
-        <div className="container py-12 overflow-visible my-0">
-          <div className="relative pl-20 pt-20 bg-[url('/banner/feedbackBanner.png')] bg-cover bg-center bg-no-repeat h-80">
-            {/* Black overlay */}
-            <div className="absolute inset-0 bg-black/60"></div>
-
-            {/* Text content */}
-            <div className="relative z-10">
-              <h1 className="text-4xl font-bold text-white mb-4">
-                We Prominent Truly Trusted
-              </h1>
-              <p className="text-xl text-gray-200">
-                Hear what our users have to say
-              </p>
-            </div>
-          </div>
-
-          <div className="max-w-7xl mx-auto">
-            <FeedbackCardCarousel
-              feedbacks={feedbacksData}
-              autoPlay={true}
-              autoPlayInterval={6000}
-              showControls={true}
-              showIndicators={true}
-            />
-          </div>
-        </div>
-      </main>
-      <ContactFooter />
+      </div>
     </div>
   );
 }
