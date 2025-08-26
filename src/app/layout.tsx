@@ -1,29 +1,21 @@
+import type { Metadata } from 'next';
+import { Geist } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Providers } from './providers';
-import NavbarComponent from '../components/header/NavbarComponent';
-import Footer from '../components/footer/Footer';
-import AOSProvider from '../components/AOSProvider';
 
-export const metadata = {
-  title: 'DocuHub',
-  description: 'Docs & Knowledge Hub',
+export const metadata: Metadata = {
+  title: 'Home | IPUB',
+  description: 'IPUB AcademicHub',
 };
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased bg-white text-gray-900 dark:bg-[#0F172A] dark:text-[#FFFFFF]">
-        <NavbarComponent />
-        <Providers>
-          <AOSProvider>
-            {children}
-          </AOSProvider>
-        </Providers>
-        <Footer/>
+      <body>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

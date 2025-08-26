@@ -98,7 +98,7 @@ export default function NavbarComponent() {
               onClick={toggleLanguage}
               className="flex items-center space-x-2 cursor-pointer"
             >
-              <span className="w-[50px] h-[30px]">
+              <span className="w-[45px] h-[25px]">
                 <img
                   src={
                     language === 'en'
