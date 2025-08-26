@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { BookOpen, Calendar, Award, Star, Download, Eye } from 'lucide-react';
 
-interface VerticalCard {
+interface VerticalCardProps {
   title: string;
   authors: string[];
   authorImage?: string;
@@ -12,6 +12,7 @@ interface VerticalCard {
   citations: string;
   abstract: string;
   tags: string[];
+  image: string; // 🔥 new
   isBookmarked?: boolean;
   onViewPaper?: () => void;
   onDownloadPDF?: () => void;
@@ -27,102 +28,24 @@ export default function VerticalCard({
   citations,
   abstract,
   tags,
+  image,
   isBookmarked = false,
   onViewPaper,
   onDownloadPDF,
   onToggleBookmark,
-}: VerticalCard) {
+}: VerticalCardProps) {
   return (
-    <div className="w-[431px] bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-      {/* Blockchain Technology Header */}
-      <div className="relative bg-gradient-to-br from-gray-900 via-blue-900 to-black p-6">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-3 left-3 w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse"></div>
-          <div className="absolute top-6 right-6 w-1 h-1 bg-blue-400 rounded-full animate-pulse delay-100"></div>
-          <div className="absolute bottom-4 left-8 w-1 h-1 bg-blue-400 rounded-full animate-pulse delay-200"></div>
-          <div className="absolute bottom-8 right-12 w-0.5 h-0.5 bg-blue-400 rounded-full animate-pulse delay-300"></div>
-        </div>
-
-        {/* Central Blockchain Emblem */}
-        <div className="relative z-10 flex flex-col items-center justify-center">
-          <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/50 mb-3">
-            <div className="text-center">
-              <div className="text-white font-bold text-sm leading-tight">
-                BLOCKCHAIN
-              </div>
-              <div className="text-blue-100 font-medium text-xs">
-                TECHNOLOGY
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Hexagonal Icons */}
-        <div className="relative z-10 grid grid-cols-5 gap-2 mt-4">
-          {/* Distributed Ledger */}
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center border border-blue-400/30">
-              <div className="grid grid-cols-2 gap-0.5">
-                {[...Array(4)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="w-1.5 h-1.5 bg-blue-400 rounded-sm"
-                  ></div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Cloud Integration */}
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center border border-blue-400/30">
-              <div className="relative">
-                <div className="w-4 h-3 bg-blue-400 rounded-full"></div>
-                <div className="absolute -top-0.5 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-blue-400 rounded-full"></div>
-                <div className="absolute -top-0.5 left-0 w-2 h-2 bg-blue-400 rounded-full"></div>
-                <div className="absolute -top-0.5 right-0 w-2 h-2 bg-blue-400 rounded-full"></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Mining */}
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center border border-blue-400/30">
-              <div className="relative">
-                <div className="w-4 h-3 bg-blue-400 rounded-t-md"></div>
-                <div className="absolute -bottom-0.5 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 bg-blue-400 rounded-full"></div>
-                <div className="absolute -bottom-0.5 left-0 w-1 h-1 bg-blue-400 rounded-full"></div>
-                <div className="absolute -bottom-0.5 right-0 w-1 h-1 bg-blue-400 rounded-full"></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Secure Transactions */}
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center border border-blue-400/30">
-              <div className="flex items-center space-x-0.5">
-                <div className="w-2 h-3 bg-blue-400 rounded-sm"></div>
-                <div className="text-blue-400 text-xs font-bold">B=B</div>
-                <div className="w-2 h-3 bg-blue-400 rounded-sm"></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Network */}
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center border border-blue-400/30">
-              <div className="grid grid-cols-3 gap-0.5">
-                {[...Array(6)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="w-1.5 h-1.5 bg-blue-400 rounded-sm"
-                  ></div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+    <div className="w-[431px] bg-white rounded-lg overflow-hidden flex flex-col">
+      {/* Header with Background Image */}
+      <div className="relative w-full h-40">
+        <Image
+          src={image} // 🔥 dynamic from props
+          alt={title}
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-black/30"></div>
       </div>
 
       {/* Research Paper Content */}

@@ -2,124 +2,132 @@
 @import "tw-animate-css";
 
 /* Theme configuration */
-@theme {
+:root {
+  /* Brand Colors */
+  --primary: #1E2A38;
+  --secondary: #2563EB;
+  --accent: #F59E0B;
+  --accent-hover: #F18F1E;
+  --background-light: #F3F4F6;
+  --background-dark: #0F172A;
+  --text-white: #FFFFFF;
+  --text-dark: #4B4B4B;
+
+  /* General UI Tokens */
+  --background: var(--background-light);
+  --foreground: var(--text-dark);
+  --card: #FFFFFF;
+  --card-foreground: var(--text-dark);
+  --border: #E5E7EB;
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: var(--background-dark);
+  --foreground: var(--text-white);
+  --card: #1E293B;
+  --card-foreground: var(--text-white);
+  --border: #334155;
+}
+
+/* Tailwind theme bindings */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
-  --color-background: var(--light-bg);
-  --color-foreground: var(--text-color);
-  --color-card: var(--card-bg);
-  --color-muted: var(--discription-color);
+  --color-accent-hover: var(--accent-hover);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
 
-  /* Additional semantic colors */
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
-  --color-info: #3b82f6;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* Base font family */
-@layer base {
-  html {
-    font-family: "Poppins", Helvetica, sans-serif;
-  }
-}
-
-/* Custom color variables */
-@layer base {
-  :root {
-    --primary: #1e2a38;
-    --secondary: #2563eb;
-    --secondary-hover: #1e40af;
-    --accent: #f59e0b;
-    --hover: #d97706;
-    --light-bg: #f3f4f6;
-    --dark-bg: #0f172a;
-    --card-bg: #ffffff;
-    --light-text: #1e2a38;
-    --dark-text: #ffffff;
-    --text-color: #1e2a38;
-    --discription-color: #4b4b4b;
-  }
-
-  /* Dark mode variables - triggered by .dark class */
-  .dark {
-    --primary: #ffffff;
-    --light-bg: #0f172a;
-    --dark-bg: #f3f4f6;
-    --card-bg: #1e2a38;
-    --text-color: #ffffff;
-    --discription-color: #9ca3af;
-  }
-}
-
-/* Apply background + text */
+/* Base styles */
 @layer base {
   body {
-    @apply bg-background text-foreground transition-colors duration-300;
+    @apply bg-background text-foreground font-sans;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
-/* Text styles using theme colors */
+/* Typography utilities */
 @layer utilities {
   .text-hero-title {
-    @apply text-6xl leading-[120px] font-bold text-primary;
+    font-size: 60px;
+    line-height: 120px;
+    @apply font-bold;
   }
   .text-hero-subtitle {
-    @apply text-2xl font-semibold text-secondary;
+    font-size: 24px;
+    line-height: normal;
+    @apply font-semibold;
   }
   .text-section-headings {
-    @apply text-4xl font-bold text-primary;
+    font-size: 36px;
+    line-height: normal;
+    @apply font-bold;
   }
   .text-subheadings {
-    @apply text-xl font-semibold text-foreground;
+    font-size: 20px;
+    line-height: normal;
+    @apply font-semibold;
   }
   .text-body-text {
-    @apply text-base font-normal text-foreground;
+    font-size: 18px;
+    line-height: normal;
+    @apply font-normal;
   }
   .text-small-text {
-    @apply text-sm font-normal text-muted;
+    font-size: 14px;
+    line-height: normal;
+    @apply font-normal;
   }
   .text-buttons {
-    @apply text-base font-medium text-white;
+    font-size: 18px;
+    line-height: normal;
+    @apply font-medium;
   }
   .text-navigation-links {
-    @apply text-sm font-medium text-secondary;
+    font-size: 16px;
+    line-height: normal;
+    @apply font-medium;
   }
   .text-footer-links {
-    @apply text-sm font-normal text-muted;
+    font-size: 16px;
+    line-height: normal;
+    @apply font-normal;
   }
   .text-quote {
-    @apply text-xl italic text-accent;
+    font-size: 20px;
+    line-height: normal;
+    @apply italic;
   }
   .text-descriptions {
-    @apply text-xl font-normal text-muted;
+    font-size: 20px;
+    line-height: normal;
+    @apply font-normal;
   }
-  .text-text-60 {
-    @apply text-6xl leading-[120px] font-bold text-primary;
+  .text-display-large {
+    font-size: 96px;
+    line-height: normal;
+    @apply font-bold;
   }
-  .text-text-96 {
-    @apply text-8xl font-bold text-primary;
+  .text-display-alt {
+    font-size: 60px;
+    line-height: 120px;
+    @apply font-bold;
   }
 }
 
-/* Card styles */
+/* Components */
 @layer components {
   .card {
-    @apply bg-card p-6 rounded-lg shadow-md;
+    @apply bg-card text-card-foreground p-6 rounded-lg border;
   }
-}
-
-/* Carousel animations */
-@keyframes infinite-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-infinite-scroll {
-  animation: infinite-scroll 20s linear infinite;
 }
