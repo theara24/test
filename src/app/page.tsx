@@ -7,7 +7,7 @@ import HorizontalCardCarousel from '@/components/carousel/horizontalCardCarousel
 import FeatureCardGrid from '@/components/cardGrid/FeatureCardGrid';
 import AdventureSection from '@/components/ctaBanner/CtaBanner';
 import WorksCardGrid from '@/components/cardGrid/WorksCardGrid';
-import FeedbackCardCarousel from '@/components/carousel/FeedbackCarousel';
+import FeedbackCarousel from '@/components/carousel/FeedbackCarousel';
 
 // Sample research paper data
 const researchPapers = [
@@ -165,7 +165,7 @@ export default function Home() {
 
       {/* New Document Post */}
       <div className="container mx-auto px-4 py-8 mt-10 items-center justify-center">
-        <h2 className="text-section-headings text-center mb-20">
+        <h2 className="text-section-headings text-center mb-20 text-[#1E2A38] dark:text-white">
           New Documents Post
         </h2>
         <ButtonScrollHorizontal />
@@ -195,7 +195,7 @@ export default function Home() {
 
       {/* Most Popular Documents */}
       <div className="w-full px-4 py-12 mt-10">
-        <h2 className="text-section-headings text-center mb-20">
+        <h2 className="text-section-headings text-center mb-20 text-[#1E2A38] dark:text-white">
           The Most Popular Documents
         </h2>
         <HorizontalCardCarousel
@@ -226,13 +226,7 @@ export default function Home() {
         </div>
 
         <div className="max-w-7xl mx-auto">
-          <FeedbackCardCarousel
-            feedbacks={feedbacksData}
-            autoPlay={true}
-            autoPlayInterval={6000}
-            showControls={true}
-            showIndicators={true}
-          />
+          <FeedbackCarousel />
         </div>
       </div>
     </div>

@@ -372,3 +372,35 @@ body {
     opacity: 1;
   }
 }
+
+/* AOS Animation Enhancements */
+[data-aos] {
+  opacity: 0;
+  transition-property: opacity, transform;
+}
+
+[data-aos].aos-animate {
+  opacity: 1;
+}
+
+/* Custom animation delays for staggered effects */
+[data-aos-delay="100"] {
+  transition-delay: 100ms;
+}
+
+[data-aos-delay="200"] {
+  transition-delay: 200ms;
+}
+
+[data-aos-delay="300"] {
+  transition-delay: 300ms;
+}
+
+[data-aos-delay="400"] {
+  transition-delay: 400ms;
+}
+
+/* Ensure smooth transitions */
+* {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
