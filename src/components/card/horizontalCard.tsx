@@ -35,53 +35,43 @@ export default function HorizontalCard({
   onToggleBookmark,
 }: HorizontalCardProps) {
   return (
-    <div className="w-[946px] h-[396px] bg-card overflow-hidden rounded-lg flex">
-      {/* Left Section - Image Background */}
-      <div className="w-1/3 relative">
-        <Image
-          src={image}
-          alt={title}
-          fill
-          className="object-cover"
-          priority
-        />
-        {/* Dark overlay */}
+    <div className="w-full bg-card overflow-hidden rounded-lg flex flex-col md:flex-row h-full">
+      {/* Left Section - Image */}
+      <div className="relative w-full md:w-1/3 h-56 md:h-full flex-shrink-0">
+        <Image src={image} alt={title} fill className="object-cover" priority />
         <div className="absolute inset-0 bg-black/40"></div>
       </div>
 
-      {/* Right Section - Research Paper Content */}
-      <div className="w-2/3 p-6 flex flex-col">
-        {/* Title */}
-        <h3 className="text-subheadings font-bold text-foreground mb-3 line-clamp-2">
+      {/* Right Section */}
+      <div className="w-full md:w-2/3 p-4 md:p-6 flex flex-col flex-1">
+        <h3 className="text-lg md:text-xl font-bold text-foreground mb-3 line-clamp-2">
           {title}
         </h3>
 
-        {/* Authors */}
-        <div className="flex items-center mb-4">
+        <div className="flex items-center mb-3">
           {authorImage && (
             <Image
               src={authorImage}
               alt={authors[0]}
               width={24}
               height={24}
-              className="w-6 h-6 rounded-full mr-3"
+              className="w-6 h-6 rounded-full mr-2"
             />
           )}
-          <span className="text-small-text text-foreground">{authors.join(', ')}</span>
+          <span className="text-sm text-foreground">{authors.join(', ')}</span>
         </div>
 
-        {/* Publication Metadata */}
-        <div className="flex items-center space-x-4 mb-4 text-small-text text-foreground">
+        <div className="flex flex-wrap gap-4 mb-3 text-sm text-foreground">
           <div className="flex items-center space-x-1">
-            <BookOpen className="w-4 h-4 text-foreground" />
+            <BookOpen className="w-4 h-4" />
             <span>{journal}</span>
           </div>
           <div className="flex items-center space-x-1">
-            <Calendar className="w-4 h-4 text-foreground" />
+            <Calendar className="w-4 h-4" />
             <span>{year}</span>
           </div>
           <div className="flex items-center space-x-1">
-            <Award className="w-4 h-4 text-foreground" />
+            <Award className="w-4 h-4" />
             <span>{citations}</span>
           </div>
           <button
@@ -89,22 +79,24 @@ export default function HorizontalCard({
             className="flex items-center space-x-1 hover:text-secondary transition-colors"
           >
             <Star
-              className={`w-4 h-4 ${isBookmarked ? 'fill-accent text-accent' : 'text-foreground'}`}
+              className={`w-4 h-4 ${
+                isBookmarked ? 'fill-accent text-accent' : ''
+              }`}
             />
           </button>
         </div>
 
         {/* Abstract */}
-        <p className="text-body-text text-foreground mb-4 line-clamp-3 flex-1">
+        <p className="text-sm text-foreground mb-4 line-clamp-3 flex-1">
           {abstract}
         </p>
 
         {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="flex flex-wrap gap-2 mb-4">
           {tags.map((tag, index) => (
             <span
               key={index}
-              className="px-3 py-1 bg-card text-foreground text-small-text rounded-full font-medium"
+              className="px-3 py-1 bg-muted text-foreground text-xs rounded-full font-medium"
             >
               #{tag}
             </span>
@@ -112,19 +104,19 @@ export default function HorizontalCard({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex space-x-3 mt-auto">
+        <div className="flex flex-wrap gap-3 mt-auto">
           <button
             onClick={onViewPaper}
-            className="flex items-center space-x-2 px-4 py-2 bg-secondary text-white rounded-md hover:bg-secondary hover:bg-opacity-90 transition-colors text-buttons"
+            className="flex items-center space-x-2 px-4 py-2 bg-secondary text-white rounded-md hover:bg-secondary/90 text-sm"
           >
-            <Eye className="w-4 h-4 text-white" />
-            <span>View Paper</span>
+            <Eye className="w-4 h-4" />
+            <span>View</span>
           </button>
           <button
             onClick={onDownloadPDF}
-            className="flex items-center space-x-2 px-4 py-2 bg-foreground text-white rounded-md hover:bg-foreground hover:bg-opacity-90 transition-colors text-buttons"
+            className="flex items-center space-x-2 px-4 py-2 bg-foreground text-white rounded-md hover:bg-foreground/90 text-sm"
           >
-            <Download className="w-4 h-4 text-white" />
+            <Download className="w-4 h-4" />
             <span>PDF</span>
           </button>
         </div>
