@@ -1,18 +1,22 @@
-// next.config.ts
 import { i18n } from './next-i18next.config';
-import { NextConfig } from 'next';
 
-const nextConfig: NextConfig = {
+const nextConfig = {
   reactStrictMode: true,
   i18n,
   images: {
-    domains: [
-      'storage.googleapis.com',
-      'picnie-data.s3.ap-south-1.amazonaws.com',
-      'idpdefault.s3.ap-south-1.amazonaws.com',
-      'data-flair.training',
-      'instructor-academy.onlinecoursehost.com',
-      'randomuser.me', // <-- add this
+    remotePatterns: [
+      { protocol: 'https', hostname: 'randomuser.me' },
+      { protocol: 'https', hostname: 'storage.googleapis.com' },
+      {
+        protocol: 'https',
+        hostname: 'picnie-data.s3.ap-south-1.amazonaws.com',
+      },
+      { protocol: 'https', hostname: 'idpdefault.s3.ap-south-1.amazonaws.com' },
+      { protocol: 'https', hostname: 'data-flair.training' },
+      {
+        protocol: 'https',
+        hostname: 'instructor-academy.onlinecoursehost.com',
+      },
     ],
   },
 };

@@ -2,8 +2,8 @@
 
 import HomepageHeroSection from '@/components/heroSection/HomepageHeroSection';
 import ButtonScrollHorizontal from '@/components/scrollHorizontal/buttonScrollHorizontal';
-import VerticalCard from '@/components/card/verticalCard';
-import HorizontalCardCarousel from '@/components/carousel/horizontalCardCarousel';
+import VerticalCard from '@/components/card/VerticalCard';
+import HorizontalCardCarousel from '@/components/carousel/HorizontalCardCarousel.tsx';
 import FeatureCardGrid from '@/components/cardGrid/FeatureCardGrid';
 import AdventureSection from '@/components/ctaBanner/CtaBanner';
 import WorksCardGrid from '@/components/cardGrid/WorksCardGrid';
@@ -17,9 +17,9 @@ const researchPapers = [
     title: 'Annual Financial Report 2024',
     authors: ['Finance Department'],
     authorImage: 'https://randomuser.me/api/portraits/men/32.jpg',
-    publisher: 'GlobalCorp Ltd',
+    journal: 'GlobalCorp Ltd',
     year: '2024',
-    pages: '120',
+    citations: '120',
     abstract:
       'This document provides a detailed overview of GlobalCorp’s financial performance for the fiscal year 2024, including revenue, expenses, and projections for 2025.',
     tags: ['Finance', 'Reports'],
@@ -32,9 +32,9 @@ const researchPapers = [
     title: 'Public Health Guidelines for 2025',
     authors: ['Ministry of Health'],
     authorImage: 'https://randomuser.me/api/portraits/women/44.jpg',
-    publisher: 'National Health Council',
+    journal: 'National Health Council',
     year: '2025',
-    pages: '85',
+    citations: '85',
     abstract:
       'Updated public health guidelines outlining preventive measures, vaccination strategies, and emergency preparedness protocols for 2025.',
     tags: ['Health', 'Guidelines'],
@@ -47,9 +47,9 @@ const researchPapers = [
     title: 'Smart City Development Plan',
     authors: ['Urban Development Authority'],
     authorImage: 'https://randomuser.me/api/portraits/men/56.jpg',
-    publisher: 'City Council',
+    journal: 'City Council',
     year: '2024',
-    pages: '65',
+    citations: '65',
     abstract:
       'A strategic plan detailing infrastructure, technology integration, and sustainability projects for the upcoming Smart City initiative.',
     tags: ['Urban Planning', 'Sustainability'],
@@ -59,12 +59,12 @@ const researchPapers = [
   },
   {
     id: 4,
-    title: 'Environmental Impact Assessment 2024',
+    title: 'Environmental Impact Assessment',
     authors: ['Eco Analytics Team'],
     authorImage: 'https://randomuser.me/api/portraits/women/68.jpg',
-    publisher: 'Green Earth Foundation',
+    journal: 'Green Earth Foundation',
     year: '2024',
-    pages: '150',
+    citations: '150',
     abstract:
       'This report analyzes the environmental impact of industrial projects across regions and provides recommendations for eco-friendly practices.',
     tags: ['Environment', 'Assessment'],
@@ -77,9 +77,9 @@ const researchPapers = [
     title: 'Digital Transformation Strategy',
     authors: ['IT Strategy Board'],
     authorImage: 'https://randomuser.me/api/portraits/men/70.jpg',
-    publisher: 'TechVision Group',
+    journal: 'TechVision Group',
     year: '2024',
-    pages: '95',
+    citations: '95',
     abstract:
       'A roadmap for implementing digital technologies across various business units, focusing on automation, AI adoption, and data security.',
     tags: ['Technology', 'Business'],
@@ -92,9 +92,9 @@ const researchPapers = [
     title: 'Tourism Development Report',
     authors: ['Tourism Authority'],
     authorImage: 'https://randomuser.me/api/portraits/women/55.jpg',
-    publisher: 'National Tourism Board',
+    journal: 'National Tourism Board',
     year: '2025',
-    pages: '78',
+    citations: '78',
     abstract:
       'An official report highlighting growth opportunities, investment plans, and cultural preservation strategies for the tourism sector.',
     tags: ['Tourism', 'Development'],
@@ -112,7 +112,7 @@ const feedbacksData = [
     content:
       'IPUB AcademicHub helped me publish my first research paper and connect with mentors who guided me every step of the way.',
     rating: 5,
-    userImage: '/memberTeam/ChimTheara.JPG', // Correct public folder path
+    userImage: '/memberTeam/ChimTheara.JPG',
   },
   {
     id: '2',
@@ -145,20 +145,13 @@ const feedbacksData = [
 
 export default function Home() {
   const { t } = useTranslation('common');
-  const handleViewPaper = (paperId: number) => {
+
+  const handleViewPaper = (paperId: number) =>
     console.log('View paper:', paperId);
-    // Add your view paper logic here
-  };
-
-  const handleDownloadPDF = (paperId: number) => {
+  const handleDownloadPDF = (paperId: number) =>
     console.log('Download PDF:', paperId);
-    // Add your download logic here
-  };
-
-  const handleToggleBookmark = (paperId: number) => {
+  const handleToggleBookmark = (paperId: number) =>
     console.log('Toggle bookmark:', paperId);
-    // Add your bookmark logic here
-  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -166,39 +159,37 @@ export default function Home() {
       <HomepageHeroSection />
 
       {/* New Document Post */}
-      <div className="container mx-auto px-4 py-8 mt-10 items-center justify-center">
-        <h2 className="text-section-headings text-center mb-20">
+      <section className="container mx-auto px-4 py-12">
+        <h2 className="text-section-headings text-center mb-10">
           New Documents Post
         </h2>
         <ButtonScrollHorizontal />
-        <div className="container mx-auto px-4 py-8">
-          <div className="flex flex-wrap justify-center gap-6">
-            {researchPapers.map((paper) => (
-              <VerticalCard
-                key={paper.id}
-                title={paper.title}
-                authors={paper.authors}
-                authorImage={paper.authorImage}
-                journal={paper.journal}
-                year={paper.year}
-                citations={paper.citations}
-                abstract={paper.abstract}
-                tags={paper.tags}
-                isBookmarked={paper.isBookmarked}
-                image={paper.image}
-                onViewPaper={() => handleViewPaper(paper.id)}
-                onDownloadPDF={() => handleDownloadPDF(paper.id)}
-                onToggleBookmark={() => handleToggleBookmark(paper.id)}
-              />
-            ))}
-          </div>
+        <div className="flex flex-wrap justify-center gap-6 mt-8">
+          {researchPapers.map((paper) => (
+            <VerticalCard
+              key={paper.id}
+              title={paper.title}
+              authors={paper.authors}
+              authorImage={paper.authorImage}
+              journal={paper.journal}
+              year={paper.year}
+              citations={paper.citations}
+              abstract={paper.abstract}
+              tags={paper.tags}
+              isBookmarked={paper.isBookmarked}
+              image={paper.image}
+              onViewPaper={() => handleViewPaper(paper.id)}
+              onDownloadPDF={() => handleDownloadPDF(paper.id)}
+              onToggleBookmark={() => handleToggleBookmark(paper.id)}
+            />
+          ))}
         </div>
-      </div>
+      </section>
 
       {/* Most Popular Documents */}
-      <div className="w-full px-4 py-12 mt-10">
-        <h2 className="text-section-headings text-center mb-20">
-          The Most Popular Documents
+      <section className="w-full px-4 py-12 bg-gray-50">
+        <h2 className="text-section-headings text-center mb-10">
+          Most Popular Documents
         </h2>
         <HorizontalCardCarousel
           papers={researchPapers}
@@ -206,7 +197,7 @@ export default function Home() {
           onDownloadPDF={handleDownloadPDF}
           onToggleBookmark={handleToggleBookmark}
         />
-      </div>
+      </section>
 
       {/* Feature Section */}
       <FeatureCardGrid />
@@ -214,7 +205,7 @@ export default function Home() {
       <WorksCardGrid />
 
       {/* Feedback Section */}
-      <div className="container py-12 overflow-visible my-0">
+      <section className="container py-12 relative">
         <div className="relative pl-20 pt-20 bg-[url('/banner/feedbackBanner.png')] bg-cover bg-center bg-no-repeat h-80">
           <div className="absolute inset-0 bg-black/60"></div>
           <div className="relative z-10">
@@ -224,17 +215,16 @@ export default function Home() {
             <p className="text-xl text-gray-200">{t('banner.subtitle')}</p>
           </div>
         </div>
-
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto mt-8">
           <FeedbackCardCarousel
             feedbacks={feedbacksData}
-            autoPlay={true}
+            autoPlay
             autoPlayInterval={6000}
-            showControls={true}
-            showIndicators={true}
+            showControls
+            showIndicators
           />
         </div>
-      </div>
+      </section>
     </div>
   );
 }

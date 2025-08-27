@@ -35,19 +35,21 @@ export default function HorizontalCard({
   onToggleBookmark,
 }: HorizontalCardProps) {
   return (
-    <div className="w-full bg-card overflow-hidden rounded-lg flex flex-col md:flex-row h-full">
+    <div className="w-full bg-card overflow-hidden rounded-lg flex flex-col md:flex-row shadow-md h-full">
       {/* Left Section - Image */}
-      <div className="relative w-full md:w-1/3 h-56 md:h-full flex-shrink-0">
+      <div className="relative w-full md:w-1/3 h-56 md:h-auto flex-shrink-0">
         <Image src={image} alt={title} fill className="object-cover" priority />
         <div className="absolute inset-0 bg-black/40"></div>
       </div>
 
       {/* Right Section */}
       <div className="w-full md:w-2/3 p-4 md:p-6 flex flex-col flex-1">
+        {/* Title */}
         <h3 className="text-lg md:text-xl font-bold text-foreground mb-3 line-clamp-2">
           {title}
         </h3>
 
+        {/* Authors */}
         <div className="flex items-center mb-3">
           {authorImage && (
             <Image
@@ -61,6 +63,7 @@ export default function HorizontalCard({
           <span className="text-sm text-foreground">{authors.join(', ')}</span>
         </div>
 
+        {/* Metadata */}
         <div className="flex flex-wrap gap-4 mb-3 text-sm text-foreground">
           <div className="flex items-center space-x-1">
             <BookOpen className="w-4 h-4" />
