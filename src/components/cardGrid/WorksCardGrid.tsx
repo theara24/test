@@ -2,62 +2,34 @@
 
 import React, { useState } from 'react';
 import WorksCard from '@/components/card/WorksCard';
+import { useTranslation } from 'next-i18next';
 
 type UserType = 'Public User' | 'Student' | 'Adviser';
 
-const cardsData = {
-  'Public User': [
-    {
-      title: 'Research Suburbs',
-      description: 'Browse suburbs quickly and easily.',
-    },
-    {
-      title: 'Download & Cite',
-      description: 'Access papers, export citations.',
-    },
-    {
-      title: 'Create Basic Profile',
-      description: 'Set up a profile for visibility.',
-    },
-    {
-      title: 'Explore Projects',
-      description: 'Discover and get inspired by projects.',
-    },
-  ],
-  Student: [
-    {
-      title: 'Create Profile',
-      description: 'Set up your student profile quickly.',
-    },
-    {
-      title: 'Submit Papers',
-      description: 'Upload research papers seamlessly.',
-    },
-    {
-      title: 'Adviser Feedback',
-      description: 'Receive guidance from your mentors.',
-    },
-    { title: 'Publish', description: 'Share your approved work publicly.' },
-  ],
-  Adviser: [
-    { title: 'Review Papers', description: 'Check submissions efficiently.' },
-    {
-      title: 'Give Feedback',
-      description: 'Provide comments and suggestions.',
-    },
-    {
-      title: 'Approve or Reject',
-      description: 'Decide on paper submission status.',
-    },
-    {
-      title: 'Track Mentees',
-      description: 'Monitor students’ progress easily.',
-    },
-  ],
-};
-
 const WorksCardGrid: React.FC = () => {
+  const { t } = useTranslation('common'); // Use your JSON namespace
   const [selectedUser, setSelectedUser] = useState<UserType>('Public User');
+
+  const cardsData = {
+    'Public User': [
+      { title: t('pu_card1_title'), description: t('pu_card1_desc') },
+      { title: t('pu_card2_title'), description: t('pu_card2_desc') },
+      { title: t('pu_card3_title'), description: t('pu_card3_desc') },
+      { title: t('pu_card4_title'), description: t('pu_card4_desc') },
+    ],
+    Student: [
+      { title: t('student_card1_title'), description: t('student_card1_desc') },
+      { title: t('student_card2_title'), description: t('student_card2_desc') },
+      { title: t('student_card3_title'), description: t('student_card3_desc') },
+      { title: t('student_card4_title'), description: t('student_card4_desc') },
+    ],
+    Adviser: [
+      { title: t('adviser_card1_title'), description: t('adviser_card1_desc') },
+      { title: t('adviser_card2_title'), description: t('adviser_card2_desc') },
+      { title: t('adviser_card3_title'), description: t('adviser_card3_desc') },
+      { title: t('adviser_card4_title'), description: t('adviser_card4_desc') },
+    ],
+  };
 
   const userIcons = [
     {
@@ -123,32 +95,30 @@ const WorksCardGrid: React.FC = () => {
   ] as const;
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex flex-col items-center justify-start p-4">
+    <section className="min-h-screen bg-background from-gray-50 to-gray-100 flex flex-col items-center justify-start p-4 mt-20">
       {/* Top Section: User Icons */}
-      <h2 className="text-section-headings text-center mb-20">How it Works</h2>
+      <h2 className="text-section-headings text-center mb-20">
+        {t('how_it_works')}
+      </h2>
       <div className="flex justify-center gap-20 mb-4">
         {userIcons.map((user) => (
           <div
             key={user.type}
             onClick={() => setSelectedUser(user.type)}
-            className={`
-              flex flex-col items-center cursor-pointer transition transform
-              ${selectedUser === user.type ? 'scale-110' : 'scale-100'}
-            `}
+            className={`flex flex-col items-center cursor-pointer transition transform ${
+              selectedUser === user.type ? 'scale-110' : 'scale-100'
+            }`}
           >
             <div
-              className={`
-                w-20 h-20 rounded-full border-2 flex items-center justify-center text-3xl mb-2
-                ${
-                  selectedUser === user.type
-                    ? 'border-secondary text-secondary'
-                    : 'border-primary text-primary'
-                }
-              `}
+              className={`w-20 h-20 rounded-full border-2 flex items-center justify-center text-3xl mb-2 ${
+                selectedUser === user.type
+                  ? 'border-secondary text-secondary'
+                  : 'border-text-dark text-text-dark'
+              }`}
             >
               {user.icon}
             </div>
-            <span className="text-gray-700 font-medium">{user.type}</span>
+            <span className="text-gray-700 font-medium">{t(user.type)}</span>
           </div>
         ))}
       </div>

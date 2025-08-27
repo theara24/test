@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FC } from 'react';
+import { useTranslation } from 'next-i18next';
+import { Button } from '../ui/button';
 
 interface ContactFooterProps {
   social?: string;
@@ -10,24 +12,24 @@ interface ContactFooterProps {
   line?: string;
 }
 
-const ContactFooter: FC<ContactFooterProps> = ({
-}) => {
+const ContactFooter: FC<ContactFooterProps> = () => {
+  const { t } = useTranslation('common'); // Matches your JSON file
+
   return (
     <footer className="w-full bg-[#1e2a38] text-gray-400 mt-20">
       {/* CTA Section */}
       <div className="relative -top-30 w-[95%] max-w-6xl bg-[var(--accent)] rounded-xl py-12 px-6 text-center shadow-lg mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-white">
-          Ready to Get Started?
+          {t('cta_title')}
         </h2>
         <p className="mt-4 text-white opacity-90 max-w-2xl mx-auto text-sm md:text-base">
-          The purpose of a FAQ is generally to provide information on frequent
-          questions or concerns.
+          {t('cta_desc')}
         </p>
         <Link
           href="/signup"
           className="inline-block mt-8 bg-[var(--secondary)] hover:bg-[var(--secondary-hover)] text-white px-6 py-3 rounded-lg font-semibold transition-all text-sm md:text-base"
         >
-          Contact Us
+          {t('cta_button')}
         </Link>
       </div>
 
@@ -35,13 +37,12 @@ const ContactFooter: FC<ContactFooterProps> = ({
       <div className="max-w-6xl mx-auto pt-5 pb-12 px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 relative z-10">
         {/* Transparent Section */}
         <div>
-          <h3 className="text-white font-semibold text-lg">Transparent</h3>
-          <p className="mt-3 text-sm opacity-80">
-            The purpose of a FAQ is generally to provide information on frequent
-            questions or concerns.
-          </p>
+          <h3 className="text-white font-semibold text-lg">
+            {t('transparent')}
+          </h3>
+          <p className="mt-3 text-sm opacity-80">{t('cta_desc')}</p>
           <div className="flex gap-3 mt-4">
-            {/* Facebook */}
+            {/* Keep your original icons as they are */}
             <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
               <a href="#" className="text-gray-400 hover:text-white">
                 <svg
@@ -55,8 +56,6 @@ const ContactFooter: FC<ContactFooterProps> = ({
                 </svg>
               </a>
             </div>
-
-            {/* Instagram */}
             <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
               <a href="#" className="text-gray-400 hover:text-white">
                 <svg
@@ -70,8 +69,6 @@ const ContactFooter: FC<ContactFooterProps> = ({
                 </svg>
               </a>
             </div>
-
-            {/* GitHub */}
             <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
               <a href="#" className="text-gray-400 hover:text-white">
                 <svg
@@ -85,8 +82,6 @@ const ContactFooter: FC<ContactFooterProps> = ({
                 </svg>
               </a>
             </div>
-
-            {/* YouTube */}
             <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
               <a href="#" className="text-gray-400 hover:text-white">
                 <svg
@@ -105,21 +100,23 @@ const ContactFooter: FC<ContactFooterProps> = ({
 
         {/* Platform */}
         <div>
-          <h3 className="text-white font-semibold text-lg mb-3">Platform</h3>
+          <h3 className="text-white font-semibold text-lg mb-3">
+            {t('platform')}
+          </h3>
           <ul className="space-y-2 text-sm">
             <li>
               <Link href="/" className="hover:text-white">
-                Home
+                {t('home')}
               </Link>
             </li>
             <li>
               <Link href="/browse" className="hover:text-white">
-                Browse
+                {t('browse')}
               </Link>
             </li>
             <li>
               <Link href="/about" className="hover:text-white">
-                About us
+                {t('about_us')}
               </Link>
             </li>
           </ul>
@@ -127,21 +124,21 @@ const ContactFooter: FC<ContactFooterProps> = ({
 
         {/* Help */}
         <div>
-          <h3 className="text-white font-semibold text-lg mb-3">Help</h3>
+          <h3 className="text-white font-semibold text-lg mb-3">{t('help')}</h3>
           <ul className="space-y-2 text-sm">
             <li>
               <Link href="/contact" className="hover:text-white">
-                Contact Us
+                {t('contact_us')}
               </Link>
             </li>
             <li>
               <Link href="/feedback" className="hover:text-white">
-                Feedback
+                {t('feedback')}
               </Link>
             </li>
             <li>
               <Link href="/help" className="hover:text-white">
-                Help Center
+                {t('help_center')}
               </Link>
             </li>
           </ul>
@@ -149,21 +146,23 @@ const ContactFooter: FC<ContactFooterProps> = ({
 
         {/* Legal */}
         <div>
-          <h3 className="text-white font-semibold text-lg mb-3">Legal</h3>
+          <h3 className="text-white font-semibold text-lg mb-3">
+            {t('legal')}
+          </h3>
           <ul className="space-y-2 text-sm">
             <li>
               <Link href="/privacy" className="hover:text-white">
-                Privacy
+                {t('privacy')}
               </Link>
             </li>
             <li>
               <Link href="/terms" className="hover:text-white">
-                Terms
+                {t('terms')}
               </Link>
             </li>
             <li>
               <Link href="/accessibility" className="hover:text-white">
-                Accessibility
+                {t('accessibility')}
               </Link>
             </li>
           </ul>
@@ -172,7 +171,7 @@ const ContactFooter: FC<ContactFooterProps> = ({
         {/* Sponsors */}
         <div>
           <h3 className="text-white font-semibold text-lg mb-3">
-            Our Sponsors
+            {t('sponsors')}
           </h3>
           <Image
             src="/logo/istad-logo.png"
@@ -186,7 +185,7 @@ const ContactFooter: FC<ContactFooterProps> = ({
 
       {/* Divider */}
       <div className="border-t border-gray-700 py-4 text-center text-xs md:text-sm text-gray-500 relative z-10">
-        <p>© 2024 Docuhub Inc. All rights reserved.</p>
+        <p>{t('copyright')}</p>
       </div>
     </footer>
   );

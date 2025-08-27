@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
 
@@ -15,7 +17,6 @@ interface FeedbackCardProps {
   feedback: Feedback;
   className?: string;
   showBorder?: boolean;
-  variant?: 'default' | 'minimal' | 'detailed';
 }
 
 const FeedbackCard: React.FC<FeedbackCardProps> = ({
@@ -30,9 +31,7 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({
         {[...Array(5)].map((_, i) => (
           <svg
             key={i}
-            className={`w-4 h-4 ${
-              i < rating ? 'text-accent' : 'text-gray-300'
-            }`}
+            className={`w-4 h-4 ${i < rating ? 'text-accent' : 'text-gray-300 dark:text-gray-600'}`}
             fill="currentColor"
             viewBox="0 0 20 20"
           >
@@ -69,18 +68,18 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({
               />
             </div>
           ) : (
-            <div className="h-12 w-12 rounded-full bg-secondary/10 flex items-center justify-center mr-4">
-              <span className="text-secondary font-medium">
+            <div className="h-12 w-12 rounded-full bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mr-4">
+              <span className="text-secondary dark:text-accent font-medium">
                 {feedback.userName.charAt(0)}
               </span>
             </div>
           )}
           <div>
-            <p className="text-subheadings text-foreground">
+            <p className="text-subheadings text-[var(--color-foreground)]">
               {feedback.userName}
             </p>
             {feedback.userTitle && (
-              <p className="text-small-text text-gray-500">
+              <p className="text-small-text text-gray-500 dark:text-gray-400">
                 {feedback.userTitle}
               </p>
             )}
@@ -93,7 +92,7 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({
           width="46"
           height="46"
           viewBox="0 0 16 16"
-          className="-scale-x-100 text-accent"
+          className="-scale-x-100 text-accent dark:text-accent"
         >
           <path
             fill="currentColor"
@@ -107,7 +106,7 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({
         <div className="flex justify-between items-center">
           {feedback.rating !== undefined && renderRating(feedback.rating)}
           {feedback.date && (
-            <span className="text-small-text text-gray-500">
+            <span className="text-small-text text-gray-500 dark:text-gray-400">
               {feedback.date}
             </span>
           )}
@@ -115,7 +114,7 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({
       )}
 
       {/* Content */}
-      <p className="text-body-text text-gray-700 flex-grow">
+      <p className="text-body-text text-[var(--color-foreground)] flex-grow">
         &ldquo;{feedback.content}&rdquo;
       </p>
     </div>

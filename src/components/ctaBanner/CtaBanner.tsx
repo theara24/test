@@ -1,23 +1,25 @@
+'use client';
+
 import { FC } from 'react';
 import { Button } from '../ui/button';
 import Link from 'next/link';
+import { useTranslation } from 'next-i18next';
 
 const AdventureSection: FC = () => {
+  const { t } = useTranslation('common'); // 'common' matches JSON file
+
   return (
-    <section className="bg-secondary overflow-visible my-0 py-24 mt-24">
+    <section className="bg-dynamic overflow-visible my-0 py-24 mt-20">
       <div className="text-white items-center text-center flex flex-col">
         <h2 className="font-bold text-2xl lg:text-4xl">
-          Your research, wherever you are
+          {t('adventureTitle')}
         </h2>
         <p className="mx-auto mt-6 max-w-7xl text-text-body-text md:text-xl leading-8 text-discription-color">
-          Access your documents anytime from your computer, phone, or tablet by
-          syncing with trusted cloud services like DocuHub Cloud, Dropbox, and
-          OneDrive. Available on Windows, macOS, Linux, Android, and iOS — even
-          in a lightweight terminal app for tech-savvy researchers.
+          {t('adventureDescription')}
         </p>
         <Link href="#" passHref>
           <Button className="bg-accent text-white hover:bg-hover transition-all font-semibold mt-5 cursor-pointer">
-            Get Documents
+            {t('getDocuments')}
           </Button>
         </Link>
       </div>
