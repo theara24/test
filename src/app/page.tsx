@@ -1,6 +1,7 @@
 'use client';
 
 import HomepageHeroSection from '@/components/heroSection/HomepageHeroSection';
+import DevelopmentServicesBanner from '@/components/carousel/LogoCarousel'
 import ButtonScrollHorizontal from '@/components/scrollHorizontal/buttonScrollHorizontal';
 import VerticalCard from '@/components/card/VerticalCard';
 import HorizontalCardCarousel from '@/components/carousel/HorizontalCardCarousel.tsx';
@@ -158,10 +159,12 @@ export default function Home() {
       {/* Hero Section */}
       <HomepageHeroSection />
 
+      <DevelopmentServicesBanner/>
+
       {/* New Document Post */}
       <section className="container mx-auto px-4 py-12">
         <h2 className="text-section-headings text-center mb-10">
-          New Documents Post
+          {t('newDocuments')}
         </h2>
         <ButtonScrollHorizontal />
         <div className="flex flex-wrap justify-center gap-6 mt-8">
@@ -187,9 +190,9 @@ export default function Home() {
       </section>
 
       {/* Most Popular Documents */}
-      <section className="w-full px-4 py-12 bg-gray-50">
+      <section className="w-full px-4 py-12 bg-background">
         <h2 className="text-section-headings text-center mb-10">
-          Most Popular Documents
+          {t('popularDocuments')}
         </h2>
         <HorizontalCardCarousel
           papers={researchPapers}

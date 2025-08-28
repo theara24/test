@@ -10,7 +10,7 @@ interface FeatureCardProps {
 
 const FeatureCard: FC<FeatureCardProps> = ({ title, description, icon }) => {
   return (
-    <div className="relative flex flex-col bg-card text-card-foreground rounded-lg transition-all duration-300 hover:shadow-lg group">
+    <div className="relative flex flex-col bg-card text-card-foreground rounded-lg transition-all duration-300 group">
       <div className="p-6">
         {/* Icon */}
         <div className="w-14 h-14 mb-4 text-accent group-hover:opacity-0 group-hover:-translate-y-10 transition-all duration-300">

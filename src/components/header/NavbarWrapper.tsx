@@ -22,7 +22,13 @@ export default function NavbarWrapper() {
   const [mounted, setMounted] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const hiddenPaths = ['/login', '/register', '/dashboard'];
+  const hiddenPaths = [
+    '/login',
+    '/register',
+    '/dashboard',
+    '/student',
+    '/mentor',
+  ];
   const shouldHideNavbar = hiddenPaths.some(
     (path) => pathname === path || pathname.startsWith(`${path}/`)
   );

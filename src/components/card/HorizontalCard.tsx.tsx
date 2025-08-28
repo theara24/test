@@ -117,7 +117,7 @@ export default function HorizontalCard({
           </button>
           <button
             onClick={onDownloadPDF}
-            className="flex items-center space-x-2 px-4 py-2 bg-foreground text-white rounded-md hover:bg-foreground/90 text-sm"
+            className="flex items-center space-x-2 px-4 py-2 bg-gray-700 text-white rounded-md hover:bg-foreground/90 text-sm"
           >
             <Download className="w-4 h-4" />
             <span>PDF</span>

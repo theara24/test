@@ -17,6 +17,8 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'instructor-academy.onlinecoursehost.com',
       },
+      // Add this line for your Anima images
+      { protocol: 'https', hostname: 'c.animaapp.com' },
     ],
   },
 };

@@ -118,14 +118,14 @@ export default function VerticalCard({
             onClick={onViewPaper}
             className="flex items-center space-x-1 px-4 py-2 bg-secondary text-white rounded-md hover:bg-secondary/90 transition-colors text-buttons"
           >
-            <Eye className="w-3 h-3 text-white" />
+            <Eye className="w-5 h-5 text-white" />
             <span>View Paper</span>
           </button>
           <button
             onClick={onDownloadPDF}
-            className="flex items-center space-x-1 px-4 py-2 bg-foreground text-white rounded-md hover:bg-foreground/90 transition-colors text-buttons"
+            className="flex items-center space-x-1 px-4 py-2 bg-gray-700 text-white rounded-md hover:bg-foreground/90 transition-colors text-buttons"
           >
-            <Download className="w-3 h-3 text-white" />
+            <Download className="w-5 h-5 text-white" />
             <span>PDF</span>
           </button>
         </div>

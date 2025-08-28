@@ -4,6 +4,8 @@ import { ThemeProvider } from 'next-themes';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '@/lib/i18nClient';
 import { useEffect } from 'react';
+import { AuthProvider } from '@/components/contexts/auth-context';
+import { NotificationProvider } from '@/components/contexts/notification-context';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   // Keep <html lang> in sync with current language
@@ -30,7 +32,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         enableSystem
         disableTransitionOnChange
       >
-        {children}
+        <AuthProvider>
+          <NotificationProvider>{children}</NotificationProvider>
+        </AuthProvider>
       </ThemeProvider>
     </I18nextProvider>
   );

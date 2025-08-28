@@ -95,16 +95,16 @@ const WorksCardGrid: React.FC = () => {
   ] as const;
 
   return (
-    <section className="min-h-screen bg-background from-gray-50 to-gray-100 flex flex-col items-center justify-start p-4 mt-20">
+    <section className="min-h-screen bg-background flex flex-col items-center justify-start p-4 mt-20">
       {/* Top Section: User Icons */}
       <h2 className="text-section-headings text-center mb-20">
         {t('how_it_works')}
       </h2>
-      <div className="flex justify-center gap-20 mb-4">
+      <div className="flex justify-center gap-20">
         {userIcons.map((user) => (
           <div
             key={user.type}
-            onClick={() => setSelectedUser(user.type)}
+            onClick={() => setSelectedUser(user.type as UserType)}
             className={`flex flex-col items-center cursor-pointer transition transform ${
               selectedUser === user.type ? 'scale-110' : 'scale-100'
             }`}
@@ -124,13 +124,14 @@ const WorksCardGrid: React.FC = () => {
       </div>
 
       {/* Bottom Section: Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-7xl mt-20">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-7xl mt-10">
         {cardsData[selectedUser].map((card, index) => (
           <WorksCard
             key={index}
             title={card.title}
             description={card.description}
             index={index + 1}
+            variant="hover" // 🔥 enable hover scale effect
           />
         ))}
       </div>
