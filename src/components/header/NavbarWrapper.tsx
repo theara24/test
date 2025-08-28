@@ -1,20 +1,48 @@
 'use client';
+
 import { usePathname } from 'next/navigation';
-import NavbarComponent from './NavbarComponent';
+import { useState, useEffect } from 'react';
+import NavbarGuest from './NavbarGuest';
+import NavbarUser from './NavbarUser';
+
+function readAuthState(): boolean {
+  try {
+    // Common keys your app might set after login
+    const jwt =
+      localStorage.getItem('access_token') || localStorage.getItem('token');
+    const user = localStorage.getItem('user');
+    return Boolean(jwt || user);
+  } catch {
+    return false;
+  }
+}
 
 export default function NavbarWrapper() {
   const pathname = usePathname();
-  const hiddenPaths = [
-    '/dashboard',
-    '/home',
-    '/blog-dashboard',
-    '/register',
-    '/login',
-  ];
+  const [mounted, setMounted] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  const hiddenPaths = ['/login', '/register', '/dashboard'];
   const shouldHideNavbar = hiddenPaths.some(
     (path) => pathname === path || pathname.startsWith(`${path}/`)
   );
-  if (shouldHideNavbar) return null;
 
-  return <NavbarComponent />;
+  useEffect(() => {
+    setMounted(true);
+    setIsLoggedIn(readAuthState());
+
+    const onStorage = (e: StorageEvent) => {
+      if (!e.key) return;
+      if (['access_token', 'token', 'user'].includes(e.key)) {
+        setIsLoggedIn(readAuthState());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  if (!mounted || shouldHideNavbar) return null;
+
+  return isLoggedIn ? <NavbarUser /> : <NavbarGuest />;
 }

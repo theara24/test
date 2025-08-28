@@ -35,10 +35,24 @@ export default function HorizontalCardCarousel({
   const [bookmarkedPapers, setBookmarkedPapers] = useState<Set<number>>(
     new Set()
   );
+  const [cardsToShow, setCardsToShow] = useState(1); // default mobile
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Calculate how many cards to show based on container width
-  const cardsToShow = 2; // Show 2 cards at a time
+  // Only 1 card for small screens, 2 cards for large
+  useEffect(() => {
+    const updateCardsToShow = () => {
+      if (window.innerWidth < 1024) {
+        setCardsToShow(1); // mobile/tablet
+      } else {
+        setCardsToShow(2); // laptop/desktop
+      }
+    };
+
+    updateCardsToShow();
+    window.addEventListener('resize', updateCardsToShow);
+    return () => window.removeEventListener('resize', updateCardsToShow);
+  }, []);
+
   const totalSlides = Math.ceil(papers.length / cardsToShow);
 
   const nextSlide = () => {
@@ -74,13 +88,13 @@ export default function HorizontalCardCarousel({
   useEffect(() => {
     const interval = setInterval(() => {
       nextSlide();
-    }, 5000); // Change slide every 5 seconds
+    }, 5000);
 
     return () => clearInterval(interval);
-  }, [currentIndex]);
+  }, [currentIndex, totalSlides]);
 
   return (
-    <div className="relative w-full max-w-7xl mx-auto px-4">
+    <div className="relative w-full max-w-7xl mx-auto px-4 mt-20">
       {/* Carousel Container */}
       <div className="relative overflow-hidden">
         {/* Cards Container */}
@@ -141,8 +155,8 @@ export default function HorizontalCardCarousel({
             onClick={() => goToSlide(index)}
             className={`w-3 h-3 rounded-full transition-colors ${
               index === currentIndex
-                ? 'bg-white'
-                : 'bg-gray-600 hover:bg-gray-500'
+                ? 'bg-secondary'
+                : 'bg-gray-400 hover:bg-gray-500'
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />

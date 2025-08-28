@@ -12,11 +12,12 @@ interface VerticalCardProps {
   citations: string;
   abstract: string;
   tags: string[];
-  image: string; // 🔥 new
+  image: string;
   isBookmarked?: boolean;
   onViewPaper?: () => void;
   onDownloadPDF?: () => void;
   onToggleBookmark?: () => void;
+  className?: string; // Added for additional styling flexibility
 }
 
 export default function VerticalCard({
@@ -33,13 +34,14 @@ export default function VerticalCard({
   onViewPaper,
   onDownloadPDF,
   onToggleBookmark,
+  className = '',
 }: VerticalCardProps) {
   return (
-    <div className="w-[431px] bg-white rounded-lg overflow-hidden flex flex-col">
+    <div className={`w-[431px] bg-card overflow-hidden flex rounded-lg flex-col ${className}`}>
       {/* Header with Background Image */}
       <div className="relative w-full h-40">
         <Image
-          src={image} // 🔥 dynamic from props
+          src={image}
           alt={title}
           fill
           className="object-cover"
@@ -49,9 +51,9 @@ export default function VerticalCard({
       </div>
 
       {/* Research Paper Content */}
-      <div className="p-4 flex-1 flex flex-col">
+      <div className="p-6 flex-1 flex flex-col">
         {/* Title */}
-        <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2">
+        <h3 className="text-subheadings font-bold text-foreground mb-2 line-clamp-2">
           {title}
         </h3>
 
@@ -66,37 +68,35 @@ export default function VerticalCard({
               className="w-6 h-6 rounded-full mr-2"
             />
           )}
-          <span className="text-gray-700 text-xs">{authors.join(', ')}</span>
+          <span className="text-small-text text-foreground">{authors.join(', ')}</span>
         </div>
 
         {/* Publication Metadata */}
-        <div className="flex items-center space-x-4 mb-3 text-xs text-gray-600">
+        <div className="flex items-center space-x-4 mb-3 text-small-text text-foreground">
           <div className="flex items-center space-x-1">
-            <BookOpen className="w-3 h-3" />
+            <BookOpen className="w-3 h-3 text-foreground" />
             <span>{journal}</span>
           </div>
           <div className="flex items-center space-x-1">
-            <Calendar className="w-3 h-3" />
+            <Calendar className="w-3 h-3 text-foreground" />
             <span>{year}</span>
           </div>
           <div className="flex items-center space-x-1">
-            <Award className="w-3 h-3" />
+            <Award className="w-3 h-3 text-foreground" />
             <span>{citations}</span>
           </div>
           <button
             onClick={onToggleBookmark}
-            className="flex items-center space-x-1 hover:text-blue-600 transition-colors"
+            className="flex items-center space-x-1 hover:text-secondary transition-colors"
           >
             <Star
-              className={`w-3 h-3 ${
-                isBookmarked ? 'fill-yellow-400 text-yellow-400' : ''
-              }`}
+              className={`w-3 h-3 ${isBookmarked ? 'fill-accent text-accent' : 'text-foreground'}`}
             />
           </button>
         </div>
 
         {/* Abstract */}
-        <p className="text-gray-700 text-xs mb-3 line-clamp-3 flex-1">
+        <p className="text-body-text text-foreground mb-3 line-clamp-3 flex-1">
           {abstract}
         </p>
 
@@ -105,7 +105,7 @@ export default function VerticalCard({
           {tags.map((tag, index) => (
             <span
               key={index}
-              className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full font-medium"
+              className="px-2 py-1 bg-card text-foreground text-small-text rounded-full font-medium"
             >
               #{tag}
             </span>
@@ -116,16 +116,16 @@ export default function VerticalCard({
         <div className="flex space-x-2 mt-auto">
           <button
             onClick={onViewPaper}
-            className="flex items-center space-x-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium text-xs"
+            className="flex items-center space-x-1 px-4 py-2 bg-secondary text-white rounded-md hover:bg-secondary hover:bg-opacity-90 transition-colors text-buttons"
           >
-            <Eye className="w-3 h-3" />
+            <Eye className="w-3 h-3 text-white" />
             <span>View Paper</span>
           </button>
           <button
             onClick={onDownloadPDF}
-            className="flex items-center space-x-1 px-4 py-2 bg-gray-700 text-white rounded-md hover:bg-gray-800 transition-colors font-medium text-xs"
+            className="flex items-center space-x-1 px-4 py-2 bg-foreground text-white rounded-md hover:bg-foreground hover:bg-opacity-90 transition-colors text-buttons"
           >
-            <Download className="w-3 h-3" />
+            <Download className="w-3 h-3 text-white" />
             <span>PDF</span>
           </button>
         </div>

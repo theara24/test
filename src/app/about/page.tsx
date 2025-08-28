@@ -1,23 +1,4 @@
-'use client';
-
-import { useEffect } from 'react';
-import AOS from 'aos';
-
 export default function AboutUsPage() {
-  // Refresh AOS when component mounts
-  useEffect(() => {
-    // Small delay to ensure DOM is fully rendered
-    const timer = setTimeout(() => {
-      if (typeof AOS !== 'undefined') {
-        console.log('Refreshing AOS on about page...');
-        AOS.refresh();
-        console.log('AOS refreshed successfully');
-      }
-    }, 100);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   // Team members data
   const teamMembers = [
     {
@@ -26,11 +7,19 @@ export default function AboutUsPage() {
       role: "Team Leader",
       image: "../memberTeam/BUTSEAVTHONG.jpg",
       socialLinks: [
-        { name: "GitHub", icon: "github", url: "https://github.com/ButSeavThong" },
+        {
+          name: "GitHub",
+          icon: "github",
+          url: "https://github.com/ButSeavThong",
+        },
         { name: "Email", icon: "email", url: "mailto:tong24772@gmail.com" },
-        { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/thong-fazon-8a113a37a" },
-        { name: "Telegram", icon: "telegram", url: "https://t.me/ThongFazon" }
-      ]
+        {
+          name: "LinkedIn",
+          icon: "linkedin",
+          url: "https://www.linkedin.com/in/thong-fazon-8a113a37a",
+        },
+        { name: "Telegram", icon: "telegram", url: "https://t.me/ThongFazon" },
+      ],
     },
     {
       id: 2,
@@ -40,9 +29,13 @@ export default function AboutUsPage() {
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/Sobothty" },
         { name: "Email", icon: "email", url: "mailto:sobothty@gmail.com" },
-        { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/kry-sobothty-1656712a9" },
-        { name: "Telegram", icon: "telegram", url: "https://t.me/isSobothty" }
-      ]
+        {
+          name: "LinkedIn",
+          icon: "linkedin",
+          url: "https://www.linkedin.com/in/kry-sobothty-1656712a9",
+        },
+        { name: "Telegram", icon: "telegram", url: "https://t.me/isSobothty" },
+      ],
     },
     {
       id: 3,
@@ -52,9 +45,13 @@ export default function AboutUsPage() {
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/theara24" },
         { name: "Email", icon: "email", url: "mailto:chimtheara93@gmail.com" },
-        { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/theara-chim-971845341/" },
-        { name: "Telegram", icon: "telegram", url: "https://@chim_theara" }
-      ]
+        {
+          name: "LinkedIn",
+          icon: "linkedin",
+          url: "https://www.linkedin.com/in/theara-chim-971845341/",
+        },
+        { name: "Telegram", icon: "telegram", url: "https://@chim_theara" },
+      ],
     },
     {
       id: 4,
@@ -63,10 +60,14 @@ export default function AboutUsPage() {
       image: "../memberTeam/PengSeangSim.jpg",
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/seang454" },
-        { name: "Email", icon: "email", url: "mailto:pengseangsim210@gmail.com" },
+        {
+          name: "Email",
+          icon: "email",
+          url: "mailto:pengseangsim210@gmail.com",
+        },
         { name: "LinkedIn", icon: "linkedin", url: "#" },
-        { name: "Telegram", icon: "telegram", url: "https://t.me/pengseang12" }
-      ]
+        { name: "Telegram", icon: "telegram", url: "https://t.me/pengseang12" },
+      ],
     },
     {
       id: 5,
@@ -74,11 +75,23 @@ export default function AboutUsPage() {
       role: "Full Stack",
       image: "../memberTeam/SornSophamarinet.Jpg",
       socialLinks: [
-        { name: "GitHub", icon: "github", url: "https://github.com/Sorn-Sophamarinet" },
+        {
+          name: "GitHub",
+          icon: "github",
+          url: "https://github.com/Sorn-Sophamarinet",
+        },
         { name: "Email", icon: "email", url: "mailto:netsorn7777@gmail.com" },
-        { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/sorn-sophamarinet-8a4a4133a/" },
-        { name: "Telegram", icon: "telegram", url: "https://t.me/Sophamarinet_Sorn" }
-      ]
+        {
+          name: "LinkedIn",
+          icon: "linkedin",
+          url: "https://www.linkedin.com/in/sorn-sophamarinet-8a4a4133a/",
+        },
+        {
+          name: "Telegram",
+          icon: "telegram",
+          url: "https://t.me/Sophamarinet_Sorn",
+        },
+      ],
     },
     {
       id: 6,
@@ -88,9 +101,13 @@ export default function AboutUsPage() {
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/Khaagic" },
         { name: "Email", icon: "email", url: "#" },
-        { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/khim-sokha-529b20373?" },
-        { name: "Telegram", icon: "telegram", url: "https://t.me/Khaagic" }
-      ]
+        {
+          name: "LinkedIn",
+          icon: "linkedin",
+          url: "https://www.linkedin.com/in/khim-sokha-529b20373?",
+        },
+        { name: "Telegram", icon: "telegram", url: "https://t.me/Khaagic" },
+      ],
     },
     {
       id: 7,
@@ -100,9 +117,13 @@ export default function AboutUsPage() {
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/hongleap" },
         { name: "Email", icon: "email", url: "mailto:hongleap0000@gmail.com" },
-        { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/pho-hongleap-14abb5342/" },
-        { name: "Telegram", icon: "telegram", url: "https://t.me/Phohongleap" }
-      ]
+        {
+          name: "LinkedIn",
+          icon: "linkedin",
+          url: "https://www.linkedin.com/in/pho-hongleap-14abb5342/",
+        },
+        { name: "Telegram", icon: "telegram", url: "https://t.me/Phohongleap" },
+      ],
     },
     {
       id: 8,
@@ -110,12 +131,28 @@ export default function AboutUsPage() {
       role: "Full Stack",
       image: "../memberteam/vannarithVr.jpg",
       socialLinks: [
-        { name: "GitHub", icon: "github", url: " https://github.com/vannarith10" },
-        { name: "Email", icon: "email", url: "mailto: vyra.vannarith27@gmail.com" },
-        { name: "LinkedIn", icon: "linkedin", url: " https://www.linkedin.com/in/vyra-vannarith-7604a6333" },
-        { name: "Telegram", icon: "telegram", url: "https://t.me/vannarith_vr" }
-      ]
-    }
+        {
+          name: "GitHub",
+          icon: "github",
+          url: " https://github.com/vannarith10",
+        },
+        {
+          name: "Email",
+          icon: "email",
+          url: "mailto: vyra.vannarith27@gmail.com",
+        },
+        {
+          name: "LinkedIn",
+          icon: "linkedin",
+          url: " https://www.linkedin.com/in/vyra-vannarith-7604a6333",
+        },
+        {
+          name: "Telegram",
+          icon: "telegram",
+          url: "https://t.me/vannarith_vr",
+        },
+      ],
+    },
   ];
 
   // Mentors data
@@ -126,11 +163,19 @@ export default function AboutUsPage() {
       role: "Mentor",
       image: "../mentor/KimChansokpheng.jpg",
       socialLinks: [
-        { name: "GitHub", icon: "github", url: "https://github.com/sokpheng001" },
-        { name: "Email", icon: "email", url: "mailto:kimchansokpheng123@gmail.com" },
+        {
+          name: "GitHub",
+          icon: "github",
+          url: "https://github.com/sokpheng001",
+        },
+        {
+          name: "Email",
+          icon: "email",
+          url: "mailto:kimchansokpheng123@gmail.com",
+        },
         { name: "LinkedIn", icon: "linkedin", url: "#" },
-        { name: "Telegram", icon: "telegram", url: "https://t.me/sokpheng001" }
-      ]
+        { name: "Telegram", icon: "telegram", url: "https://t.me/sokpheng001" },
+      ],
     },
     {
       id: 2,
@@ -141,9 +186,9 @@ export default function AboutUsPage() {
         { name: "GitHub", icon: "github", url: "https://github.com/lyzhiaa" },
         { name: "Email", icon: "email", url: "mailto:lyzhiaeung@gmail.com" },
         { name: "LinkedIn", icon: "linkedin", url: "#" },
-        { name: "Telegram", icon: "telegram", url: "https://t.me/lyzhia" }
-      ]
-    }
+        { name: "Telegram", icon: "telegram", url: "https://t.me/lyzhia" },
+      ],
+    },
   ];
 
   // Social media icon component
@@ -152,32 +197,52 @@ export default function AboutUsPage() {
       switch (icon) {
         case "github":
           return (
-            <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="w-3 h-3 text-white"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 4.624-5.479 4.862.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
             </svg>
           );
         case "email":
           return (
-            <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 640 640">
-              <path d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z"/>
+            <svg
+              className="w-3 h-3 text-white"
+              fill="currentColor"
+              viewBox="0 0 640 640"
+            >
+              <path d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z" />
             </svg>
           );
         case "linkedin":
           return (
-            <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="w-3 h-3 text-white"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.047-1.852-3.047-1.853 0-2.136 1.445-2.136 2.939v5.677H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
             </svg>
           );
         case "facebook":
           return (
-            <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="w-3 h-3 text-white"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
             </svg>
           );
         case "telegram":
           return (
-            <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            <svg
+              className="w-3 h-3 text-white"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
             </svg>
           );
         default:
@@ -186,7 +251,10 @@ export default function AboutUsPage() {
     };
 
     return (
-      <a href={url} className="w-6 h-6 bg-gray-700 rounded-full flex items-center justify-center hover:bg-gray-600 transition-colors">
+      <a
+        href={url}
+        className="w-6 h-6 bg-gray-700 rounded-full flex items-center justify-center hover:bg-gray-600 transition-colors"
+      >
         {getIcon()}
       </a>
     );
@@ -194,6 +262,7 @@ export default function AboutUsPage() {
 
   return (
     <div className="min-h-screen">
+      {/* about */}
       <section className="relative h-[90vh] flex items-center justify-center">
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -203,13 +272,12 @@ export default function AboutUsPage() {
         />
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
-          <h1 className="text-section-headings mb-6" data-aos="fade-down" data-aos-delay="200">
-            About Us
-          </h1>
-          <p className="text-xl md:text-2xl mb-8 leading-relaxed text-white" data-aos="fade-up" data-aos-delay="400">
-            DocuHub is your trusted platform for discovering academic documents, sharing your work, and connecting with mentors — all in one place.
+          <h1 className=" text-hero-title  text-white mb-6">About Us</h1>
+          <p className="text-xl md:text-2xl mb-8 leading-relaxed text-white">
+            DocuHub is your trusted platform for discovering academic documents,
+            sharing your work, and connecting with mentors — all in one place.
           </p>
-          <div data-aos="fade-up" data-aos-delay="600">
+          <div>
             <button className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-8 py-3 rounded-lg text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg">
               See more
             </button>
@@ -219,26 +287,28 @@ export default function AboutUsPage() {
 
       {/* Our vision */}
       <section className="py-20 px-6 bg-background">
-        <div className="text-center mb-12" data-aos="fade-down">
-                     <h1 className="text-4xl md:text-5xl font-bold text-[#1E2A38] dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:mx-auto dark:max-w-4xl dark:text-center">
-                       About Us
-                     </h1>
+        <div className="text-center mb-12">
+          <h1 className="text-section-headings-1 font-bold  text-foreground dark:card dark:px-6 dark:py-4 dark:rounded-lg dark:mx-auto dark:max-w-4xl dark:text-center">
+            About Us
+          </h1>
         </div>
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 p-10 items-center">
-            <div data-aos="zoom-out-right">
-                             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-[#1E2A38] dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
-                               The Vision Behind DocuHub
-                             </h2>
-               <p className="text-lg text-gray-500 dark:text-gray-300 font-bold mb-6 leading-relaxed transition-colors duration-300">
-                 DocuHub was created with a simple but powerful vision — to make
-                 high-quality academic resources available to all.
-               </p>
-               <p className="text-lg text-gray-500 dark:text-gray-300 font-bold leading-relaxed transition-colors duration-300">
-               DocuHub bridges the gap by curating an extensive repository of thousands of scholarly papers, journals, datasets, and educational tools, all centralized in one intuitive platform. 
-               </p>
+            <div>
+              <h2 className="text-section-headings font-bold mb-6 text-foreground dark:text-white dark:card dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
+                The Vision Behind DocuHub
+              </h2>
+              <p className="text-body-text text-foreground dark:text-descript-1 font-bold mb-6 leading-relaxed transition-colors duration-300">
+                DocuHub was created with a simple but powerful vision — to make
+                high-quality academic resources available to all.
+              </p>
+              <p className="text-body-text text-gray-500 dark:text-descript font-bold leading-relaxed transition-colors duration-300">
+                DocuHub bridges the gap by curating an extensive repository of
+                thousands of scholarly papers, journals, datasets, and
+                educational tools, all centralized in one intuitive platform.
+              </p>
             </div>
-            <div className="flex justify-center" data-aos="zoom-out-left">
+            <div className="flex justify-center">
               <div className="relative group" id="mouse-follow-container">
                 {/* Blue L-shape decoration (top-left) */}
                 <div className="absolute -top-4 -left-4 w-20 h-20 bg-blue-500 rounded-tl-2xl z-0 animate-bounce animate-delay-1000"></div>
@@ -270,7 +340,7 @@ export default function AboutUsPage() {
       <section className="py-10 px-6 bg-background">
         <div className="max-w-6xl mx-auto ">
           <div className="grid md:grid-cols-2 gap-25 items-center">
-            <div className="flex justify-center order-2 md:order-1" data-aos="flip-left">
+            <div className="flex justify-center order-2 md:order-1">
               <div className="">
                 <img
                   src="https://scontent.fpnh10-1.fna.fbcdn.net/v/t39.30808-6/485805556_657978406982663_226099142501297961_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHOVCAKMqhT1nWu_6QRUBnEjhPsJNu8uLCOE-wk27y4sD2edMSRtA7M1sYwV_hhgMFTpfAtyylUYvyFAK3K-ck_&_nc_ohc=4VV0-IX7p14Q7kNvwF8ZY1U&_nc_oc=AdnRGQ3m26_rfpeNZ9CQnftoFVUVi4h2VW-o504K502lLaQrkqGW6Ezm4SFL4vUxTBI&_nc_zt=23&_nc_ht=scontent.fpnh10-1.fna&_nc_gid=mg7-FqUo3CUykmpM3wGQrA&oh=00_AfWz5WCH7RinY3xIXqrdHDuYK-W2GReX9vHddhvA7Kku5w&oe=68B2286B"
@@ -279,14 +349,14 @@ export default function AboutUsPage() {
                 />
               </div>
             </div>
-            <div className="order-1 md:order-2" data-aos="flip-right">
-              <div className="inline-block bg-[#F59E0B] hover:bg-[#D97706] text-white px-4 py-2 rounded-full text-sm font-semibold mb-4">
+            <div className="order-1 md:order-2">
+              <div className="inline-block bg-[#F59E0B] hover:bg-[#D97706] text-foreground px-4 py-2 rounded-full text-small-text font-semibold mb-4">
                 Our Story
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-[#1E2A38] dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
+              <h2 className="text-section-headings font-bold mb-6 dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
                 How It All Started
               </h2>
-              <p className="text-lg text-gray-500 dark:text-gray-300 font-bold leading-relaxed mb-8 transition-colors duration-300">
+              <p className="text-body-text text-dark-1 dark:text-white font-bold leading-relaxed mb-8 transition-colors duration-300">
                 We started DocuHub to transform how academic knowledge is
                 shared. Students, mentors, and researchers struggled with
                 scattered papers and slow feedback, so we built one hub where
@@ -298,53 +368,52 @@ export default function AboutUsPage() {
                   Our mission is to:
                 </h3>
               </div>
-                    <ul className="space-y-4 text-gray-700 dark:text-gray-300 transition-colors duration-300">
-                   <li className="flex items-start gap-3">
-                     <div className=" rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                       <svg
-                         className="w-5 h-5 text-[#F59E0B] dark:text-orange-400"
-                         fill="currentColor"
-                         viewBox="0 0 640 640"
-                       >
-                         <path d="M64 96C46.3 96 32 110.3 32 128C32 145.7 46.3 160 64 160L72 160L72 224L32 224L32 336C69.6 345.4 96 379.2 96 418L96 512C96 529.7 110.3 544 128 544L160 544C177.7 544 192 529.7 192 512L192 448C192 395 235 352 288 352C294.4 352 300.7 352.6 306.7 353.8C341.4 304.3 398.9 272 464 272C492.6 272 519.6 278.2 544 289.4L544 224L504 224L504 160L512 160C529.7 160 544 145.7 544 128C544 110.3 529.7 96 512 96L64 96zM456 160L456 224L376 224L376 160L456 160zM328 160L328 224L248 224L248 160L328 160zM120 160L200 160L200 224L120 224L120 160zM608 464C608 384.5 543.5 320 464 320C384.5 320 320 384.5 320 464C320 543.5 384.5 608 464 608C543.5 608 608 543.5 608 464zM521.4 403.1C528.5 408.3 530.1 418.3 524.9 425.4L460.9 513.4C458.1 517.2 453.9 519.6 449.2 519.9C444.5 520.2 439.9 518.6 436.6 515.3L396.6 475.3C390.4 469.1 390.4 458.9 396.6 452.7C402.8 446.5 413 446.5 419.2 452.7L446 479.5L499 406.6C504.2 399.5 514.2 397.9 521.4 403.1z"/>
-                       </svg>
-                     </div>
-                     <span className="text-lg text-gray-500 dark:text-gray-300 font-bold transition-colors duration-300">
-                       Bridge the gap between knowledge creators and seekers.
-                     </span>
-                   </li>
-                 <li className="flex items-start gap-3">
-                   <div className=" rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                     <svg
-                       className="w-5 h-5 text-[#F59E0B] dark:text-orange-400"
-                       fill="currentColor"
-                       viewBox="0 0 640 640"
-                     >
-                       <path d="M415.9 344L225 344C227.9 408.5 242.2 467.9 262.5 511.4C273.9 535.9 286.2 553.2 297.6 563.8C308.8 574.3 316.5 576 320.5 576C324.5 576 332.2 574.3 343.4 563.8C354.8 553.2 367.1 535.8 378.5 511.4C398.8 467.9 413.1 408.5 416 344zM224.9 296L415.8 296C413 231.5 398.7 172.1 378.4 128.6C367 104.2 354.7 86.8 343.3 76.2C332.1 65.7 324.4 64 320.4 64C316.4 64 308.7 65.7 297.5 76.2C286.1 86.8 273.8 104.2 262.4 128.6C242.1 172.1 227.8 231.5 224.9 296zM176.9 296C180.4 210.4 202.5 130.9 234.8 78.7C142.7 111.3 74.9 195.2 65.5 296L176.9 296zM65.5 344C74.9 444.8 142.7 528.7 234.8 561.3C202.5 509.1 180.4 429.6 176.9 344L65.5 344zM463.9 344C460.4 429.6 438.3 509.1 406 561.3C498.1 528.6 565.9 444.8 575.3 344L463.9 344zM575.3 296C565.9 195.2 498.1 111.3 406 78.7C438.3 130.9 460.4 210.4 463.9 296L575.3 296z"/>
-                     </svg>
-                   </div>
-                   <span className="text-lg text-gray-500 dark:text-gray-300 font-bold transition-colors duration-300">
-                     Make academic resources accessible to everyone, anytime,
-                     anywhere.
-                   </span>
-                 </li>
-                 <li className="flex items-start gap-3">
-                   <div className=" rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                     <svg
-                       className="w-5 h-5 text-[#F59E0B] dark:text-orange-400"
-                       fill="currentColor"
-                       viewBox="0 0 640 640"
-                     >
-                       <path d="M320 64C355.3 64 384 92.7 384 128C384 163.3 355.3 192 320 192C284.7 192 256 163.3 256 128C256 92.7 284.7 64 320 64zM416 376C416 401 403.3 423 384 435.9L384 528C384 554.5 362.5 576 336 576L304 576C277.5 576 256 554.5 256 528L256 435.9C236.7 423 224 401 224 376L224 336C224 283 267 240 320 240C373 240 416 283 416 336L416 376zM160 96C190.9 96 216 121.1 216 152C216 182.9 190.9 208 160 208C129.1 208 104 182.9 104 152C104 121.1 129.1 96 160 96zM176 336L176 368C176 400.5 188.1 430.1 208 452.7L208 528C208 529.2 208 530.5 208.1 531.7C199.6 539.3 188.4 544 176 544L144 544C117.5 544 96 522.5 96 496L96 439.4C76.9 428.4 64 407.7 64 384L64 352C64 299 107 256 160 256C172.7 256 184.8 258.5 195.9 262.9C183.3 284.3 176 309.3 176 336zM432 528L432 452.7C451.9 430.2 464 400.5 464 368L464 336C464 309.3 456.7 284.4 444.1 262.9C455.2 258.4 467.3 256 480 256C533 256 576 299 576 352L576 384C576 407.7 563.1 428.4 544 439.4L544 496C544 522.5 522.5 544 496 544L464 544C451.7 544 440.4 539.4 431.9 531.7C431.9 530.5 432 529.2 432 528zM480 96C510.9 96 536 121.1 536 152C536 182.9 510.9 208 480 208C449.1 208 424 182.9 424 152C424 121.1 449.1 96 480 96z"/>
-                     </svg>
-                   </div>
-                   <span className="text-lg text-gray-500 dark:text-gray-300 font-bold transition-colors duration-300">
-                     Foster collaboration and innovation in research and
-                     learning.
-                   </span>
-                 </li>
+              <ul className="space-y-4 text-dark dark:text-descript transition-colors duration-300">
+                <li className="flex items-start gap-3">
+                  <div className=" rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                    <svg
+                      className="w-5 h-5 text-[#F59E0B] dark:text-orange-400"
+                      fill="currentColor"
+                      viewBox="0 0 640 640"
+                    >
+                      <path d="M64 96C46.3 96 32 110.3 32 128C32 145.7 46.3 160 64 160L72 160L72 224L32 224L32 336C69.6 345.4 96 379.2 96 418L96 512C96 529.7 110.3 544 128 544L160 544C177.7 544 192 529.7 192 512L192 448C192 395 235 352 288 352C294.4 352 300.7 352.6 306.7 353.8C341.4 304.3 398.9 272 464 272C492.6 272 519.6 278.2 544 289.4L544 224L504 224L504 160L512 160C529.7 160 544 145.7 544 128C544 110.3 529.7 96 512 96L64 96zM456 160L456 224L376 224L376 160L456 160zM328 160L328 224L248 224L248 160L328 160zM120 160L200 160L200 224L120 224L120 160zM608 464C608 384.5 543.5 320 464 320C384.5 320 320 384.5 320 464C320 543.5 384.5 608 464 608C543.5 608 608 543.5 608 464zM521.4 403.1C528.5 408.3 530.1 418.3 524.9 425.4L460.9 513.4C458.1 517.2 453.9 519.6 449.2 519.9C444.5 520.2 439.9 518.6 436.6 515.3L396.6 475.3C390.4 469.1 390.4 458.9 396.6 452.7C402.8 446.5 413 446.5 419.2 452.7L446 479.5L499 406.6C504.2 399.5 514.2 397.9 521.4 403.1z" />
+                    </svg>
+                  </div>
+                  <span className="text-body-text text-gray-500 dark:text-dark font-bold transition-colors duration-300">
+                    Bridge the gap between knowledge creators and seekers.
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className=" rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                    <svg
+                      className="w-5 h-5 text-[#F59E0B] dark:text-orange-400"
+                      fill="currentColor"
+                      viewBox="0 0 640 640"
+                    >
+                      <path d="M415.9 344L225 344C227.9 408.5 242.2 467.9 262.5 511.4C273.9 535.9 286.2 553.2 297.6 563.8C308.8 574.3 316.5 576 320.5 576C324.5 576 332.2 574.3 343.4 563.8C354.8 553.2 367.1 535.8 378.5 511.4C398.8 467.9 413.1 408.5 416 344zM224.9 296L415.8 296C413 231.5 398.7 172.1 378.4 128.6C367 104.2 354.7 86.8 343.3 76.2C332.1 65.7 324.4 64 320.4 64C316.4 64 308.7 65.7 297.5 76.2C286.1 86.8 273.8 104.2 262.4 128.6C242.1 172.1 227.8 231.5 224.9 296zM176.9 296C180.4 210.4 202.5 130.9 234.8 78.7C142.7 111.3 74.9 195.2 65.5 296L176.9 296zM65.5 344C74.9 444.8 142.7 528.7 234.8 561.3C202.5 509.1 180.4 429.6 176.9 344L65.5 344zM463.9 344C460.4 429.6 438.3 509.1 406 561.3C498.1 528.6 565.9 444.8 575.3 344L463.9 344zM575.3 296C565.9 195.2 498.1 111.3 406 78.7C438.3 130.9 460.4 210.4 463.9 296L575.3 296z" />
+                    </svg>
+                  </div>
+                  <span className="text-body-text text-gray-500 dark:text-dark font-bold transition-colors duration-300">
+                    Make academic resources accessible to everyone, anytime,
+                    anywhere.
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className=" rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                    <svg
+                      className="w-5 h-5 text-[#F59E0B] dark:text-orange-400"
+                      fill="currentColor"
+                      viewBox="0 0 640 640"
+                    >
+                      <path d="M320 64C355.3 64 384 92.7 384 128C384 163.3 355.3 192 320 192C284.7 192 256 163.3 256 128C256 92.7 284.7 64 320 64zM416 376C416 401 403.3 423 384 435.9L384 528C384 554.5 362.5 576 336 576L304 576C277.5 576 256 554.5 256 528L256 435.9C236.7 423 224 401 224 376L224 336C224 283 267 240 320 240C373 240 416 283 416 336L416 376zM160 96C190.9 96 216 121.1 216 152C216 182.9 190.9 208 160 208C129.1 208 104 182.9 104 152C104 121.1 129.1 96 160 96zM176 336L176 368C176 400.5 188.1 430.1 208 452.7L208 528C208 529.2 208 530.5 208.1 531.7C199.6 539.3 188.4 544 176 544L144 544C117.5 544 96 522.5 96 496L96 439.4C76.9 428.4 64 407.7 64 384L64 352C64 299 107 256 160 256C172.7 256 184.8 258.5 195.9 262.9C183.3 284.3 176 309.3 176 336zM432 528L432 452.7C451.9 430.2 464 400.5 464 368L464 336C464 309.3 456.7 284.4 444.1 262.9C455.2 258.4 467.3 256 480 256C533 256 576 299 576 352L576 384C576 407.7 563.1 428.4 544 439.4L544 496C544 522.5 522.5 544 496 544L464 544C451.7 544 440.4 539.4 431.9 531.7C431.9 530.5 432 529.2 432 528zM480 96C510.9 96 536 121.1 536 152C536 182.9 510.9 208 480 208C449.1 208 424 182.9 424 152C424 121.1 449.1 96 480 96z" />
+                    </svg>
+                  </div>
+                  <span className="text-body-text text-gray-500 dark:text-dark font-bold transition-colors duration-300">
+                    Foster collaboration and innovation in research and
+                    learning.
+                  </span>
+                </li>
               </ul>
-              
             </div>
           </div>
         </div>
@@ -355,20 +424,20 @@ export default function AboutUsPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div data-aos="zoom-out-left">
-              <div className="inline-block bg-[#F59E0B] hover:bg-[#D97706] text-white px-4 py-2 rounded-full text-sm font-semibold mb-4">
+              <div className="inline-block bg-[#F59E0B] hover:bg-[#D97706] text-white px-4 py-2 rounded-full text-small-text font-semibold mb-4">
                 Our Values
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-[#1E2A38] dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground dark:text-white dark:bg-background dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
                 What We Stand For
               </h2>
-              <p className="text-lg text-gray-500 dark:text-gray-300 font-bold leading-relaxed mb-8 transition-colors duration-300">
+              <p className="text-body-text text-foreground dark:text-descript-1   leading-relaxed mb-8 transition-colors duration-300">
                 We started DocuHub to transform how academic knowledge is
                 shared. Students, mentors, and researchers struggled with
                 scattered papers and slow feedback, so we built one hub where
                 every paper and idea can find its audience.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2" data-aos="fade-up" data-aos-delay="100">
+                <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <div className=" rounded-lg flex items-center justify-center">
                       <svg
@@ -379,16 +448,16 @@ export default function AboutUsPage() {
                         <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
                       </svg>
                     </div>
-                    <h3 className="text-lg font-bold text-[#1E2A38] dark:text-white transition-colors duration-300">
+                    <h3 className="text-buttons text-dark dark:text-white transition-colors duration-300">
                       Collaboration
                     </h3>
                   </div>
-                  <p className="text-gray-500 dark:text-gray-300 text-sm font-bold transition-colors duration-300">
+                  <p className="text-gray-500 dark:text-descipt text-small-text transition-colors duration-300">
                     We believe knowledge grows when shared.
                   </p>
                 </div>
 
-                <div className="space-y-2" data-aos="fade-up" data-aos-delay="200">
+                <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <div className="rounded-lg flex items-center justify-center">
                       <svg
@@ -403,15 +472,16 @@ export default function AboutUsPage() {
                         />
                       </svg>
                     </div>
-                    <h3 className="text-lg font-bold text-[#1E2A38] dark:text-white transition-colors duration-300">Quality</h3>
+                    <h3 className="text-buttons text-dark dark:text-white transition-colors duration-300">
+                      Quality
+                    </h3>
                   </div>
-                  <p className="text-gray-500 dark:text-gray-300 text-sm font-bold transition-colors duration-300">
+                  <p className="text-gray-500 dark:text-descipt text-small-text font-bold transition-colors duration-300">
                     We ensure papers meet high standards before publication.
                   </p>
-                  
                 </div>
 
-                <div className="space-y-2" data-aos="fade-up" data-aos-delay="300">
+                <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <div className="rounded-lg flex items-center justify-center">
                       <svg
@@ -427,17 +497,16 @@ export default function AboutUsPage() {
                         />
                       </svg>
                     </div>
-                    <h3 className="text-lg font-bold text-[#1E2A38] dark:text-white transition-colors duration-300">
+                    <h3 className="text-buttons text-dark dark:text-white transition-colors duration-300">
                       Accessibility
                     </h3>
                   </div>
-                  <p className="text-gray-500 dark:text-gray-300 text-sm font-bold transition-colors duration-300">
+                  <p className="text-gray-500 dark:text-descipt text-small-text font-bold transition-colors duration-300">
                     Everyone should have access to learning resources.
                   </p>
-                  
                 </div>
 
-                <div className="space-y-2" data-aos="fade-up" data-aos-delay="400">
+                <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <div className="rounded-lg flex items-center justify-center">
                       <svg
@@ -452,48 +521,47 @@ export default function AboutUsPage() {
                         />
                       </svg>
                     </div>
-                    <h3 className="text-lg font-bold text-[#1E2A38] dark:text-white transition-colors duration-300">
+                    <h3 className="text-buttons text-dark dark:text-white transition-colors duration-300">
                       Innovation
                     </h3>
                   </div>
-                  <p className="text-gray-500 dark:text-gray-300 text-sm font-bold transition-colors duration-300">
+                  <p className="text-gray-500 dark:text-descipt text-small-text font-bold transition-colors duration-300">
                     We keep improving our tools to serve you better.
                   </p>
                 </div>
               </div>
-              
             </div>
 
-            <div className="flex justify-center relative" data-aos="zoom-out-right">
+            <div className="flex justify-center relative">
               <div className="animate-float">
                 <img
                   src="/img/our value.gif"
                   alt="Our Values illustration"
                   className="rounded-lg max-w-md"
                 />
-              <div className="absolute bottom-4 right-4 bg-card rounded-lg shadow-lg p-3 flex items-center gap-2 transition-colors duration-300">
-                <div className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center">
-                  <svg
-                    className="w-5 h-5 text-foreground"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-gray-700 dark:text-gray-300 transition-colors duration-300">
-                    Finished
+                <div className="absolute bottom-4 right-4 bg-card rounded-lg shadow-lg p-3 flex items-center gap-2 transition-colors duration-300">
+                  <div className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center">
+                    <svg
+                      className="w-5 h-5 text-foreground"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
                   </div>
-                  <div className="text-xs text-gray-700 dark:text-gray-300 transition-colors duration-300">
-                    18 <span className="text-green-500">+8 tasks</span>
+                  <div>
+                    <div className="text-sm font-semibold text-gray-700 dark:text-gray-300 transition-colors duration-300">
+                      Finished
+                    </div>
+                    <div className="text-xs text-gray-700 dark:text-gray-300 transition-colors duration-300">
+                      18 <span className="text-green-500">+8 tasks</span>
+                    </div>
                   </div>
                 </div>
-              </div>
               </div>
             </div>
           </div>
@@ -501,16 +569,16 @@ export default function AboutUsPage() {
       </section>
 
       {/* Who We Serve */}
-      <section className="py-10 px-6 bg-background">
+      <section className="py-10 px-6 bg-background relative z-10">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-4xl font-bold text-center mb-12 text-[#1E2A38] dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:mx-auto dark:max-w-4xl" data-aos="fade-up">
+          <h2 className="text-section-headings font-bold text-center mb-12 text-foreground">
             Who We Serve
           </h2>
           <div className="grid md:grid-cols-3 gap-8 ">
-            <div className="bg-card rounded-lg p-6 transition-colors duration-300" data-aos="fade-up" data-aos-delay="100">
+            <div className="bg-card rounded-lg p-6 transition-colors duration-300">
               <div className=" rounded-full flex items-center justify-center mb-4 mx-auto">
                 <svg
-                  className="w-10 h-10 text-[#F59E0B]"
+                  className="w-10 h-10 text-accent"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -521,42 +589,44 @@ export default function AboutUsPage() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold mb-3 text-center text-[#1E2A38] dark:text-white transition-colors duration-300">
+              <h3 className="text-subheadings font-bold mb-3 text-center text-foreground transition-colors duration-300">
                 Public Users
               </h3>
-              <p className="text-foreground dark:text-gray-300 transition-colors duration-300">
+              <p className="text-footer-links  text-descript-color transition-colors duration-300">
                 Access thousands of academic papers, and resources in one place.
               </p>
             </div>
-            <div className="bg-card rounded-lg p-6 transition-colors duration-300" data-aos="fade-up" data-aos-delay="200">
+            <div className="bg-card rounded-lg p-6 transition-colors duration-300">
               <div className=" rounded-full flex items-center justify-center mb-4 mx-auto">
                 <svg
-                  className="w-10 h-10 text-[#F59E0B]"
+                  className="w-10 h-10 text-accent"
                   fill="currentColor"
                   viewBox="0 0 640 640"
                 >
-                  <path d="M80 259.8L289.2 345.9C299 349.9 309.4 352 320 352C330.6 352 341 349.9 350.8 345.9L593.2 246.1C602.2 242.4 608 233.7 608 224C608 214.3 602.2 205.6 593.2 201.9L350.8 102.1C341 98.1 330.6 96 320 96C309.4 96 299 98.1 289.2 102.1L46.8 201.9C37.8 205.6 32 214.3 32 224L32 520C32 533.3 42.7 544 56 544C69.3 544 80 533.3 80 520L80 259.8zM128 331.5L128 448C128 501 214 544 320 544C426 544 512 501 512 448L512 331.4L369.1 390.3C353.5 396.7 336.9 400 320 400C303.1 400 286.5 396.7 270.9 390.3L128 331.4z"/>
+                  <path d="M80 259.8L289.2 345.9C299 349.9 309.4 352 320 352C330.6 352 341 349.9 350.8 345.9L593.2 246.1C602.2 242.4 608 233.7 608 224C608 214.3 602.2 205.6 593.2 201.9L350.8 102.1C341 98.1 330.6 96 320 96C309.4 96 299 98.1 289.2 102.1L46.8 201.9C37.8 205.6 32 214.3 32 224L32 520C32 533.3 42.7 544 56 544C69.3 544 80 533.3 80 520L80 259.8zM128 331.5L128 448C128 501 214 544 320 544C426 544 512 501 512 448L512 331.4L369.1 390.3C353.5 396.7 336.9 400 320 400C303.1 400 286.5 396.7 270.9 390.3L128 331.4z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold mb-3 text-center text-[#1E2A38] dark:text-white transition-colors duration-300">
+              <h3 className="text-subheadings font-bold mb-3 text-center text-foreground transition-colors duration-300">
                 Student
               </h3>
-              <p className="text-foreground dark:text-gray-300 transition-colors duration-300">
-              Showcase research, get mentorship, access feedback.
+              <p className="text-footer-links text-descript transition-colors duration-300">
+                Showcase research, get mentorship, access feedback.
               </p>
             </div>
-            <div  className="bg-card rounded-lg p-6 transition-colors duration-300" data-aos="fade-up" data-aos-delay="300">
+            <div className="bg-card rounded-lg p-6 transition-colors duration-300">
               <div className=" rounded-full flex items-center justify-center mb-4 mx-auto">
                 <svg
-                  className="w-10 h-10 text-[#F59E0B]"
+                  className="w-10 h-10 text-accent"
                   fill="currentColor"
                   viewBox="0 0 640 640"
                 >
-                  <path d="M320 80C377.4 80 424 126.6 424 184C424 241.4 377.4 288 320 288C262.6 288 216 241.4 216 184C216 126.6 262.6 80 320 80zM96 152C135.8 152 168 184.2 168 224C168 263.8 135.8 296 96 296C56.2 296 24 184.2 24 224C24 184.2 56.2 152 96 152zM96 152C135.8 152 168 184.2 168 224C168 263.8 135.8 296 96 296C56.2 296 24 184.2 24 224C24 184.2 56.2 152 96 152zM0 480C0 409.3 57.3 352 128 352C140.8 352 153.2 353.9 164.9 357.4C132 394.2 112 442.8 112 496L112 512C112 523.4 114.4 534.2 118.7 544L32 544C14.3 544 0 529.7 0 512L0 480zM521.3 544C525.6 534.2 528 523.4 528 512L528 496C528 442.8 508 394.2 475.1 357.4C486.8 353.9 499.2 352 512 352C582.7 352 640 409.3 640 480L640 512C640 529.7 625.7 544 608 544L521.3 544zM472 224C472 184.2 504.2 152 544 152C583.8 152 616 184.2 616 224C616 263.8 583.8 296 544 296C504.2 296 472 263.8 472 224zM160 496C160 407.6 231.6 336 320 336C408.4 336 480 407.6 480 496L480 512C480 529.7 465.7 544 448 544L192 544C174.3 544 160 529.7 160 512L160 496z"/>
+                  <path d="M320 80C377.4 80 424 126.6 424 184C424 241.4 377.4 288 320 288C262.6 288 216 241.4 216 184C216 126.6 262.6 80 320 80zM96 152C135.8 152 168 184.2 168 224C168 263.8 135.8 296 96 296C56.2 296 24 184.2 24 224C24 184.2 56.2 152 96 152zM96 152C135.8 152 168 184.2 168 224C168 263.8 135.8 296 96 296C56.2 296 24 184.2 24 224C24 184.2 56.2 152 96 152zM0 480C0 409.3 57.3 352 128 352C140.8 352 153.2 353.9 164.9 357.4C132 394.2 112 442.8 112 496L112 512C112 523.4 114.4 534.2 118.7 544L32 544C14.3 544 0 529.7 0 512L0 480zM521.3 544C525.6 534.2 528 523.4 528 512L528 496C528 442.8 508 394.2 475.1 357.4C486.8 353.9 499.2 352 512 352C582.7 352 640 409.3 640 480L640 512C640 529.7 625.7 544 608 544L521.3 544zM472 224C472 184.2 504.2 152 544 152C583.8 152 616 184.2 616 224C616 263.8 583.8 296 544 296C504.2 296 472 263.8 472 224zM160 496C160 407.6 231.6 336 320 336C408.4 336 480 407.6 480 496L480 512C480 529.7 465.7 544 448 544L192 544C174.3 544 160 529.7 160 512L160 496z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold mb-3 text-[#1E2A38] dark:text-white text-center transition-colors duration-300">Advisers</h3>
-                             <p className="text-foreground dark:text-gray-300 transition-colors duration-300">
+              <h3 className="text-subheadings font-bold mb-3 text-foreground text-center transition-colors duration-300">
+                Advisers
+              </h3>
+              <p className="text-footer-links text-descript transition-colors duration-300">
                 Guide students, review work, provide expertise.
               </p>
             </div>
@@ -565,23 +635,23 @@ export default function AboutUsPage() {
       </section>
 
       {/* Our mentors */}
-      <section className="py-15 px-6 bg-background">
-        <div className="text-center mb-[100px]" data-aos="zoom-out-right">
-          <h2 className="text-4xl md:text-4xl font-bold text-[#1E2A38] dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:mx-auto dark:max-w-4xl">
+      <section className="py-15 px-6 bg-background relative z-10">
+        <div className="text-center mb-[100px]">
+          <h2 className="text-section-headings font-bold text-foreground">
             Our Mentors
           </h2>
         </div>
-                <div className="max-w-6xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="flex justify-center gap-25 flex-wrap">
             {mentors.map((mentor, index) => (
-              <div key={mentor.id} className="relative" data-aos={index === 0 ? "zoom-out-left" : "zoom-out-right"} data-aos-delay={index * 100}>
+              <div key={mentor.id} className="relative z-20">
                 {/* Blue L-shape decoration (top-left) */}
-                <div className="absolute -top-4 -left-4 w-20 h-20 bg-blue-500 rounded-tl-2xl z-0"></div>
+                <div className="absolute -top-3 -left-3 w-16 h-16 bg-secondary rounded-tl-lg z-20"></div>
                 {/* Orange L-shape decoration (bottom-right) */}
-                <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-[#F59E0B] rounded-br-2xl z-0"></div>
+                <div className="absolute -bottom-3 -right-3 w-16 h-16 bg-accent rounded-br-lg z-20"></div>
 
                 {/* Main card content */}
-                <div className="relative bg-card rounded-lg shadow-lg p-10 max-w-lg z-10 transition-colors duration-300">
+                <div className="relative bg-card rounded-lg shadow-lg p-10 max-w-lg z-20 transition-colors duration-300">
                   <div className="flex items-start space-x-8">
                     <img
                       src={mentor.image}
@@ -589,15 +659,19 @@ export default function AboutUsPage() {
                       className="w-40 h-40 rounded-lg object-cover -mt-10"
                     />
                     <div className="flex-1">
-                      <h3 className="text-xl font-bold text-[#1E2A38] dark:text-white mb-2 transition-colors duration-300">
+                      <h3 className="text-subheadings font-bold text-foreground mb-2 transition-colors duration-300">
                         {mentor.name}
                       </h3>
-                      <p className="text-[#F59E0B] dark:text-orange-400 text-sm font-medium mb-4 text-center">
+                      <p className="text-accent text-small-text font-medium mb-4 text-center">
                         {mentor.role}
                       </p>
                       <div className="flex space-x-4 justify-center">
                         {mentor.socialLinks.map((social, socialIndex) => (
-                          <SocialIcon key={socialIndex} icon={social.icon} url={social.url} />
+                          <SocialIcon
+                            key={socialIndex}
+                            icon={social.icon}
+                            url={social.url}
+                          />
                         ))}
                       </div>
                     </div>
@@ -610,20 +684,20 @@ export default function AboutUsPage() {
       </section>
 
       {/* Our Team Member Section */}
-      <section className="py-20 px-6 bg-background mb-25">
-        <div className="text-center mb-[150px]" data-aos="zoom-out-up">
-          <h2 className="text-4xl md:text-4xl font-bold text-[#1E2A38] dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:mx-auto dark:max-w-4xl">
+      <section className="py-20 px-6 bg-background mb-25 relative z-10">
+        <div className="text-center mb-[150px]">
+          <h2 className="text-section-headings font-bold text-foreground">
             Our Team Members
           </h2>
         </div>
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-20">
-            {teamMembers.map((member, index) => (
-              <div key={member.id} className="relative" data-aos="zoom-out-down" data-aos-delay={index * 100}>
+            {teamMembers.map((member) => (
+              <div key={member.id} className="relative">
                 {/* Blue L-shape decoration (top-left) */}
-                <div className="absolute -top-3 -left-3 w-16 h-16 bg-blue-500 rounded-tl-xl z-0"></div>
+                <div className="absolute -top-2 -left-2 w-12 h-12 bg-secondary rounded-tl-lg -z-10"></div>
                 {/* Orange L-shape decoration (bottom-right) */}
-                <div className="absolute -bottom-3 -right-3 w-16 h-16 bg-[#F59E0B] rounded-br-xl"></div>
+                <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-accent rounded-br-lg -z-10"></div>
 
                 {/* Main card content */}
                 <div className="relative bg-card rounded-lg shadow-lg p-8 z-10 transition-colors duration-300">
@@ -634,19 +708,23 @@ export default function AboutUsPage() {
                       className="w-35 h-35 rounded-sm object-cover mx-auto mb-3 -mt-20 border-2 border-white shadow-lg"
                     />
                     <div className="mb-3">
-                      <h3 className="text-lg font-bold text-[#1E2A38] dark:text-white mb-1 leading-tight transition-colors duration-300">
-                        {member.name.split(' ')[0]}
+                      <h3 className="text-subheadings font-bold text-foreground mb-1 leading-tight transition-colors duration-300">
+                        {member.name.split(" ")[0]}
                       </h3>
-                      <p className="text-lg font-bold text-[#1E2A38] dark:text-white transition-colors duration-300">
-                        {member.name.split(' ').slice(1).join(' ')}
+                      <p className="text-subheadings font-bold text-foreground transition-colors duration-300">
+                        {member.name.split(" ").slice(1).join(" ")}
                       </p>
                     </div>
-                    <p className="text-[#F59E0B] dark:text-orange-400 text-xs font-bold mb-3">
+                    <p className="text-accent text-small-text font-bold mb-3">
                       {member.role}
                     </p>
                     <div className="flex justify-center space-x-2">
                       {member.socialLinks.map((social, socialIndex) => (
-                        <SocialIcon key={socialIndex} icon={social.icon} url={social.url} />
+                        <SocialIcon
+                          key={socialIndex}
+                          icon={social.icon}
+                          url={social.url}
+                        />
                       ))}
                     </div>
                   </div>
@@ -656,9 +734,6 @@ export default function AboutUsPage() {
           </div>
         </div>
       </section>
-      
     </div>
-
-
   );
 }

@@ -7,7 +7,8 @@ import HorizontalCardCarousel from '@/components/carousel/horizontalCardCarousel
 import FeatureCardGrid from '@/components/cardGrid/FeatureCardGrid';
 import AdventureSection from '@/components/ctaBanner/CtaBanner';
 import WorksCardGrid from '@/components/cardGrid/WorksCardGrid';
-import FeedbackCarousel from '@/components/carousel/FeedbackCarousel';
+import FeedbackCardCarousel from '@/components/carousel/FeedbackCarousel';
+import { useTranslation } from 'next-i18next';
 
 // Sample research paper data
 const researchPapers = [
@@ -143,6 +144,7 @@ const feedbacksData = [
 ];
 
 export default function Home() {
+  const { t } = useTranslation('common');
   const handleViewPaper = (paperId: number) => {
     console.log('View paper:', paperId);
     // Add your view paper logic here
@@ -217,16 +219,14 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/60"></div>
           <div className="relative z-10">
             <h1 className="text-4xl font-bold text-white mb-4">
-              We Prominent Truly Trusted
+              {t('banner.title')}
             </h1>
-            <p className="text-xl text-gray-200">
-              Hear what our users have to say
-            </p>
+            <p className="text-xl text-gray-200">{t('banner.subtitle')}</p>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto">
-          <FeedbackCarousel />
+          <FeedbackCardCarousel />
         </div>
       </div>
     </div>

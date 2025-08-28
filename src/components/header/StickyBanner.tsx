@@ -1,20 +1,20 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import Link from 'next/link';
+import { Mail, Phone } from 'lucide-react';
 
 export default function StickyBanner() {
   return (
-    <div className="fixed top-0 left-0 w-full z-50 bg-[#1e2a38] text-white py-3 px-2">
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
+    <div className="fixed top-0 left-0 w-full z-50 bg-[#1e2a38] text-white py-2 sm:py-3 px-2">
+      <div className="max-w-7xl mx-auto flex flex-wrap gap-y-2 justify-between items-center">
         {/* Left Section - Contact Information */}
-        <div className="flex items-center space-x-6">
+        <div className="flex items-center gap-4 sm:gap-6">
           {/* Email */}
           <div className="flex items-center space-x-2">
             <Mail className="h-4 w-4 text-accent" />
             <a
               href="mailto:docuhub@gmail.com"
-              className="text-sm hover:text-accent transition-colors"
+              className="text-xs sm:text-sm hover:text-accent transition-colors"
             >
               docuhub@gmail.com
             </a>
@@ -25,7 +25,7 @@ export default function StickyBanner() {
             <Phone className="h-4 w-4 text-accent" />
             <a
               href="tel:+85512312123"
-              className="text-sm hover:text-accent transition-colors"
+              className="text-xs sm:text-sm hover:text-accent transition-colors"
             >
               +855-123-12123
             </a>
@@ -33,13 +33,15 @@ export default function StickyBanner() {
         </div>
 
         {/* Right Section - Social Media */}
-        <div className="flex items-center space-x-4">
-          <span className="text-sm font-medium">Follow Us:</span>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <span className="hidden sm:inline text-sm font-medium">
+            Follow Us:
+          </span>
 
           {/* Social Media Icons */}
-          <div className="flex gap-3">
+          <div className="flex gap-2 sm:gap-3">
             {/* Facebook */}
-            <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
               <a href="#" className="text-gray-400 hover:text-white">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -54,7 +56,7 @@ export default function StickyBanner() {
             </div>
 
             {/* Instagram */}
-            <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
               <a href="#" className="text-gray-400 hover:text-white">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -69,7 +71,7 @@ export default function StickyBanner() {
             </div>
 
             {/* GitHub */}
-            <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
               <a href="#" className="text-gray-400 hover:text-white">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +86,7 @@ export default function StickyBanner() {
             </div>
 
             {/* YouTube */}
-            <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
               <a href="#" className="text-gray-400 hover:text-white">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
