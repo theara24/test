@@ -9,6 +9,8 @@
   --accent: #f59e0b;
   --accent-hover: #e38519;
   --secondary-hover: #1951cc;
+  --accent-hover: #e38519;
+  --secondary-hover: #1951cc;
   --background-light: #f3f4f6;
   --background-dark: #0f172a;
   --text-white: #ffffff;
@@ -47,6 +49,7 @@
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --secondary-hover: var(--secondary-hover);
   --secondary-hover: var(--secondary-hover);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);

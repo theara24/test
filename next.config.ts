@@ -1,9 +1,26 @@
-// next.config.ts
 import { i18n } from './next-i18next.config';
 
 const nextConfig = {
   reactStrictMode: true,
   i18n,
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: 'randomuser.me' },
+      { protocol: 'https', hostname: 'storage.googleapis.com' },
+      {
+        protocol: 'https',
+        hostname: 'picnie-data.s3.ap-south-1.amazonaws.com',
+      },
+      { protocol: 'https', hostname: 'idpdefault.s3.ap-south-1.amazonaws.com' },
+      { protocol: 'https', hostname: 'data-flair.training' },
+      {
+        protocol: 'https',
+        hostname: 'instructor-academy.onlinecoursehost.com',
+      },
+      // Add this line for your Anima images
+      { protocol: 'https', hostname: 'c.animaapp.com' },
+    ],
+  },
 };
 
 export default nextConfig;

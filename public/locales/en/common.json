@@ -5,6 +5,9 @@
   "contact": "Contact Us",
   "signup": "Sign Up",
 
+  "newDocuments": "New Documents Post",
+  "popularDocuments": "Most Popular Documents",
+
   "adventureTitle": "Your research, wherever you are",
   "adventureDescription": "Access your documents anytime from your computer, phone, or tablet by syncing with trusted cloud services like DocuHub Cloud, Dropbox, and OneDrive. Available on Windows, macOS, Linux, Android, and iOS — even in a lightweight terminal app for tech-savvy researchers.",
   "getDocuments": "Get Documents",
@@ -86,8 +89,8 @@
   "feedbackHeading": "We Prominent Truly Trusted",
   "feedbackSubtitle": "Hear what our users have to say",
 
-
   "banner": {
     "title": "We Prominent Truly Trusted",
-    "subtitle": "Hear what our users have to say"}
+    "subtitle": "Hear what our users have to say"
+  }
 }

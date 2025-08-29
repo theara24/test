@@ -4,7 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FC } from 'react';
 import { useTranslation } from 'next-i18next';
-import { Button } from '../ui/button';
+// import { Button } from '../ui/button';
+import { usePathname } from 'next/navigation';
 
 interface ContactFooterProps {
   social?: string;
@@ -13,12 +14,25 @@ interface ContactFooterProps {
 }
 
 const ContactFooter: FC<ContactFooterProps> = () => {
+  const pathname = usePathname();
   const { t } = useTranslation('common'); // Matches your JSON file
 
+  const hiddenPaths = [
+    '/login',
+    '/register',
+    '/dashboard',
+    '/student',
+    '/mentor',
+  ];
+  const shouldHide = hiddenPaths.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`)
+  );
+  if (shouldHide) return null;
+
   return (
-    <footer className="w-full bg-[#1e2a38] text-gray-400 mt-20">
+    <footer className="w-full mt-20 bg-primary text-foreground/70">
       {/* CTA Section */}
-      <div className="relative -top-30 w-[95%] max-w-6xl bg-[var(--accent)] rounded-xl py-12 px-6 text-center shadow-lg mx-auto">
+      <div className="relative -top-30 w-[95%] max-w-6xl bg-accent rounded-xl py-12 px-6 text-center shadow-lg mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-white">
           {t('cta_title')}
         </h2>
@@ -26,8 +40,8 @@ const ContactFooter: FC<ContactFooterProps> = () => {
           {t('cta_desc')}
         </p>
         <Link
-          href="/signup"
-          className="inline-block mt-8 bg-[var(--secondary)] hover:bg-[var(--secondary-hover)] text-white px-6 py-3 rounded-lg font-semibold transition-all text-sm md:text-base"
+          href="#"
+          className="inline-block mt-8 bg-secondary hover:bg-[var(--secondary-hover)] text-white px-6 py-3 rounded-lg font-semibold transition-all text-sm md:text-base"
         >
           {t('cta_button')}
         </Link>

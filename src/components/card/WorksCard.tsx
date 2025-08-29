@@ -24,7 +24,8 @@ const WorksCard: FC<WorksCardProps> = ({
         mt-[18px] ml-[9px]
         bg-card text-card-foreground
         border-[var(--color-border)]
-        ${variant === 'hover' ? 'hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors' : ''}
+        transition-all duration-300 ease-in-out
+        ${variant === 'hover' ? 'hover:scale-105 hover:shadow-lg' : ''}
       `}
     >
       {/* Number indicator */}
@@ -33,6 +34,8 @@ const WorksCard: FC<WorksCardProps> = ({
           flex items-center justify-center w-18 h-18 rounded-lg my-[25px]
           bg-accent text-[var(--text-white)]
           text-hero-subtitle
+          transition-transform duration-300
+          ${variant === 'hover' ? 'group-hover:scale-110' : ''}
         `}
       >
         {index}

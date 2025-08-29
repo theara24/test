@@ -195,7 +195,7 @@ export default function NavbarUser() {
                 <button className="p-2 rounded-full hover:bg-muted transition">
                   <Bell className="h-5 w-5 text-secondary" />
                 </button>
-                <button className="p-2 rounded-full hover:bg-muted transition">
+                <button className="p-2 rounded-full hover:bg-accent-hover transition">
                   <Heart className="h-5 w-5 text-secondary" />
                 </button>
               </div>
