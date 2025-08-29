@@ -9,14 +9,10 @@
   --accent: #f59e0b;
   --accent-hover: #e38519;
   --secondary-hover: #1951cc;
-  --accent-hover: #e38519;
-  --secondary-hover: #1951cc;
   --background-light: #f3f4f6;
   --background-dark: #0f172a;
   --text-white: #ffffff;
-  --text-descript-1: #9E9E9E;
   --text-dark: #4b4b4b;
-  --text-dark-1: #1E2A38;
   --dynamic: var(--secondary);
 
   --font-english: var(--font-english); /* Poppins */
@@ -24,8 +20,7 @@
 
   /* General UI Tokens */
   --background: var(--background-light);
-  --foreground: var(--text-dark-1);
-  --descript:var(--text-descript-1)
+  --foreground: var(--text-dark);
   --card: #ffffff;
   --card-foreground: var(--text-dark);
   --border: #e5e7eb;
@@ -49,7 +44,6 @@
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --secondary-hover: var(--secondary-hover);
   --secondary-hover: var(--secondary-hover);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -97,11 +91,6 @@
   }
   .text-section-headings {
     font-size: 36px;
-    line-height: normal;
-    @apply font-bold;
-  }
-  .text-section-headings-1 {
-    font-size: 45px;
     line-height: normal;
     @apply font-bold;
   }
@@ -174,8 +163,8 @@
   .dark .sidebar-inactive-text {
     color: white; /* Dark mode override */
   }
-
 }
+
 
 /* Components */
 @layer components {
@@ -183,12 +172,10 @@
     @apply bg-card text-card-foreground p-6 rounded-lg border;
   }
 }
-
 /* Removed duplicate body font that overrode language-specific rules */
 .khmer-text {
   font-family: var(--font-khmer), serif;
 }
-
 @keyframes infinite-scroll {
   0% {
     transform: translateX(0);
@@ -202,4 +189,3 @@
   display: flex;
   animation: infinite-scroll 30s linear infinite;
 }
-
