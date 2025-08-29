@@ -1,4 +1,5 @@
 import { ContactForm } from '@/components/contact/ContactForm'
+// import ContactPag from '@/components/contact/ContactForm1'
 import { ContactHero } from '@/components/contact/ContactHero'
 import { FAQSection } from '@/components/contact/FaqSection'
 import { LocationSection } from '@/components/contact/LocationSection'
@@ -9,6 +10,7 @@ export default function ContactPage() {
     <>
     <main className="min-h-screen">
       <ContactHero/>
+      {/* <ContactPag/> */} 
       <ContactForm/>
       <LocationSection/>
       <FAQSection/>

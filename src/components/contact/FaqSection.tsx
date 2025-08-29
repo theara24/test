@@ -44,10 +44,10 @@ export function FAQSection() {
   }
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-gray-50">
+    <section className="py-12 sm:py-16 lg:py-20 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Check out our FAQ.</h2>
+          <h2 className="text-section-headings sm:text-3xl lg:text-4xl font-bold mb-4">Check out our FAQ.</h2>
         </div>
 
         <div className="max-w-4xl mx-auto">

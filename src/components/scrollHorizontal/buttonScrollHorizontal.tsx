@@ -76,12 +76,12 @@ export default function ButtonScrollHorizontal() {
             key={subject.id}
             onClick={() => handleSubjectClick(subject.id)}
             className={`
-              flex-shrink-0 px-6 py-3 rounded-xl font-medium text-sm whitespace-nowrap
+              flex-shrink-0 px-6 py-3 rounded-xl text-buttons whitespace-nowrap
               transition-all duration-200 hover:scale-105
               ${
                 activeSubject === subject.id
-                  ? 'bg-[var(--accent)] text-[var(--dark-text)] border-2 border-[var(--accent)] shadow-lg'
-                  : 'bg-transparent text-[var(--primary)] border-2 border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--dark-text)]'
+                  ? 'bg-[var(--accent)] border-2 border-[var(--accent)] shadow-lg'
+                  : 'bg-transparent border-2 border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--dark-text)]'
               }
             `}
           >

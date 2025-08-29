@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { BookOpen, Calendar, Award, Star, Download, Eye } from 'lucide-react';
 
-interface VerticalCard {
+interface VerticalCardProps {
   title: string;
   authors: string[];
   authorImage?: string;
@@ -12,10 +12,12 @@ interface VerticalCard {
   citations: string;
   abstract: string;
   tags: string[];
+  image: string;
   isBookmarked?: boolean;
   onViewPaper?: () => void;
   onDownloadPDF?: () => void;
   onToggleBookmark?: () => void;
+  className?: string; // Added for additional styling flexibility
 }
 
 export default function VerticalCard({
@@ -27,108 +29,31 @@ export default function VerticalCard({
   citations,
   abstract,
   tags,
+  image,
   isBookmarked = false,
   onViewPaper,
   onDownloadPDF,
   onToggleBookmark,
-}: VerticalCard) {
+  className = '',
+}: VerticalCardProps) {
   return (
-    <div className="w-[431px] bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-      {/* Blockchain Technology Header */}
-      <div className="relative bg-gradient-to-br from-gray-900 via-blue-900 to-black p-6">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-3 left-3 w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse"></div>
-          <div className="absolute top-6 right-6 w-1 h-1 bg-blue-400 rounded-full animate-pulse delay-100"></div>
-          <div className="absolute bottom-4 left-8 w-1 h-1 bg-blue-400 rounded-full animate-pulse delay-200"></div>
-          <div className="absolute bottom-8 right-12 w-0.5 h-0.5 bg-blue-400 rounded-full animate-pulse delay-300"></div>
-        </div>
-
-        {/* Central Blockchain Emblem */}
-        <div className="relative z-10 flex flex-col items-center justify-center">
-          <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/50 mb-3">
-            <div className="text-center">
-              <div className="text-white font-bold text-sm leading-tight">
-                BLOCKCHAIN
-              </div>
-              <div className="text-blue-100 font-medium text-xs">
-                TECHNOLOGY
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Hexagonal Icons */}
-        <div className="relative z-10 grid grid-cols-5 gap-2 mt-4">
-          {/* Distributed Ledger */}
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center border border-blue-400/30">
-              <div className="grid grid-cols-2 gap-0.5">
-                {[...Array(4)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="w-1.5 h-1.5 bg-blue-400 rounded-sm"
-                  ></div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Cloud Integration */}
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center border border-blue-400/30">
-              <div className="relative">
-                <div className="w-4 h-3 bg-blue-400 rounded-full"></div>
-                <div className="absolute -top-0.5 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-blue-400 rounded-full"></div>
-                <div className="absolute -top-0.5 left-0 w-2 h-2 bg-blue-400 rounded-full"></div>
-                <div className="absolute -top-0.5 right-0 w-2 h-2 bg-blue-400 rounded-full"></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Mining */}
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center border border-blue-400/30">
-              <div className="relative">
-                <div className="w-4 h-3 bg-blue-400 rounded-t-md"></div>
-                <div className="absolute -bottom-0.5 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 bg-blue-400 rounded-full"></div>
-                <div className="absolute -bottom-0.5 left-0 w-1 h-1 bg-blue-400 rounded-full"></div>
-                <div className="absolute -bottom-0.5 right-0 w-1 h-1 bg-blue-400 rounded-full"></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Secure Transactions */}
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center border border-blue-400/30">
-              <div className="flex items-center space-x-0.5">
-                <div className="w-2 h-3 bg-blue-400 rounded-sm"></div>
-                <div className="text-blue-400 text-xs font-bold">B=B</div>
-                <div className="w-2 h-3 bg-blue-400 rounded-sm"></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Network */}
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center border border-blue-400/30">
-              <div className="grid grid-cols-3 gap-0.5">
-                {[...Array(6)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="w-1.5 h-1.5 bg-blue-400 rounded-sm"
-                  ></div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+    <div className={`w-[431px] bg-card overflow-hidden flex rounded-lg flex-col ${className}`}>
+      {/* Header with Background Image */}
+      <div className="relative w-full h-40">
+        <Image
+          src={image}
+          alt={title}
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-black/30"></div>
       </div>
 
       {/* Research Paper Content */}
-      <div className="p-4 flex-1 flex flex-col">
+      <div className="p-6 flex-1 flex flex-col">
         {/* Title */}
-        <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2">
+        <h3 className="text-subheadings font-bold text-foreground mb-2 line-clamp-2">
           {title}
         </h3>
 
@@ -143,37 +68,35 @@ export default function VerticalCard({
               className="w-6 h-6 rounded-full mr-2"
             />
           )}
-          <span className="text-gray-700 text-xs">{authors.join(', ')}</span>
+          <span className="text-small-text text-foreground">{authors.join(', ')}</span>
         </div>
 
         {/* Publication Metadata */}
-        <div className="flex items-center space-x-4 mb-3 text-xs text-gray-600">
+        <div className="flex items-center space-x-4 mb-3 text-small-text text-foreground">
           <div className="flex items-center space-x-1">
-            <BookOpen className="w-3 h-3" />
+            <BookOpen className="w-3 h-3 text-foreground" />
             <span>{journal}</span>
           </div>
           <div className="flex items-center space-x-1">
-            <Calendar className="w-3 h-3" />
+            <Calendar className="w-3 h-3 text-foreground" />
             <span>{year}</span>
           </div>
           <div className="flex items-center space-x-1">
-            <Award className="w-3 h-3" />
+            <Award className="w-3 h-3 text-foreground" />
             <span>{citations}</span>
           </div>
           <button
             onClick={onToggleBookmark}
-            className="flex items-center space-x-1 hover:text-blue-600 transition-colors"
+            className="flex items-center space-x-1 hover:text-secondary transition-colors"
           >
             <Star
-              className={`w-3 h-3 ${
-                isBookmarked ? 'fill-yellow-400 text-yellow-400' : ''
-              }`}
+              className={`w-3 h-3 ${isBookmarked ? 'fill-accent text-accent' : 'text-foreground'}`}
             />
           </button>
         </div>
 
         {/* Abstract */}
-        <p className="text-gray-700 text-xs mb-3 line-clamp-3 flex-1">
+        <p className="text-body-text text-foreground mb-3 line-clamp-3 flex-1">
           {abstract}
         </p>
 
@@ -182,7 +105,7 @@ export default function VerticalCard({
           {tags.map((tag, index) => (
             <span
               key={index}
-              className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full font-medium"
+              className="px-2 py-1 bg-card text-foreground text-small-text rounded-full font-medium"
             >
               #{tag}
             </span>
@@ -193,16 +116,16 @@ export default function VerticalCard({
         <div className="flex space-x-2 mt-auto">
           <button
             onClick={onViewPaper}
-            className="flex items-center space-x-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium text-xs"
+            className="flex items-center space-x-1 px-4 py-2 bg-secondary text-white rounded-md hover:bg-secondary hover:bg-opacity-90 transition-colors text-buttons"
           >
-            <Eye className="w-3 h-3" />
+            <Eye className="w-3 h-3 text-white" />
             <span>View Paper</span>
           </button>
           <button
             onClick={onDownloadPDF}
-            className="flex items-center space-x-1 px-4 py-2 bg-gray-700 text-white rounded-md hover:bg-gray-800 transition-colors font-medium text-xs"
+            className="flex items-center space-x-1 px-4 py-2 bg-foreground text-white rounded-md hover:bg-foreground hover:bg-opacity-90 transition-colors text-buttons"
           >
-            <Download className="w-3 h-3" />
+            <Download className="w-3 h-3 text-white" />
             <span>PDF</span>
           </button>
         </div>
