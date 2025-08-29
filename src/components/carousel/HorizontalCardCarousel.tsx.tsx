@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import HorizontalCard from '@/components/card/horizontalCard';
+import HorizontalCard from '@/components/card/HorizontalCard.tsx';
 
 interface ResearchPaper {
   id: number;
@@ -38,16 +38,11 @@ export default function HorizontalCardCarousel({
   const [cardsToShow, setCardsToShow] = useState(1); // default mobile
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Only 1 card for small screens, 2 cards for large
   useEffect(() => {
     const updateCardsToShow = () => {
-      if (window.innerWidth < 1024) {
-        setCardsToShow(1); // mobile/tablet
-      } else {
-        setCardsToShow(2); // laptop/desktop
-      }
+      if (window.innerWidth < 1024) setCardsToShow(1);
+      else setCardsToShow(2);
     };
-
     updateCardsToShow();
     window.addEventListener('resize', updateCardsToShow);
     return () => window.removeEventListener('resize', updateCardsToShow);
@@ -55,72 +50,45 @@ export default function HorizontalCardCarousel({
 
   const totalSlides = Math.ceil(papers.length / cardsToShow);
 
-  const nextSlide = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === totalSlides - 1 ? 0 : prevIndex + 1
-    );
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? totalSlides - 1 : prevIndex - 1
-    );
-  };
-
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index);
-  };
+  const nextSlide = () =>
+    setCurrentIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
+  const prevSlide = () =>
+    setCurrentIndex((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
 
   const handleToggleBookmark = (paperId: number) => {
     setBookmarkedPapers((prev) => {
       const newSet = new Set(prev);
-      if (newSet.has(paperId)) {
-        newSet.delete(paperId);
-      } else {
-        newSet.add(paperId);
-      }
+      if (newSet.has(paperId)) newSet.delete(paperId);
+      else newSet.add(paperId);
       return newSet;
     });
     onToggleBookmark?.(paperId);
   };
 
-  // Auto-scroll effect
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
-
+    const interval = setInterval(() => nextSlide(), 6000);
     return () => clearInterval(interval);
   }, [currentIndex, totalSlides]);
 
   return (
-    <div className="relative w-full max-w-7xl mx-auto px-4 mt-20">
-      {/* Carousel Container */}
+    <div className="relative w-full max-w-7xl mx-auto px-2 sm:px-4 mt-10 md:mt-16">
       <div className="relative overflow-hidden">
-        {/* Cards Container */}
         <div
           ref={containerRef}
-          className="flex transition-transform duration-500 ease-in-out gap-5 justify-center"
+          className="flex transition-transform duration-500 ease-in-out gap-4 md:gap-6"
           style={{
             transform: `translateX(-${currentIndex * (100 / cardsToShow)}%)`,
+            alignItems: 'stretch', // equal height cards
           }}
         >
           {papers.map((paper) => (
             <div
               key={paper.id}
-              className="flex-shrink-0 flex justify-center"
+              className="flex-shrink-0 h-full"
               style={{ width: `${100 / cardsToShow}%` }}
             >
               <HorizontalCard
-                title={paper.title}
-                authors={paper.authors}
-                authorImage={paper.authorImage}
-                journal={paper.journal}
-                year={paper.year}
-                citations={paper.citations}
-                abstract={paper.abstract}
-                tags={paper.tags}
-                image={paper.image}
+                {...paper}
                 isBookmarked={bookmarkedPapers.has(paper.id)}
                 onViewPaper={() => onViewPaper?.(paper.id)}
                 onDownloadPDF={() => onDownloadPDF?.(paper.id)}
@@ -130,30 +98,27 @@ export default function HorizontalCardCarousel({
           ))}
         </div>
 
-        {/* Left Arrow */}
         <button
           onClick={prevSlide}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-full shadow-lg flex items-center justify-center transition-colors"
+          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-gray-800/80 hover:bg-gray-700 rounded-full flex items-center justify-center transition-colors"
         >
-          <ChevronLeft className="w-5 h-5 text-white" />
+          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
         </button>
 
-        {/* Right Arrow */}
         <button
           onClick={nextSlide}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-full shadow-lg flex items-center justify-center transition-colors"
+          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-gray-800/80 hover:bg-gray-700 rounded-full flex items-center justify-center transition-colors"
         >
-          <ChevronRight className="w-5 h-5 text-white" />
+          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
         </button>
       </div>
 
-      {/* Pagination Dots */}
       <div className="flex justify-center mt-6 space-x-2">
         {Array.from({ length: totalSlides }, (_, index) => (
           <button
             key={index}
-            onClick={() => goToSlide(index)}
-            className={`w-3 h-3 rounded-full transition-colors ${
+            onClick={() => setCurrentIndex(index)}
+            className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-colors ${
               index === currentIndex
                 ? 'bg-secondary'
                 : 'bg-gray-400 hover:bg-gray-500'

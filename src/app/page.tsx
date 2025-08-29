@@ -1,9 +1,10 @@
 'use client';
 
 import HomepageHeroSection from '@/components/heroSection/HomepageHeroSection';
+import DevelopmentServicesBanner from '@/components/carousel/LogoCarousel'
 import ButtonScrollHorizontal from '@/components/scrollHorizontal/buttonScrollHorizontal';
 import VerticalCard from '@/components/card/verticalCard';
-import HorizontalCardCarousel from '@/components/carousel/horizontalCardCarousel';
+import HorizontalCardCarousel from '@/components/carousel/HorizontalCardCarousel.tsx';
 import FeatureCardGrid from '@/components/cardGrid/FeatureCardGrid';
 import AdventureSection from '@/components/ctaBanner/CtaBanner';
 import WorksCardGrid from '@/components/cardGrid/WorksCardGrid';
@@ -14,93 +15,93 @@ import { useTranslation } from 'next-i18next';
 const researchPapers = [
   {
     id: 1,
-    title:
-      'Advancements in Quantum Computing: A Comprehensive Review of Recent Developments in Error Correction and Algorithm Optimization',
-    authors: ['Dr. Sarah Johnson', 'Prof. Michael Chen'],
-    authorImage: '/authors/sarah-johnson.jpg',
-    journal: 'Nature',
+    title: 'Annual Financial Report 2024',
+    authors: ['Finance Department'],
+    authorImage: 'https://randomuser.me/api/portraits/men/32.jpg',
+    journal: 'GlobalCorp Ltd',
     year: '2024',
-    citations: '156',
+    citations: '120',
     abstract:
-      'This paper presents a comprehensive review of recent advancements in quantum computing, focusing on error correction techniques and algorithm optimization strategies that have emerged in the past decade. We analyze the current state of quantum hardware and software development, providing insights into future directions for the field.',
-    tags: ['Quantum Computing', 'Error Correction'],
+      'This document provides a detailed overview of GlobalCorp’s financial performance for the fiscal year 2024, including revenue, expenses, and projections for 2025.',
+    tags: ['Finance', 'Reports'],
     isBookmarked: false,
-    image: '/images/quantum.jpg', // 🔥 add image
+    image:
+      'https://storage.googleapis.com/bukas-website-v3-prd/website_v3/images/Article_Image_College_Courses_x_Computer_and_I.width-800.png',
   },
   {
     id: 2,
-    title:
-      'Blockchain Technology in Supply Chain Management: A Systematic Literature Review',
-    authors: ['Dr. Emily Rodriguez', 'Prof. David Kim'],
-    authorImage: '/authors/emily-rodriguez.jpg',
-    journal: 'IEEE Transactions',
-    year: '2024',
-    citations: '89',
+    title: 'Public Health Guidelines for 2025',
+    authors: ['Ministry of Health'],
+    authorImage: 'https://randomuser.me/api/portraits/women/44.jpg',
+    journal: 'National Health Council',
+    year: '2025',
+    citations: '85',
     abstract:
-      'This systematic literature review examines the application of blockchain technology in supply chain management. We identify key challenges, opportunities, and implementation strategies for integrating blockchain solutions into existing supply chain systems.',
-    tags: ['Blockchain', 'Supply Chain'],
+      'Updated public health guidelines outlining preventive measures, vaccination strategies, and emergency preparedness protocols for 2025.',
+    tags: ['Health', 'Guidelines'],
     isBookmarked: true,
-    image: '/images/blockchain.jpg',
+    image:
+      'https://picnie-data.s3.ap-south-1.amazonaws.com/templates_output_images/new_7178_230917084321.jpg',
   },
   {
     id: 3,
-    title:
-      'Machine Learning Approaches for Cybersecurity: Deep Learning vs Traditional Methods',
-    authors: ['Dr. Alex Thompson', 'Prof. Lisa Wang'],
-    authorImage: '/authors/alex-thompson.jpg',
-    journal: 'ACM Computing Surveys',
+    title: 'Smart City Development Plan',
+    authors: ['Urban Development Authority'],
+    authorImage: 'https://randomuser.me/api/portraits/men/56.jpg',
+    journal: 'City Council',
     year: '2024',
-    citations: '234',
+    citations: '65',
     abstract:
-      'This study compares deep learning approaches with traditional machine learning methods in cybersecurity applications. We evaluate performance metrics, computational efficiency, and real-world applicability across various security domains.',
-    tags: ['Machine Learning', 'Cybersecurity'],
+      'A strategic plan detailing infrastructure, technology integration, and sustainability projects for the upcoming Smart City initiative.',
+    tags: ['Urban Planning', 'Sustainability'],
     isBookmarked: false,
-    image: '/images/machine-learning.jpg',
+    image:
+      'https://idpdefault.s3.ap-south-1.amazonaws.com/589465a620a8be4fd4220240116115232.jpg',
   },
   {
     id: 4,
-    title:
-      'Sustainable Software Development: Green Computing Practices in Modern Applications',
-    authors: ['Dr. Maria Garcia', 'Prof. James Wilson'],
-    authorImage: '/authors/maria-garcia.jpg',
-    journal: 'Software Engineering',
+    title: 'Environmental Impact Assessment',
+    authors: ['Eco Analytics Team'],
+    authorImage: 'https://randomuser.me/api/portraits/women/68.jpg',
+    journal: 'Green Earth Foundation',
     year: '2024',
-    citations: '67',
+    citations: '150',
     abstract:
-      'This research explores sustainable software development practices and their impact on environmental conservation. We present case studies of green computing implementations and provide guidelines for eco-friendly software design.',
-    tags: ['Green Computing', 'Sustainability'],
+      'This report analyzes the environmental impact of industrial projects across regions and provides recommendations for eco-friendly practices.',
+    tags: ['Environment', 'Assessment'],
     isBookmarked: false,
-    image: '/images/green-computing.jpg',
+    image:
+      'https://data-flair.training/wp-content/uploads/2020/06/free-python-certification-course-thumbnail.webp',
   },
   {
     id: 5,
-    title:
-      'Artificial Intelligence in Healthcare: Enhancing Diagnosis and Personalized Treatment',
-    authors: ['Dr. Sophia Lee', 'Prof. John Carter'],
-    authorImage: '/authors/sophia-lee.jpg',
-    journal: 'The Lancet Digital Health',
+    title: 'Digital Transformation Strategy',
+    authors: ['IT Strategy Board'],
+    authorImage: 'https://randomuser.me/api/portraits/men/70.jpg',
+    journal: 'TechVision Group',
     year: '2024',
-    citations: '198',
+    citations: '95',
     abstract:
-      'This paper investigates the role of artificial intelligence in transforming healthcare delivery, focusing on diagnostic accuracy, personalized treatment planning, and ethical implications of AI-driven medical decisions.',
-    tags: ['Artificial Intelligence', 'Healthcare'],
+      'A roadmap for implementing digital technologies across various business units, focusing on automation, AI adoption, and data security.',
+    tags: ['Technology', 'Business'],
     isBookmarked: true,
-    image: '/images/ai-healthcare.jpg',
+    image:
+      'https://instructor-academy.onlinecoursehost.com/content/images/2020/10/react-2.png',
   },
   {
     id: 6,
-    title:
-      'Augmented Reality in Education: Bridging the Gap Between Theory and Practice',
-    authors: ['Dr. Kevin Martinez', 'Prof. Hannah Brown'],
-    authorImage: '/authors/kevin-martinez.jpg',
-    journal: 'Educational Technology Research',
-    year: '2024',
-    citations: '112',
+    title: 'Tourism Development Report',
+    authors: ['Tourism Authority'],
+    authorImage: 'https://randomuser.me/api/portraits/women/55.jpg',
+    journal: 'National Tourism Board',
+    year: '2025',
+    citations: '78',
     abstract:
-      'This study examines the integration of augmented reality (AR) into educational environments, highlighting its effectiveness in improving student engagement, comprehension, and practical application of theoretical knowledge.',
-    tags: ['Augmented Reality', 'Education'],
+      'An official report highlighting growth opportunities, investment plans, and cultural preservation strategies for the tourism sector.',
+    tags: ['Tourism', 'Development'],
     isBookmarked: false,
-    image: '/images/augmented-reality.jpg',
+    image:
+      'https://data-flair.training/wp-content/uploads/2023/06/free-javascript-certification-course-thumbnail-hindi.webp',
   },
 ];
 
@@ -112,7 +113,7 @@ const feedbacksData = [
     content:
       'IPUB AcademicHub helped me publish my first research paper and connect with mentors who guided me every step of the way.',
     rating: 5,
-    userImage: '/memberTeam/ChimTheara.JPG', // Correct public folder path
+    userImage: '/memberTeam/ChimTheara.JPG',
   },
   {
     id: '2',
@@ -145,60 +146,53 @@ const feedbacksData = [
 
 export default function Home() {
   const { t } = useTranslation('common');
-  const handleViewPaper = (paperId: number) => {
+
+  const handleViewPaper = (paperId: number) =>
     console.log('View paper:', paperId);
-    // Add your view paper logic here
-  };
-
-  const handleDownloadPDF = (paperId: number) => {
+  const handleDownloadPDF = (paperId: number) =>
     console.log('Download PDF:', paperId);
-    // Add your download logic here
-  };
-
-  const handleToggleBookmark = (paperId: number) => {
+  const handleToggleBookmark = (paperId: number) =>
     console.log('Toggle bookmark:', paperId);
-    // Add your bookmark logic here
-  };
 
   return (
     <div className="min-h-screen flex flex-col">
       {/* Hero Section */}
       <HomepageHeroSection />
 
+      <DevelopmentServicesBanner/>
+
       {/* New Document Post */}
-      <div className="container mx-auto px-4 py-8 mt-10 items-center justify-center">
-        <h2 className="text-section-headings text-center mb-20">
-          New Documents Post
+      <section className="container mx-auto px-4 py-12">
+        <h2 className="text-section-headings text-center mb-10">
+          {t('newDocuments')}
         </h2>
         <ButtonScrollHorizontal />
-        <div className="container mx-auto px-4 py-8">
-          <div className="flex flex-wrap justify-center gap-6">
-            {researchPapers.map((paper) => (
-              <VerticalCard
-                key={paper.id}
-                title={paper.title}
-                authors={paper.authors}
-                authorImage={paper.authorImage}
-                journal={paper.journal}
-                year={paper.year}
-                citations={paper.citations}
-                abstract={paper.abstract}
-                tags={paper.tags}
-                isBookmarked={paper.isBookmarked}
-                image={paper.image}
-                onViewPaper={() => handleViewPaper(paper.id)}
-                onDownloadPDF={() => handleDownloadPDF(paper.id)}
-                onToggleBookmark={() => handleToggleBookmark(paper.id)}
-              />
-            ))}
-          </div>
+        <div className="flex flex-wrap justify-center gap-6 mt-8">
+          {researchPapers.map((paper) => (
+            <VerticalCard
+              key={paper.id}
+              title={paper.title}
+              authors={paper.authors}
+              authorImage={paper.authorImage}
+              journal={paper.journal}
+              year={paper.year}
+              citations={paper.citations}
+              abstract={paper.abstract}
+              tags={paper.tags}
+              isBookmarked={paper.isBookmarked}
+              image={paper.image}
+              onViewPaper={() => handleViewPaper(paper.id)}
+              onDownloadPDF={() => handleDownloadPDF(paper.id)}
+              onToggleBookmark={() => handleToggleBookmark(paper.id)}
+            />
+          ))}
         </div>
-      </div>
+      </section>
 
       {/* Most Popular Documents */}
-      <div className="w-full px-4 py-12 mt-10">
-        <h2 className="text-section-headings text-center mb-20">
-          The Most Popular Documents
+      <section className="w-full px-4 py-12 bg-background">
+        <h2 className="text-section-headings text-center mb-10">
+          {t('popularDocuments')}
         </h2>
         <HorizontalCardCarousel
           papers={researchPapers}
@@ -206,7 +200,7 @@ export default function Home() {
           onDownloadPDF={handleDownloadPDF}
           onToggleBookmark={handleToggleBookmark}
         />
-      </div>
+      </section>
 
       {/* Feature Section */}
       <FeatureCardGrid />
@@ -214,7 +208,7 @@ export default function Home() {
       <WorksCardGrid />
 
       {/* Feedback Section */}
-      <div className="container py-12 overflow-visible my-0">
+      <section className="container py-12 relative">
         <div className="relative pl-20 pt-20 bg-[url('/banner/feedbackBanner.png')] bg-cover bg-center bg-no-repeat h-80">
           <div className="absolute inset-0 bg-black/60"></div>
           <div className="relative z-10">
@@ -224,17 +218,16 @@ export default function Home() {
             <p className="text-xl text-gray-200">{t('banner.subtitle')}</p>
           </div>
         </div>
-
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto mt-8">
           <FeedbackCardCarousel
             feedbacks={feedbacksData}
-            autoPlay={true}
+            autoPlay
             autoPlayInterval={6000}
-            showControls={true}
-            showIndicators={true}
+            showControls
+            showIndicators
           />
         </div>
-      </div>
+      </section>
     </div>
   );
 }

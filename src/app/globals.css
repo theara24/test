@@ -7,7 +7,8 @@
   --primary: #1e2a38;
   --secondary: #2563eb;
   --accent: #f59e0b;
-  --accent-hover: #f18f1e;
+  --accent-hover: #e38519;
+  --secondary-hover: #1951cc;
   --background-light: #f3f4f6;
   --background-dark: #0f172a;
   --text-white: #ffffff;
@@ -43,6 +44,7 @@
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --secondary-hover: var(--secondary-hover);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-border: var(--border);
@@ -142,6 +144,25 @@
     line-height: 120px;
     @apply font-bold;
   }
+
+  /* Color */
+  /* Active link text */
+  .sidebar-active-text {
+    @apply font-medium;
+    color: white; /* Light mode default */
+  }
+  .dark .sidebar-active-text {
+    color: var(--color-primary); /* Dark mode override */
+  }
+
+  /* Inactive link text */
+  .sidebar-inactive-text {
+    @apply font-medium;
+    color: var(--color-primary); /* Light mode default */
+  }
+  .dark .sidebar-inactive-text {
+    color: white; /* Dark mode override */
+  }
 }
 
 /* Components */
@@ -153,4 +174,17 @@
 /* Removed duplicate body font that overrode language-specific rules */
 .khmer-text {
   font-family: var(--font-khmer), serif;
+}
+@keyframes infinite-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-infinite-scroll {
+  display: flex;
+  animation: infinite-scroll 30s linear infinite;
 }
