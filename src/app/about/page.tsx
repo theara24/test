@@ -350,10 +350,10 @@ export default function AboutUsPage() {
               </div>
             </div>
             <div className="order-1 md:order-2">
-              <div className="inline-block bg-[#F59E0B] hover:bg-[#D97706] text-foreground px-4 py-2 rounded-full text-small-text font-semibold mb-4">
+              <div className="inline-block bg-[#F59E0B] hover:bg-[#D97706] text-white px-4 py-2 rounded-full text-small-text font-semibold mb-4">
                 Our Story
               </div>
-              <h2 className="text-section-headings font-bold mb-6 dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
+              <h2 className="text-section-headings font-bold mb-6  dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
                 How It All Started
               </h2>
               <p className="text-body-text text-dark-1 dark:text-white font-bold leading-relaxed mb-8 transition-colors duration-300">
