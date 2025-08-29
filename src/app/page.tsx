@@ -162,9 +162,15 @@ export default function Home() {
       <DevelopmentServicesBanner/>
 
       {/* New Document Post */}
+<<<<<<< HEAD
       <section className="container mx-auto px-4 py-12">
         <h2 className="text-section-headings text-center mb-10">
           {t('newDocuments')}
+=======
+      <div className="container mx-auto px-4 py-8 mt-10 items-center justify-center">
+        <h2 className="text-section-headings text-center mb-20 text-[#1E2A38] dark:text-white">
+          New Documents Post
+>>>>>>> 4a40a7f7a812c6b18dc7758cdf3db6fdf47536e2
         </h2>
         <ButtonScrollHorizontal />
         <div className="flex flex-wrap justify-center gap-6 mt-8">
@@ -190,9 +196,15 @@ export default function Home() {
       </section>
 
       {/* Most Popular Documents */}
+<<<<<<< HEAD
       <section className="w-full px-4 py-12 bg-background">
         <h2 className="text-section-headings text-center mb-10">
           {t('popularDocuments')}
+=======
+      <div className="w-full px-4 py-12 mt-10">
+        <h2 className="text-section-headings text-center mb-20 text-[#1E2A38] dark:text-white">
+          The Most Popular Documents
+>>>>>>> 4a40a7f7a812c6b18dc7758cdf3db6fdf47536e2
         </h2>
         <HorizontalCardCarousel
           papers={researchPapers}
@@ -218,6 +230,7 @@ export default function Home() {
             <p className="text-xl text-gray-200">{t('banner.subtitle')}</p>
           </div>
         </div>
+<<<<<<< HEAD
         <div className="max-w-7xl mx-auto mt-8">
           <FeedbackCardCarousel
             feedbacks={feedbacksData}
@@ -226,6 +239,11 @@ export default function Home() {
             showControls
             showIndicators
           />
+=======
+
+        <div className="max-w-7xl mx-auto">
+          <FeedbackCardCarousel />
+>>>>>>> 4a40a7f7a812c6b18dc7758cdf3db6fdf47536e2
         </div>
       </section>
     </div>

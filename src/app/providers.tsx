@@ -7,7 +7,9 @@ import { useEffect } from 'react';
 import { AuthProvider } from '@/components/contexts/auth-context';
 import { NotificationProvider } from '@/components/contexts/notification-context';
 
+
 export function Providers({ children }: { children: React.ReactNode }) {
+
   // Keep <html lang> in sync with current language
   useEffect(() => {
     const setLangAttr = (lng: string | undefined) => {

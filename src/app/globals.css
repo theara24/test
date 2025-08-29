@@ -12,7 +12,9 @@
   --background-light: #f3f4f6;
   --background-dark: #0f172a;
   --text-white: #ffffff;
+  --text-descript-1: #9E9E9E;
   --text-dark: #4b4b4b;
+  --text-dark-1: #1E2A38;
   --dynamic: var(--secondary);
 
   --font-english: var(--font-english); /* Poppins */
@@ -20,7 +22,8 @@
 
   /* General UI Tokens */
   --background: var(--background-light);
-  --foreground: var(--text-dark);
+  --foreground: var(--text-dark-1);
+  --descript:var(--text-descript-1)
   --card: #ffffff;
   --card-foreground: var(--text-dark);
   --border: #e5e7eb;
@@ -94,6 +97,11 @@
     line-height: normal;
     @apply font-bold;
   }
+  .text-section-headings-1 {
+    font-size: 45px;
+    line-height: normal;
+    @apply font-bold;
+  }
   .text-subheadings {
     font-size: 20px;
     line-height: normal;
@@ -163,6 +171,10 @@
   .dark .sidebar-inactive-text {
     color: white; /* Dark mode override */
   }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4a40a7f7a812c6b18dc7758cdf3db6fdf47536e2
 }
 
 /* Components */
@@ -171,10 +183,15 @@
     @apply bg-card text-card-foreground p-6 rounded-lg border;
   }
 }
+
 /* Removed duplicate body font that overrode language-specific rules */
 .khmer-text {
   font-family: var(--font-khmer), serif;
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4a40a7f7a812c6b18dc7758cdf3db6fdf47536e2
 @keyframes infinite-scroll {
   0% {
     transform: translateX(0);
@@ -188,3 +205,7 @@
   display: flex;
   animation: infinite-scroll 30s linear infinite;
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4a40a7f7a812c6b18dc7758cdf3db6fdf47536e2
