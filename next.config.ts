@@ -19,6 +19,10 @@ const nextConfig = {
       },
       // Add this line for your Anima images
       { protocol: 'https', hostname: 'c.animaapp.com' },
+      // External hosts used in images
+      { protocol: 'https', hostname: 'www.cstad.edu.kh' },
+      { protocol: 'https', hostname: 'lms-api.istad.co' },
+      { protocol: 'https', hostname: 'scontent.fpnh10-1.fna.fbcdn.net' },
     ],
   },
 };

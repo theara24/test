@@ -1,3 +1,7 @@
+"use client";
+
+import Image from "next/image";
+
 export default function AboutUsPage() {
   // Team members data
   const teamMembers = [
@@ -5,7 +9,7 @@ export default function AboutUsPage() {
       id: 1,
       name: "But SeavThong",
       role: "Team Leader",
-      image: "../memberTeam/BUTSEAVTHONG.jpg",
+      image: "/memberTeam/BUTSEAVTHONG.jpg",
       socialLinks: [
         {
           name: "GitHub",
@@ -25,7 +29,7 @@ export default function AboutUsPage() {
       id: 2,
       name: "Kry Sobothty",
       role: "Full Stack",
-      image: "../memberTeam/KRYSOBOTHTY.jpg",
+      image: "/memberTeam/KrySobothty.JPG",
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/Sobothty" },
         { name: "Email", icon: "email", url: "mailto:sobothty@gmail.com" },
@@ -41,7 +45,7 @@ export default function AboutUsPage() {
       id: 3,
       name: "Chim Theara",
       role: "Full Stack",
-      image: "../memberTeam/ChimTheara.jpg",
+      image: "/memberTeam/ChimTheara.JPG",
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/theara24" },
         { name: "Email", icon: "email", url: "mailto:chimtheara93@gmail.com" },
@@ -57,7 +61,7 @@ export default function AboutUsPage() {
       id: 4,
       name: "Sim PengSeang",
       role: "Full Stack",
-      image: "../memberTeam/PengSeangSim.jpg",
+      image: "/memberTeam/PengSeangSim.JPG",
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/seang454" },
         {
@@ -73,7 +77,7 @@ export default function AboutUsPage() {
       id: 5,
       name: "Sorn Sophamarinet",
       role: "Full Stack",
-      image: "../memberTeam/SornSophamarinet.Jpg",
+      image: "/memberTeam/SornSophamarinet.JPG",
       socialLinks: [
         {
           name: "GitHub",
@@ -97,7 +101,7 @@ export default function AboutUsPage() {
       id: 6,
       name: "Khim Sokha",
       role: "Full Stack",
-      image: "../memberTeam/KHIMSOKHA.jpg",
+      image: "/memberTeam/KHIMSOKHA.jpg",
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/Khaagic" },
         { name: "Email", icon: "email", url: "#" },
@@ -113,7 +117,7 @@ export default function AboutUsPage() {
       id: 7,
       name: "Pho Hongleap",
       role: "Full Stack",
-      image: "../memberTeam/PhoHongleap.jpg",
+      image: "/memberTeam/PhoHongleap.JPG",
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/hongleap" },
         { name: "Email", icon: "email", url: "mailto:hongleap0000@gmail.com" },
@@ -129,7 +133,7 @@ export default function AboutUsPage() {
       id: 8,
       name: "Vyra Vannarith",
       role: "Full Stack",
-      image: "../memberteam/vannarithVr.jpg",
+      image: "/memberTeam/VannarithVr.JPG",
       socialLinks: [
         {
           name: "GitHub",
@@ -161,7 +165,7 @@ export default function AboutUsPage() {
       id: 1,
       name: "Kim Chansokpheng",
       role: "Mentor",
-      image: "../mentor/KimChansokpheng.jpg",
+      image: "/mentor/KimChansokpheng.jpg",
       socialLinks: [
         {
           name: "GitHub",
@@ -181,7 +185,7 @@ export default function AboutUsPage() {
       id: 2,
       name: "Eung Lyzhia",
       role: "Mentor",
-      image: "../mentor/EungLyzhia.JPG",
+      image: "/mentor/EungLyzhia.JPG",
       socialLinks: [
         { name: "GitHub", icon: "github", url: "https://github.com/lyzhiaa" },
         { name: "Email", icon: "email", url: "mailto:lyzhiaeung@gmail.com" },
@@ -295,7 +299,7 @@ export default function AboutUsPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 p-10 items-center">
             <div>
-              <h2 className="text-section-headings font-bold mb-6 text-foreground dark:text-white dark:card dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
+              <h2 className="text-section-headings font-bold mb-6 text-text-section-headings dark:text-white dark:card dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
                 The Vision Behind DocuHub
               </h2>
               <p className="text-body-text text-foreground dark:text-descript-1 font-bold mb-6 leading-relaxed transition-colors duration-300">
@@ -316,9 +320,11 @@ export default function AboutUsPage() {
                 <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-[#F59E0B] rounded-br-2xl z-0 animate-bounce animate-delay-1500"></div>
 
                 <div className="relative bg-card rounded-lg shadow-lg p-4 max-w-md z-10 animate-float">
-                  <img
+                  <Image
                     src="https://www.cstad.edu.kh/_next/image?url=https%3A%2F%2Flms-api.istad.co%2Fapi%2Fv1%2Fmedias%2Fview%2F6a4e078a-b8d0-46d6-ada4-a9565c328b92.png&w=1920&q=75"
                     alt="Main content image"
+                    width={400}
+                    height={300}
                     className="rounded-lg w-full"
                   />
                   {/* Particle effects */}
@@ -342,10 +348,13 @@ export default function AboutUsPage() {
           <div className="grid md:grid-cols-2 gap-25 items-center">
             <div className="flex justify-center order-2 md:order-1">
               <div className="">
-                <img
-                  src="https://scontent.fpnh10-1.fna.fbcdn.net/v/t39.30808-6/485805556_657978406982663_226099142501297961_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHOVCAKMqhT1nWu_6QRUBnEjhPsJNu8uLCOE-wk27y4sD2edMSRtA7M1sYwV_hhgMFTpfAtyylUYvyFAK3K-ck_&_nc_ohc=4VV0-IX7p14Q7kNvwF8ZY1U&_nc_oc=AdnRGQ3m26_rfpeNZ9CQnftoFVUVi4h2VW-o504K502lLaQrkqGW6Ezm4SFL4vUxTBI&_nc_zt=23&_nc_ht=scontent.fpnh10-1.fna&_nc_gid=mg7-FqUo3CUykmpM3wGQrA&oh=00_AfWz5WCH7RinY3xIXqrdHDuYK-W2GReX9vHddhvA7Kku5w&oe=68B2286B"
+                <Image
+                  src="/img/ourhistory.jpg"
                   alt="How it all started illustration"
+                  width={600}
+                  height={400}
                   className="rounded-lg max-w-xl w-full h-90 object-cover"
+                  priority
                 />
               </div>
             </div>
@@ -534,10 +543,13 @@ export default function AboutUsPage() {
 
             <div className="flex justify-center relative">
               <div className="animate-float">
-                <img
-                  src="/img/our value.gif"
+                <Image
+                  src="/img/westand.jpg"
                   alt="Our Values illustration"
-                  className="rounded-lg max-w-md"
+                  width={600}
+                  height={400}
+                  className="rounded-lg max-w-lg w-full h-auto"
+                  priority
                 />
                 <div className="absolute bottom-4 right-4 bg-card rounded-lg shadow-lg p-3 flex items-center gap-2 transition-colors duration-300">
                   <div className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center">
@@ -643,7 +655,7 @@ export default function AboutUsPage() {
         </div>
         <div className="max-w-6xl mx-auto">
           <div className="flex justify-center gap-25 flex-wrap">
-            {mentors.map((mentor, index) => (
+            {mentors.map((mentor) => (
               <div key={mentor.id} className="relative z-20">
                 {/* Blue L-shape decoration (top-left) */}
                 <div className="absolute -top-3 -left-3 w-16 h-16 bg-secondary rounded-tl-lg z-20"></div>
@@ -653,9 +665,11 @@ export default function AboutUsPage() {
                 {/* Main card content */}
                 <div className="relative bg-card rounded-lg shadow-lg p-10 max-w-lg z-20 transition-colors duration-300">
                   <div className="flex items-start space-x-8">
-                    <img
+                    <Image
                       src={mentor.image}
                       alt={mentor.name}
+                      width={160}
+                      height={160}
                       className="w-40 h-40 rounded-lg object-cover -mt-10"
                     />
                     <div className="flex-1">
@@ -691,7 +705,7 @@ export default function AboutUsPage() {
           </h2>
         </div>
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-25">
             {teamMembers.map((member) => (
               <div key={member.id} className="relative">
                 {/* Blue L-shape decoration (top-left) */}
@@ -702,12 +716,17 @@ export default function AboutUsPage() {
                 {/* Main card content */}
                 <div className="relative bg-card rounded-lg shadow-lg p-8 z-10 transition-colors duration-300">
                   <div className="text-center">
-                    <img
+                    <Image
                       src={member.image}
                       alt={member.name}
-                      className="w-35 h-35 rounded-sm object-cover mx-auto mb-3 -mt-20 border-2 border-white shadow-lg"
+                      width={200}
+                      height={200}
+                      className="w-40 h-40 rounded-sm object-cover mx-auto mb-8 -mt-25
+                       border-2 border-white shadow-lg"
+                      priority
+                      quality={100}
                     />
-                    <div className="mb-3">
+                    <div className="mb-5">
                       <h3 className="text-subheadings font-bold text-foreground mb-1 leading-tight transition-colors duration-300">
                         {member.name.split(" ")[0]}
                       </h3>

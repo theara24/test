@@ -6,7 +6,6 @@ import ContactFooter from "@/components/footer/ContactFooter";
 import { Providers } from "./providers";
 import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
-import AboutUsPage from "@/app/about/page";
 
 // English: Poppins
 const poppins = Poppins({

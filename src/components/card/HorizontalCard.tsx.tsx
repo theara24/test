@@ -39,7 +39,6 @@ export default function HorizontalCard({
       {/* Left Section - Image */}
       <div className="relative w-full md:w-1/3 h-56 md:h-auto flex-shrink-0">
         <Image src={image} alt={title} fill className="object-cover" priority />
-        <div className="absolute inset-0 bg-black/40"></div>
       </div>
 
       {/* Right Section */}
