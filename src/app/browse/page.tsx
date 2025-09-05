@@ -463,51 +463,7 @@ export default function BrowsePage() {
           </div>
         </div>
       </section>
-
-      {/* Research Categories Section */}
-      <section className="py-16 px-6 bg-background">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-section-headings font-bold text-foreground mb-4">
-              Browse by Category
-            </h2>
-            <p className="text-body-text text-foreground">
-              Explore research papers organized by subject areas
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {[
-              { name: "Algorithms", icon: "🧮", count: "12.5k" },
-              { name: "Data Structures", icon: "🧱", count: "10.8k" },
-              { name: "Operating Systems", icon: "🖥️", count: "9.7k" },
-              { name: "Computer Networks", icon: "🌐", count: "8.9k" },
-              { name: "Databases", icon: "🗄️", count: "11.2k" },
-              { name: "Software Engineering", icon: "👩‍💻", count: "13.6k" },
-              { name: "Web Development", icon: "🕸️", count: "14.1k" },
-              { name: "Mobile Development", icon: "📱", count: "9.3k" },
-              { name: "Artificial Intelligence", icon: "🤖", count: "7.8k" },
-              { name: "Machine Learning", icon: "📊", count: "12.1k" },
-              { name: "Cybersecurity", icon: "🔐", count: "10.4k" },
-              { name: "Cloud Computing", icon: "☁️", count: "8.2k" },
-            ].map((category, index) => (
-                             <div
-                 key={index}
-                 className="bg-card rounded-lg p-6 text-center hover:shadow-md transition-shadow border border-border"
-               >
-                 <div className="text-5xl mb-3">{category.icon}</div>
-                 <h3 className="text-small-text font-medium text-foreground mb-2">
-                   {category.name}
-                 </h3>
-                 <p className="text-small-text text-foreground">
-                   {category.count} papers
-                 </p>
-               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      
       {/* Recommended for You Section */}
       <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto">

@@ -292,7 +292,7 @@ export default function AboutUsPage() {
       {/* Our vision */}
       <section className="py-20 px-6 bg-background">
         <div className="text-center mb-12">
-          <h1 className="text-section-headings-1 font-bold  text-foreground dark:card dark:px-6 dark:py-4 dark:rounded-lg dark:mx-auto dark:max-w-4xl dark:text-center">
+          <h1 className="text-section-headings font-bold  text-foreground dark:card dark:px-6 dark:py-4 dark:rounded-lg dark:mx-auto dark:max-w-4xl dark:text-center">
             About Us
           </h1>
         </div>
