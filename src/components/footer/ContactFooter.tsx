@@ -51,10 +51,10 @@ const ContactFooter: FC<ContactFooterProps> = () => {
       <div className="max-w-6xl mx-auto pt-5 pb-12 px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 relative z-10">
         {/* Transparent Section */}
         <div>
-          <h3 className="text-white font-semibold text-lg">
+          <h3 className="text-gray-100 font-semibold text-lg">
             {t('transparent')}
           </h3>
-          <p className="mt-3 text-sm opacity-80">{t('cta_desc')}</p>
+          <p className="mt-3 text-gray-100 text-sm opacity-80">{t('cta_desc')}</p>
           <div className="flex gap-3 mt-4">
             {/* Keep your original icons as they are */}
             <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-gray-700 transition">
@@ -114,12 +114,12 @@ const ContactFooter: FC<ContactFooterProps> = () => {
 
         {/* Platform */}
         <div>
-          <h3 className="text-white font-semibold text-lg mb-3">
+          <h3 className="text-gray-100 font-semibold text-lg mb-3">
             {t('platform')}
           </h3>
           <ul className="space-y-2 text-sm">
             <li>
-              <Link href="/" className="hover:text-white">
+              <Link href="/" className="text-gray-100 hover:text-white">
                 {t('home')}
               </Link>
             </li>
@@ -138,7 +138,7 @@ const ContactFooter: FC<ContactFooterProps> = () => {
 
         {/* Help */}
         <div>
-          <h3 className="text-white font-semibold text-lg mb-3">{t('help')}</h3>
+          <h3 className="text-gray-100 font-semibold text-lg mb-3">{t('help')}</h3>
           <ul className="space-y-2 text-sm">
             <li>
               <Link href="/contact" className="hover:text-white">
@@ -160,7 +160,7 @@ const ContactFooter: FC<ContactFooterProps> = () => {
 
         {/* Legal */}
         <div>
-          <h3 className="text-white font-semibold text-lg mb-3">
+          <h3 className="text-gray-100 font-semibold text-lg mb-3">
             {t('legal')}
           </h3>
           <ul className="space-y-2 text-sm">
@@ -184,7 +184,7 @@ const ContactFooter: FC<ContactFooterProps> = () => {
 
         {/* Sponsors */}
         <div>
-          <h3 className="text-white font-semibold text-lg mb-3">
+          <h3 className="text-gray-100 font-semibold text-lg mb-3">
             {t('sponsors')}
           </h3>
           <Image
