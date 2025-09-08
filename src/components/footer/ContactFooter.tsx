@@ -124,12 +124,12 @@ const ContactFooter: FC<ContactFooterProps> = () => {
               </Link>
             </li>
             <li>
-              <Link href="/browse" className="hover:text-white">
+              <Link href="/browse" className="text-gray-100 hover:text-white">
                 {t('browse')}
               </Link>
             </li>
             <li>
-              <Link href="/about" className="hover:text-white">
+              <Link href="/about" className="text-gray-100 hover:text-white">
                 {t('about_us')}
               </Link>
             </li>
@@ -141,17 +141,17 @@ const ContactFooter: FC<ContactFooterProps> = () => {
           <h3 className="text-gray-100 font-semibold text-lg mb-3">{t('help')}</h3>
           <ul className="space-y-2 text-sm">
             <li>
-              <Link href="/contact" className="hover:text-white">
+              <Link href="/contact" className="text-gray-100 hover:text-white">
                 {t('contact_us')}
               </Link>
             </li>
             <li>
-              <Link href="/feedback" className="hover:text-white">
+              <Link href="/feedback" className="text-gray-100 hover:text-white">
                 {t('feedback')}
               </Link>
             </li>
             <li>
-              <Link href="/help" className="hover:text-white">
+              <Link href="/help" className="text-gray-100 hover:text-white">
                 {t('help_center')}
               </Link>
             </li>
@@ -165,17 +165,17 @@ const ContactFooter: FC<ContactFooterProps> = () => {
           </h3>
           <ul className="space-y-2 text-sm">
             <li>
-              <Link href="/privacy" className="hover:text-white">
+              <Link href="/privacy" className="text-gray-100 hover:text-white">
                 {t('privacy')}
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="hover:text-white">
+              <Link href="/terms" className="text-gray-100 hover:text-white">
                 {t('terms')}
               </Link>
             </li>
             <li>
-              <Link href="/accessibility" className="hover:text-white">
+              <Link href="/accessibility" className="text-gray-100 hover:text-white">
                 {t('accessibility')}
               </Link>
             </li>

@@ -1,13 +1,14 @@
 'use client';
 
-import HomepageHeroSection from '@/components/heroSection/HomepageHeroSection';
-import DevelopmentServicesBanner from '@/components/carousel/LogoCarousel'
+import HeroSection from '@/components/heroSection/HeroSection';
+import DevelopmentServicesBanner from '@/components/carousel/LogoCarousel';
 import ButtonScrollHorizontal from '@/components/scrollHorizontal/buttonScrollHorizontal';
 import VerticalCard from '@/components/card/verticalCard';
 import HorizontalCardCarousel from '@/components/carousel/HorizontalCardCarousel.tsx';
 import FeatureCardGrid from '@/components/cardGrid/FeatureCardGrid';
 import AdventureSection from '@/components/ctaBanner/CtaBanner';
 import WorksCardGrid from '@/components/cardGrid/WorksCardGrid';
+import DiscussionForumSection from '@/components/ctaBanner/DiscussionForumSection'
 import FeedbackCardCarousel from '@/components/carousel/FeedbackCarousel';
 import { useTranslation } from 'next-i18next';
 
@@ -157,17 +158,19 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Hero Section */}
-      <HomepageHeroSection />
+      <HeroSection />
 
-      <DevelopmentServicesBanner/>
+      <DevelopmentServicesBanner />
 
-      {/* New Document Post */}
-      <section className="container mx-auto px-4 py-12">
-        <h2 className="text-section-headings text-center mb-10">
+      {/* Card Section */}
+      <section className="w-full max-w-[1400px] mx-auto px-2 sm:px-4 lg:px-6 py-6 sm:py-8 lg:py-12">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-center text-[var(--color-foreground)] mb-4 sm:mb-6 lg:mb-8">
           {t('newDocuments')}
         </h2>
-        <ButtonScrollHorizontal />
-        <div className="flex flex-wrap justify-center gap-6 mt-8">
+        <div className="mb-4 sm:mb-6">
+          <ButtonScrollHorizontal />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
           {researchPapers.map((paper) => (
             <VerticalCard
               key={paper.id}
@@ -206,19 +209,28 @@ export default function Home() {
       <FeatureCardGrid />
       <AdventureSection />
       <WorksCardGrid />
+      <DiscussionForumSection/>
 
       {/* Feedback Section */}
-      <section className="container py-12 relative">
-        <div className="relative pl-20 pt-20 bg-[url('/banner/feedbackBanner.png')] bg-cover bg-center bg-no-repeat h-80">
+      <section className="w-full py-12">
+        {/* Banner */}
+        <div className="relative w-full h-72 sm:h-80 md:h-96 lg:h-[28rem] bg-[url('/banner/feedbackBanner.png')] bg-cover bg-center">
+          {/* Overlay */}
           <div className="absolute inset-0 bg-black/60"></div>
-          <div className="relative z-10">
-            <h1 className="text-4xl font-bold text-white mb-4">
+
+          {/* Text Content */}
+          <div className="absolute top-1/2 left-1/3 transform -translate-x-1/2 -translate-y-1/2 px-4 sm:text-left sm:px-10 z-10">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 sm:mb-4">
               {t('banner.title')}
             </h1>
-            <p className="text-xl text-gray-200">{t('banner.subtitle')}</p>
+            <p className="text-base sm:text-lg md:text-xl text-gray-200">
+              {t('banner.subtitle')}
+            </p>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto mt-8">
+
+        {/* Carousel */}
+        <div className="max-w-7xl mx-auto -mt-32 mb-20 px-4 sm:px-6 lg:px-8">
           <FeedbackCardCarousel
             feedbacks={feedbacksData}
             autoPlay

@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import React, { useState, useEffect } from "react";
-import FeedbackCard, { Feedback } from "@/components/card/FeedbackCard";
+import React, { useState, useEffect } from 'react';
+import FeedbackCard, { Feedback } from '@/components/card/FeedbackCard';
 
 interface FeedbackCardCarouselProps {
   feedbacks: Feedback[];
@@ -20,7 +20,25 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const cardsPerView = 2; // Display 2 cards at a time
+
+  // Determine cards per view based on screen size
+  const getCardsPerView = () => {
+    if (typeof window === 'undefined') return 2; // Default for SSR
+    if (window.innerWidth >= 1024) return 2; // Desktop: 2 cards
+    if (window.innerWidth >= 640) return 1; // Tablet: 1 card
+    return 1; // Mobile: 1 card
+  };
+
+  const [cardsPerView, setCardsPerView] = useState(getCardsPerView());
+
+  // Update cards per view on window resize
+  useEffect(() => {
+    const handleResize = () => {
+      setCardsPerView(getCardsPerView());
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Handle next slide
   const nextSlide = () => {
@@ -35,7 +53,7 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
   const prevSlide = () => {
     setCurrentIndex((prevIndex) =>
       prevIndex === 0
-        ? feedbacks.length - cardsPerView
+        ? Math.max(0, feedbacks.length - cardsPerView)
         : prevIndex - cardsPerView
     );
   };
@@ -51,18 +69,36 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
       const interval = setInterval(() => {
         nextSlide();
       }, autoPlayInterval);
-
       return () => clearInterval(interval);
     }
-  }, [autoPlay, autoPlayInterval, isPaused, feedbacks.length]);
+  }, [autoPlay, autoPlayInterval, isPaused, feedbacks.length, cardsPerView]);
 
   // Pause on hover
-  const handleMouseEnter = () => {
-    setIsPaused(true);
+  const handleMouseEnter = () => setIsPaused(true);
+  const handleMouseLeave = () => setIsPaused(false);
+
+  // Touch support
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
   };
 
-  const handleMouseLeave = () => {
-    setIsPaused(false);
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStart && touchEnd) {
+      const distance = touchStart - touchEnd;
+      const isSwipeLeft = distance > 50; // Swipe left threshold
+      const isSwipeRight = distance < -50; // Swipe right threshold
+      if (isSwipeLeft) nextSlide();
+      if (isSwipeRight) prevSlide();
+    }
+    setTouchStart(null);
+    setTouchEnd(null);
   };
 
   if (feedbacks.length === 0) {
@@ -74,11 +110,17 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
   }
 
   return (
-    <div className="relative -top-30 w-[100%] max-w-7xl mx-auto">
+    <div
+      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
       {/* Navigation controls */}
       {showControls && feedbacks.length > cardsPerView && (
-        <div className="absolute -top-10 right-0 flex space-x-2 p-2 z-10">
-          {/* Previous button (flipped) */}
+        <div className="absolute -top-12 right-4 flex space-x-2 z-10 sm:right-6 lg:right-8">
           <button
             onClick={prevSlide}
             className="focus:outline-none"
@@ -89,7 +131,7 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
               width="44"
               height="44"
               viewBox="0 0 24 24"
-              className="-scale-x-100 w-11 h-11 text-accent"
+              className="-scale-x-100 w-10 h-10 sm:w-11 sm:h-11 text-accent"
             >
               <path
                 fill="currentColor"
@@ -97,8 +139,6 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
               />
             </svg>
           </button>
-
-          {/* Next button */}
           <button
             onClick={nextSlide}
             className="focus:outline-none"
@@ -109,7 +149,7 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
               width="44"
               height="44"
               viewBox="0 0 24 24"
-              className="w-11 h-11 text-accent"
+              className="w-10 h-10 sm:w-11 sm:h-11 text-accent"
             >
               <path
                 fill="currentColor"
@@ -125,11 +165,14 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
         <div
           className="flex transition-transform duration-500 ease-in-out"
           style={{
-            transform: `translateX(-${currentIndex * (100 / cardsPerView)}%)`,
+            transform: `translateX(-${(currentIndex * 100) / cardsPerView}%)`,
           }}
         >
           {feedbacks.map((feedback) => (
-            <div key={feedback.id} className="w-1/2 flex-shrink-0 px-4">
+            <div
+              key={feedback.id}
+              className={`flex-shrink-0 px-2 sm:px-4 w-full sm:w-1/2 lg:w-1/2`}
+            >
               <div className="flex justify-center">
                 <FeedbackCard feedback={feedback} />
               </div>
@@ -140,17 +183,17 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
 
       {/* Indicators */}
       {showIndicators && feedbacks.length > cardsPerView && (
-        <div className="flex justify-center mt-6 space-x-2">
+        <div className="flex justify-center mt-4 sm:mt-6 space-x-2">
           {Array.from({
             length: Math.ceil(feedbacks.length / cardsPerView),
           }).map((_, index) => (
             <button
               key={index}
               onClick={() => goToSlide(index * cardsPerView)}
-              className={`w-3 h-3 rounded-full ${
+              className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${
                 currentIndex === index * cardsPerView
-                  ? "bg-blue-600"
-                  : "bg-gray-300"
+                  ? 'bg-blue-600'
+                  : 'bg-gray-300'
               }`}
               aria-label={`Go to feedback ${index + 1}`}
             />

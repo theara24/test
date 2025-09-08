@@ -42,33 +42,32 @@ export default function ButtonScrollHorizontal() {
 
   const handleSubjectClick = (subjectId: string) => {
     setActiveSubject(subjectId);
-    // You can add additional logic here for filtering content
     console.log('Selected subject:', subjectId);
   };
 
   return (
-    <div className="relative w-full max-w-8xl mx-auto px-4">
+    <div className="relative w-full max-w-7xl mx-auto px-2 sm:px-4 md:px-6">
       {/* Left Scroll Button */}
       <button
         onClick={scrollLeft}
         disabled={scrollPosition === 0}
-        className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 bg-white dark:bg-gray-800 rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-6 sm:w-8 h-6 sm:h-8 bg-white dark:bg-gray-800 rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        <ChevronLeft className="w-4 h-4 text-gray-600 dark:text-gray-300" />
+        <ChevronLeft className="w-3 sm:w-4 h-3 sm:h-4 text-gray-600 dark:text-gray-300" />
       </button>
 
       {/* Right Scroll Button */}
       <button
         onClick={scrollRight}
-        className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 bg-white dark:bg-gray-800 rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+        className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-6 sm:w-8 h-6 sm:h-8 bg-white dark:bg-gray-800 rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
       >
-        <ChevronRight className="w-4 h-4 text-gray-600 dark:text-gray-300" />
+        <ChevronRight className="w-3 sm:w-4 h-3 sm:h-4 text-gray-600 dark:text-gray-300" />
       </button>
 
       {/* Scrollable Container */}
       <div
         id="scroll-container"
-        className="flex gap-3 overflow-x-auto scrollbar-hide px-8 py-4"
+        className="flex gap-2 sm:gap-3 overflow-x-auto scrollbar-hide px-4 sm:px-6 md:px-8 py-2 sm:py-3"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {subjects.map((subject) => (
@@ -76,7 +75,7 @@ export default function ButtonScrollHorizontal() {
             key={subject.id}
             onClick={() => handleSubjectClick(subject.id)}
             className={`
-              flex-shrink-0 px-6 py-3 rounded-xl text-buttons whitespace-nowrap
+              flex-shrink-0 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-buttons whitespace-nowrap
               transition-all duration-200 hover:scale-105
               ${
                 activeSubject === subject.id

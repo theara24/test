@@ -95,12 +95,12 @@ const WorksCardGrid: React.FC = () => {
   ] as const;
 
   return (
-    <section className="min-h-screen bg-background flex flex-col items-center justify-start p-4 mt-20">
+    <section className="min-h-screen items-center justify-center bg-background flex flex-col items-center justify-start p-4 mt-20">
       {/* Top Section: User Icons */}
       <h2 className="text-section-headings text-center mb-20">
         {t('how_it_works')}
       </h2>
-      <div className="flex justify-center gap-20">
+      <div className="flex justify-center gap-10">
         {userIcons.map((user) => (
           <div
             key={user.type}
