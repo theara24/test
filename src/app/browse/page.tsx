@@ -1,185 +1,181 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import Image from "next/image";
-import HorizontalCard from "@/components/card/HorizontalCard.tsx";
-
-
-  
+import { useState, useMemo } from 'react';
+import Image from 'next/image';
+import HorizontalCard from '@/components/card/HorizontalCard.tsx';
 
 const categories = [
-  "All Categories",
-  "Machine Learning",
-  "AI Ethics",
-  "Computer Vision",
-  "NLP",
-  "Quantum Computing",
-  "Data Science",
-  "Robotics",
-  "Cybersecurity",
+  'All Categories',
+  'Machine Learning',
+  'AI Ethics',
+  'Computer Vision',
+  'NLP',
+  'Quantum Computing',
+  'Data Science',
+  'Robotics',
+  'Cybersecurity',
 ];
 
-
 export default function BrowsePage() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
 
   // Sample search results data
   const searchResults = [
     {
       id: 1,
       title:
-        "Advancements in Quantum Computing: A Comprehensive Review of Error Correction Methods",
-      authors: "Dr. Sarah Johnson, Prof. Michael Chen",
-      journal: "Nature",
-      year: "2024",
-      views: "156",
-      thumbnail: "/subject-logo/blockchain.png",
+        'Advancements in Quantum Computing: A Comprehensive Review of Error Correction Methods',
+      authors: ['Dr. Sarah Johnson', 'Prof. Michael Chen'],
+      journal: 'Nature',
+      year: '2024',
+      views: '156',
+      thumbnail: '/subject-logo/blockchain.png',
       snippet:
-        "This paper presents a comprehensive review of recent advancements in quantum computing, focusing on error correction methods and their applications in modern quantum systems.",
-      tags: ["#Quantum Computing", "#Error Correction"],
+        'This paper presents a comprehensive review of recent advancements in quantum computing, focusing on error correction methods and their applications in modern quantum systems.',
+      tags: ['#Quantum Computing', '#Error Correction'],
       isFavorited: false,
     },
     {
       id: 2,
       title:
-        "Machine Learning Applications in Climate Change Prediction Models",
-      authors: "Dr. Emily Rodriguez, Prof. David Kim",
-      journal: "Science",
-      year: "2024",
-      views: "89",
-      thumbnail: "/subject-logo/dataanalix.png",
+        'Machine Learning Applications in Climate Change Prediction Models',
+      authors: ['Dr. Emily Rodriguez', 'Prof. David Kim'],
+      journal: 'Science',
+      year: '2024',
+      views: '89',
+      thumbnail: '/subject-logo/dataanalix.png',
       snippet:
-        "An innovative approach to climate modeling using advanced machine learning algorithms to predict long-term climate patterns and extreme weather events.",
-      tags: ["#Machine Learning", "#Climate Change"],
+        'An innovative approach to climate modeling using advanced machine learning algorithms to predict long-term climate patterns and extreme weather events.',
+      tags: ['#Machine Learning', '#Climate Change'],
       isFavorited: true,
     },
     {
       id: 3,
       title:
-        "Blockchain Technology in Supply Chain Management: A Systematic Review",
-      authors: "Prof. James Wilson, Dr. Lisa Thompson",
-      journal: "IEEE Transactions",
-      year: "2024",
-      views: "234",
-      thumbnail: "/subject-logo/blockchain.png",
+        'Blockchain Technology in Supply Chain Management: A Systematic Review',
+      authors: ['Prof. James Wilson', 'Dr. Lisa Thompson'],
+      journal: 'IEEE Transactions',
+      year: '2024',
+      views: '234',
+      thumbnail: '/subject-logo/blockchain.png',
       snippet:
-        "This systematic review examines the implementation of blockchain technology in supply chain management and its impact on transparency and efficiency.",
-      tags: ["#Blockchain", "#Supply Chain"],
+        'This systematic review examines the implementation of blockchain technology in supply chain management and its impact on transparency and efficiency.',
+      tags: ['#Blockchain', '#Supply Chain'],
       isFavorited: false,
     },
     {
       id: 4,
       title:
-        "DevOps Practices in Modern Software Development: Best Practices and Implementation",
-      authors: "Dr. Robert Chen, Prof. Amanda Davis",
-      journal: "ACM Computing Surveys",
-      year: "2024",
-      views: "167",
-      thumbnail: "/subject-logo/devops.png",
+        'DevOps Practices in Modern Software Development: Best Practices and Implementation',
+      authors: ['Dr. Robert Chen', 'Prof. Amanda Davis'],
+      journal: 'ACM Computing Surveys',
+      year: '2024',
+      views: '167',
+      thumbnail: '/subject-logo/devops.png',
       snippet:
-        "A comprehensive analysis of DevOps methodologies, tools, and best practices for implementing continuous integration and deployment in software projects.",
-      tags: ["#DevOps", "#Software Development"],
+        'A comprehensive analysis of DevOps methodologies, tools, and best practices for implementing continuous integration and deployment in software projects.',
+      tags: ['#DevOps', '#Software Development'],
       isFavorited: false,
     },
     {
       id: 5,
       title:
-        "Data Science Approaches to Healthcare Analytics: Improving Patient Outcomes",
-      authors: "Dr. Maria Garcia, Prof. Thomas Brown",
-      journal: "Journal of Medical Internet Research",
-      year: "2024",
-      views: "198",
-      thumbnail: "/subject-logo/dataanalix.png",
+        'Data Science Approaches to Healthcare Analytics: Improving Patient Outcomes',
+      authors: ['Dr. Maria Garcia', 'Prof. Thomas Brown'],
+      journal: 'Journal of Medical Internet Research',
+      year: '2024',
+      views: '198',
+      thumbnail: '/subject-logo/dataanalix.png',
       snippet:
-        "This research explores how data science and analytics can be leveraged to improve healthcare delivery and patient outcomes through predictive modeling.",
-      tags: ["#Data Science", "#Healthcare"],
+        'This research explores how data science and analytics can be leveraged to improve healthcare delivery and patient outcomes through predictive modeling.',
+      tags: ['#Data Science', '#Healthcare'],
       isFavorited: true,
     },
     {
       id: 6,
       title:
-        "Spring Framework Integration Patterns: A Developer's Guide to Enterprise Applications",
-      authors: "Prof. Kevin Lee, Dr. Jennifer White",
-      journal: "IEEE Software",
-      year: "2024",
-      views: "145",
-      thumbnail: "/subject-logo/spring.png",
+        'Spring Framework Integration Patterns: A Developer’s Guide to Enterprise Applications',
+      authors: ['Prof. Kevin Lee', 'Dr. Jennifer White'],
+      journal: 'IEEE Software',
+      year: '2024',
+      views: '145',
+      thumbnail: '/subject-logo/spring.png',
       snippet:
-        "A comprehensive guide to implementing Spring Framework integration patterns for building scalable and maintainable enterprise applications.",
-      tags: ["#Spring Framework", "#Enterprise"],
+        'A comprehensive guide to implementing Spring Framework integration patterns for building scalable and maintainable enterprise applications.',
+      tags: ['#Spring Framework', '#Enterprise'],
       isFavorited: false,
     },
   ];
 
   const popularSearches = [
-    "Machine Learning",
-    "Quantum Computing",
-    "Climate Change",
-    "Artificial Intelligence",
+    'Machine Learning',
+    'Quantum Computing',
+    'Climate Change',
+    'Artificial Intelligence',
   ];
 
   // Recommendation data
   const recommendations = [
     {
       id: 1,
-      title: "Deep Learning for Flutter Development in Mobile Application",
-      authors: "Dr. Anna Chen, Prof. Mark Johnson",
-      year: "2024",
-      type: "Flutter",
-      icon: "F",
-      badge: "TRISTATE",
-      decoration: "flutter",
+      title: 'Deep Learning for Flutter Development in Mobile Application',
+      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+      year: '2024',
+      type: 'Flutter',
+      icon: 'F',
+      badge: 'TRISTATE',
+      decoration: 'flutter',
     },
     {
       id: 2,
-      title: "Deep Learning for UX/UI Design in Web Application",
-      authors: "Dr. Anna Chen, Prof. Mark Johnson",
-      year: "2024",
-      type: "UI/UX Design",
-      icon: "UI UX DESIGN",
-      badge: "RECOMMENDATIONS",
-      decoration: "ui-ux",
+      title: 'Deep Learning for UX/UI Design in Web Application',
+      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+      year: '2024',
+      type: 'UI/UX Design',
+      icon: 'UI UX DESIGN',
+      badge: 'RECOMMENDATIONS',
+      decoration: 'ui-ux',
     },
     {
       id: 3,
-      title: "Deep Learning for Medical Image Analysis",
-      authors: "Dr. Anna Chen, Prof. Mark Johnson",
-      year: "2024",
-      type: "Blockchain Technology",
-      icon: "BLOCKCHAIN TECHNOLOGY",
-      decoration: "blockchain",
+      title: 'Deep Learning for Medical Image Analysis',
+      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+      year: '2024',
+      type: 'Blockchain Technology',
+      icon: 'BLOCKCHAIN TECHNOLOGY',
+      decoration: 'blockchain',
     },
     {
       id: 4,
-      title: "Deep Learning for Medical Image Analysis",
-      authors: "Dr. Anna Chen, Prof. Mark Johnson",
-      year: "2024",
-      type: "DevOps",
-      icon: "DevOps",
-      subtitle: "In Digital Transformation",
-      badge: "Cloud&Code",
-      decoration: "devops",
+      title: 'Deep Learning for Medical Image Analysis',
+      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+      year: '2024',
+      type: 'DevOps',
+      icon: 'DevOps',
+      subtitle: 'In Digital Transformation',
+      badge: 'Cloud&Code',
+      decoration: 'devops',
     },
     {
       id: 5,
-      title: "Deep Learning for Medical Image Analysis",
-      authors: "Dr. Anna Chen, Prof. Mark Johnson",
-      year: "2024",
-      type: "DevOps",
-      icon: "DevOps",
-      subtitle: "In Digital Transformation",
-      badge: "Cloud&Code",
-      decoration: "devops",
+      title: 'Deep Learning for Medical Image Analysis',
+      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+      year: '2024',
+      type: 'DevOps',
+      icon: 'DevOps',
+      subtitle: 'In Digital Transformation',
+      badge: 'Cloud&Code',
+      decoration: 'devops',
     },
     {
       id: 6,
-      title: "Deep Learning for Medical Image Analysis",
-      authors: "Dr. Anna Chen, Prof. Mark Johnson",
-      year: "2024",
-      type: "Blockchain Technology",
-      icon: "BLOCKCHAIN TECHNOLOGY",
-      decoration: "blockchain",
+      title: 'Deep Learning for Medical Image Analysis',
+      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+      year: '2024',
+      type: 'Blockchain Technology',
+      icon: 'BLOCKCHAIN TECHNOLOGY',
+      decoration: 'blockchain',
     },
   ];
 
@@ -187,47 +183,45 @@ export default function BrowsePage() {
   const featuredResearchers = [
     {
       id: 1,
-      name: "Mr. But SeavThong",
-      field: "Quantum Computing",
-      institution: "MIT",
-      papers: "47",
-      citations: "2.3k",
-      avatar: "/memberTeam/BUTSEAVTHONG.jpg",
+      name: 'Mr. But SeavThong',
+      field: 'Quantum Computing',
+      institution: 'MIT',
+      papers: '47',
+      citations: '2.3k',
+      avatar: '/memberTeam/BUTSEAVTHONG.jpg',
     },
     {
       id: 2,
-      name: "Mr. Kry Sobothty",
-      field: "Machine Learning",
-      institution: "Stanford",
-      papers: "89",
-      citations: "5.1k",
-      avatar: "/memberTeam/KRYSOBOTHTY.jpg",
+      name: 'Mr. Kry Sobothty',
+      field: 'Machine Learning',
+      institution: 'Stanford',
+      papers: '89',
+      citations: '5.1k',
+      avatar: '/memberTeam/KRYSOBOTHTY.jpg',
     },
     {
       id: 3,
-      name: "Ms. Chim Theara",
-      field: "Climate Science",
-      institution: "UC Berkeley",
-      papers: "34",
-      citations: "1.8k",
-      avatar: "/memberTeam/ChimTheara.jpg",
+      name: 'Ms. Chim Theara',
+      field: 'Climate Science',
+      institution: 'UC Berkeley',
+      papers: '34',
+      citations: '1.8k',
+      avatar: '/memberTeam/ChimTheara.jpg',
     },
   ];
 
   const handleSearch = () => {
-    // Handle search functionality
-    console.log("Searching for:", searchQuery);
+    // Optional: Can be used for future API calls; filtering is real-time
   };
 
   const toggleFavorite = (id: number) => {
-    // Handle favorite toggle
-    console.log("Toggling favorite for:", id);
+    console.log('Toggling favorite for:', id);
   };
 
   // Helper function to render card decoration based on type
   const renderCardDecoration = (decoration: string) => {
     switch (decoration) {
-      case "flutter":
+      case 'flutter':
         return (
           <>
             <div className="absolute top-2 right-2 text-small-text text-blue-200">
@@ -236,10 +230,9 @@ export default function BrowsePage() {
             <div className="absolute bottom-2 right-2 w-8 h-12 bg-blue-300 rounded border-2 border-white"></div>
           </>
         );
-      case "ui-ux":
+      case 'ui-ux':
         return (
           <>
-
             <div className="absolute bottom-2 right-2 w-8 h-12 bg-blue-300 rounded border-2 border-white flex flex-col items-center justify-center">
               <div className="w-4 h-1 bg-white mb-1"></div>
               <div className="w-4 h-1 bg-white mb-1"></div>
@@ -247,7 +240,7 @@ export default function BrowsePage() {
             </div>
           </>
         );
-      case "blockchain":
+      case 'blockchain':
         return (
           <>
             <div className="absolute top-2 left-2 w-3 h-3 bg-blue-400 rounded"></div>
@@ -256,7 +249,7 @@ export default function BrowsePage() {
             <div className="absolute bottom-2 right-2 w-3 h-3 bg-blue-400 rounded"></div>
           </>
         );
-      case "devops":
+      case 'devops':
         return (
           <>
             <div className="absolute top-2 right-2 text-small-text text-blue-200">
@@ -273,11 +266,40 @@ export default function BrowsePage() {
     }
   };
 
+  // Filter search results based on query and category
+  const filteredResults = useMemo(() => {
+    console.log(
+      'Filtering with query:',
+      searchQuery,
+      'category:',
+      selectedCategory
+    ); // Debug
+    return searchResults.filter((result) => {
+      const matchesQuery =
+        !searchQuery ||
+        result.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        result.authors.some((author) =>
+          author.toLowerCase().includes(searchQuery.toLowerCase())
+        ) ||
+        result.journal.toLowerCase().includes(searchQuery.toLowerCase());
+
+      const matchesCategory =
+        !selectedCategory ||
+        selectedCategory === 'All Categories' ||
+        result.tags.some(
+          (tag) =>
+            tag.replace('#', '').toLowerCase() ===
+            selectedCategory.toLowerCase()
+        );
+
+      return matchesQuery && matchesCategory;
+    });
+  }, [searchQuery, selectedCategory, searchResults]);
+
   return (
     <div className="min-h-screen bg-background">
       {/* Main Search Section */}
       <section className="py-25 px-6 bg-background relative overflow-hidden">
-        {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/img/browse.jpg"
@@ -288,7 +310,7 @@ export default function BrowsePage() {
           />
           <div className="absolute inset-0 bg-black/40 dark:bg-black/60"></div>
         </div>
-        
+
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <h1 className="text-hero-title font-bold text-white mb-4 drop-shadow-lg">
             Explore Academic Research
@@ -296,7 +318,6 @@ export default function BrowsePage() {
           <p className="text-body-text text-white/90 mb-8 drop-shadow-md">
             Search through millions of scholarly papers and publications
           </p>
-          {/* Enhanced Search Bar */}
           <div className="max-w-2xl mx-auto mb-8">
             <div className="bg-black/30 dark:bg-black/50 backdrop-blur-md rounded-2xl p-2 shadow-xl border border-white/10">
               <div className="flex">
@@ -324,32 +345,12 @@ export default function BrowsePage() {
                     className="block w-full pl-10 pr-4 py-3 text-white placeholder-white/70 caret-white bg-transparent border-0 focus:outline-none focus:ring-0 text-base"
                   />
                 </div>
-                <button
-                  onClick={handleSearch}
-                  className="bg-secondary hover:bg-secondary-hover text-white px-6 py-3 rounded-lg font-semibold transition-colors shadow-lg flex items-center gap-2"
-                >
-                  <span>Search</span>
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M13 7l5 5m0 0l-5 5m5-5H6"
-                    />
-                  </svg>
-                </button>
               </div>
             </div>
           </div>
-          {/* Popular Searches */}
           <div className="text-left max-w-2xl mx-auto">
             <span className="text-small-text text-white/80 drop-shadow-md">
-              Popular searches:{" "}
+              Popular searches:{' '}
             </span>
             <div className="flex flex-wrap gap-2 mt-2">
               {popularSearches.map((search, index) => (
@@ -377,25 +378,27 @@ export default function BrowsePage() {
                   Search Results
                 </h2>
                 <span className="text-small-text text-foreground">
-                  Showing {searchResults.length} of 1,247 results
+                  Showing {filteredResults.length} of 1,247 results
                 </span>
               </div>
 
               <div className="space-y-6">
-                {searchResults.map((result) => (
+                {filteredResults.map((result) => (
                   <HorizontalCard
                     key={result.id}
                     title={result.title}
-                    authors={result.authors.split(', ')}
+                    authors={result.authors}
                     journal={result.journal}
                     year={result.year}
                     citations={result.views}
                     abstract={result.snippet}
-                    tags={result.tags.map(tag => tag.replace('#', ''))}
+                    tags={result.tags.map((tag) => tag.replace('#', ''))}
                     image={result.thumbnail}
                     isBookmarked={result.isFavorited}
-                    onViewPaper={() => console.log('View paper:', result.id)}
-                    onDownloadPDF={() => console.log('Download PDF:', result.id)}
+                    paperId={result.id.toString()}
+                    onDownloadPDF={() =>
+                      console.log('Download PDF:', result.id)
+                    }
                     onToggleBookmark={() => toggleFavorite(result.id)}
                   />
                 ))}
@@ -404,7 +407,7 @@ export default function BrowsePage() {
 
             {/* Right Column - Filters */}
             <div className="lg:col-span-1">
-              <div className="bg-card rounded-lg border border-border p-6 sticky top-6">
+              <div className="bg-card rounded-lg border border-border p-6 sticky top-30">
                 <h3 className="text-subheadings font-semibold text-foreground mb-4 flex items-center">
                   <svg
                     className="w-5 h-5 mr-2"
@@ -463,12 +466,11 @@ export default function BrowsePage() {
           </div>
         </div>
       </section>
-      
+
       {/* Recommended for You Section */}
       <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="p-8">
-            {/* Header with Star Icon */}
             <div className="flex items-center justify-between mb-8">
               <div className="flex items-center">
                 <svg
@@ -487,7 +489,6 @@ export default function BrowsePage() {
               </button>
             </div>
 
-            {/* 2x3 Grid of Recommendation Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {recommendations.map((recommendation) => (
                 <div
@@ -495,44 +496,47 @@ export default function BrowsePage() {
                   className="bg-card rounded-lg border border-border overflow-hidden hover:shadow-md transition-shadow"
                 >
                   <div className="h-32 bg-secondary relative overflow-hidden">
-                    {/* Card-specific content based on type */}
-                                         {recommendation.type === "Flutter" ? (
-                       <div className="absolute inset-0 flex items-center justify-center">
-                         <div className="text-center">
-                           <div className="text-6xl font-bold text-blue-300 mb-2">
-                             {recommendation.icon}
-                           </div>
-                           <div className="text-white text-small-text">{recommendation.type}</div>
-                         </div>
-                       </div>
-                     ) : recommendation.type === "UI/UX Design" ? (
-                       <div className="absolute inset-0 flex items-center justify-center">
-                         <div className="w-28 h-28 bg-blue-600 rounded-full flex items-center justify-center border-4 border-blue-400">
-                           <span className="text-white text-small-text font-bold text-center leading-tight line-clamp-2 px-2">
-                             {recommendation.icon}
-                           </span>
-                         </div>
-                       </div>
-                     ) : recommendation.type === "Blockchain Technology" ? (
-                       <div className="absolute inset-0 flex items-center justify-center">
-                         <div className="w-28 h-28 bg-blue-600 rounded-full flex items-center justify-center border-4 border-blue-400">
-                           <span className="text-white text-small-text font-bold text-center leading-tight">
-                             {recommendation.icon}
-                           </span>
-                         </div>
-                       </div>
-                     ) : recommendation.type === "DevOps" ? (
-                       <div className="absolute inset-0 flex items-center justify-center">
-                         <div className="text-center">
-                           <div className="text-white font-bold text-2xl">{recommendation.icon}</div>
-                           {recommendation.subtitle && (
-                             <div className="text-white text-small-text">{recommendation.subtitle}</div>
-                           )}
-                         </div>
-                       </div>
-                     ) : null}
-                    
-                    {/* Render decorations */}
+                    {recommendation.type === 'Flutter' ? (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="text-center">
+                          <div className="text-6xl font-bold text-blue-300 mb-2">
+                            {recommendation.icon}
+                          </div>
+                          <div className="text-white text-small-text">
+                            {recommendation.type}
+                          </div>
+                        </div>
+                      </div>
+                    ) : recommendation.type === 'UI/UX Design' ? (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-28 h-28 bg-blue-600 rounded-full flex items-center justify-center border-4 border-blue-400">
+                          <span className="text-white text-small-text font-bold text-center leading-tight line-clamp-2 px-2">
+                            {recommendation.icon}
+                          </span>
+                        </div>
+                      </div>
+                    ) : recommendation.type === 'Blockchain Technology' ? (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-28 h-28 bg-blue-600 rounded-full flex items-center justify-center border-4 border-blue-400">
+                          <span className="text-white text-small-text font-bold text-center leading-tight">
+                            {recommendation.icon}
+                          </span>
+                        </div>
+                      </div>
+                    ) : recommendation.type === 'DevOps' ? (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="text-center">
+                          <div className="text-white font-bold text-2xl">
+                            {recommendation.icon}
+                          </div>
+                          {recommendation.subtitle && (
+                            <div className="text-white text-small-text">
+                              {recommendation.subtitle}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ) : null}
                     {renderCardDecoration(recommendation.decoration)}
                   </div>
                   <div className="p-4">
@@ -540,7 +544,8 @@ export default function BrowsePage() {
                       {recommendation.title}
                     </h3>
                     <p className="text-small-text text-foreground mb-3 line-clamp-1">
-                      {recommendation.authors} • {recommendation.year}
+                      {recommendation.authors.join(', ')} •{' '}
+                      {recommendation.year}
                     </p>
                     <button className="w-full bg-secondary hover:bg-secondary-hover text-white py-2 px-4 rounded-lg text-small-text font-medium transition-colors">
                       View Paper

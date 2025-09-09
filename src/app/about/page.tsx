@@ -271,7 +271,7 @@ export default function AboutUsPage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url('https://scontent.fpnh10-1.fna.fbcdn.net/v/t39.30808-6/489823128_674025992044571_2949088916256174211_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeH6xdWfS3gWnht4ZV6Bg8n-ParLbrbCR0A9qstutsJHQJ67Ywf9wC16U6xZdSvc-U9Jidz2Xo467aVNQv1mzzSW&_nc_ohc=cQFYO0E7hWYQ7kNvwFS2SWO&_nc_oc=AdkA4v4-Mzz7Hs3IvDNTerBdfMymrK0mFlJeiHiEtOnguRGDpfSbFcaWkEdQJyZzc-w&_nc_zt=23&_nc_ht=scontent.fpnh10-1.fna&_nc_gid=7XDm4FreUKdOvdBn4nvKgg&oh=00_AfV7Y85WeOaYpnmsWyZH-gwXXndBlf0kC9m8GlFi11uIiQ&oe=68B21BDD')`,
+            backgroundImage: `url('./img/aboutUs.jpg')`,
           }}
         />
         <div className="absolute inset-0 bg-black/40" />
@@ -299,7 +299,7 @@ export default function AboutUsPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 p-10 items-center">
             <div>
-              <h2 className="text-section-headings font-bold mb-6 text-text-section-headings dark:text-white dark:card dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
+              <h2 className="text-section-headings font-bold mb-6 dark:card dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
                 The Vision Behind DocuHub
               </h2>
               <p className="text-body-text text-foreground dark:text-descript-1 font-bold mb-6 leading-relaxed transition-colors duration-300">
@@ -362,10 +362,10 @@ export default function AboutUsPage() {
               <div className="inline-block bg-[#F59E0B] hover:bg-[#D97706] text-white px-4 py-2 rounded-full text-small-text font-semibold mb-4">
                 Our Story
               </div>
-              <h2 className="text-section-headings font-bold mb-6  dark:text-white dark:bg-gray-800 dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
+              <h2 className="text-section-headings mb-6 dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
                 How It All Started
               </h2>
-              <p className="text-body-text text-dark-1 dark:text-white font-bold leading-relaxed mb-8 transition-colors duration-300">
+              <p className="text-body-text text-foreground font-bold leading-relaxed mb-8 transition-colors duration-300">
                 We started DocuHub to transform how academic knowledge is
                 shared. Students, mentors, and researchers struggled with
                 scattered papers and slow feedback, so we built one hub where
@@ -436,7 +436,7 @@ export default function AboutUsPage() {
               <div className="inline-block bg-[#F59E0B] hover:bg-[#D97706] text-white px-4 py-2 rounded-full text-small-text font-semibold mb-4">
                 Our Values
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground dark:text-white dark:bg-background dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
+              <h2 className="text-section-headings mb-6 dark:bg-background dark:px-6 dark:py-4 dark:rounded-lg dark:max-w-2xl">
                 What We Stand For
               </h2>
               <p className="text-body-text text-foreground dark:text-descript-1   leading-relaxed mb-8 transition-colors duration-300">
@@ -705,9 +705,9 @@ export default function AboutUsPage() {
           </h2>
         </div>
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-25">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {teamMembers.map((member) => (
-              <div key={member.id} className="relative">
+              <div key={member.id} className="relative mt-18">
                 {/* Blue L-shape decoration (top-left) */}
                 <div className="absolute -top-2 -left-2 w-12 h-12 bg-secondary rounded-tl-lg -z-10"></div>
                 {/* Orange L-shape decoration (bottom-right) */}
@@ -717,15 +717,17 @@ export default function AboutUsPage() {
                 <div className="relative bg-card rounded-lg shadow-lg p-8 z-10 transition-colors duration-300">
                   <div className="text-center">
                     <Image
-                      src={member.image}
-                      alt={member.name}
-                      width={200}
-                      height={200}
-                      className="w-40 h-40 rounded-sm object-cover mx-auto mb-8 -mt-25
-                       border-2 border-white shadow-lg"
-                      priority
-                      quality={100}
+                        src={member.image}
+                        alt={member.name}
+                        width={200}
+                        height={200}
+                        className="w-40 h-40 rounded-sm object-cover mx-auto mb-8 -mt-25
+             border-2 border-white shadow-lg
+             transition-transform duration-300 ease-in-out hover:scale-110"
+                        priority
+                        quality={100}
                     />
+
                     <div className="mb-5">
                       <h3 className="text-subheadings font-bold text-foreground mb-1 leading-tight transition-colors duration-300">
                         {member.name.split(" ")[0]}

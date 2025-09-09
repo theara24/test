@@ -8,7 +8,7 @@ import HorizontalCardCarousel from '@/components/carousel/HorizontalCardCarousel
 import FeatureCardGrid from '@/components/cardGrid/FeatureCardGrid';
 import AdventureSection from '@/components/ctaBanner/CtaBanner';
 import WorksCardGrid from '@/components/cardGrid/WorksCardGrid';
-import DiscussionForumSection from '@/components/ctaBanner/DiscussionForumSection'
+import DiscussionForumSection from '@/components/ctaBanner/DiscussionForumSection';
 import FeedbackCardCarousel from '@/components/carousel/FeedbackCarousel';
 import { useTranslation } from 'next-i18next';
 
@@ -148,8 +148,9 @@ const feedbacksData = [
 export default function Home() {
   const { t } = useTranslation('common');
 
-  const handleViewPaper = (paperId: number) =>
-    console.log('View paper:', paperId);
+  const handleViewPaper = (paperId: number) => {
+    window.location.href = `/papers/${paperId}`;
+  };
   const handleDownloadPDF = (paperId: number) =>
     console.log('Download PDF:', paperId);
   const handleToggleBookmark = (paperId: number) =>
@@ -184,7 +185,7 @@ export default function Home() {
               tags={paper.tags}
               isBookmarked={paper.isBookmarked}
               image={paper.image}
-              onViewPaper={() => handleViewPaper(paper.id)}
+              paperId={paper.id.toString()}
               onDownloadPDF={() => handleDownloadPDF(paper.id)}
               onToggleBookmark={() => handleToggleBookmark(paper.id)}
             />
@@ -209,7 +210,7 @@ export default function Home() {
       <FeatureCardGrid />
       <AdventureSection />
       <WorksCardGrid />
-      <DiscussionForumSection/>
+      <DiscussionForumSection />
 
       {/* Feedback Section */}
       <section className="w-full py-12">

@@ -1,8 +1,10 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { BookOpen, Calendar, Award, Star, Download, Eye } from 'lucide-react';
 
+// In HorizontalCard.tsx
 interface HorizontalCardProps {
   title: string;
   authors: string[];
@@ -14,9 +16,10 @@ interface HorizontalCardProps {
   tags: string[];
   image: string;
   isBookmarked?: boolean;
-  onViewPaper?: () => void;
+  paperId: string;
   onDownloadPDF?: () => void;
   onToggleBookmark?: () => void;
+  link?: string; // Add this line
 }
 
 export default function HorizontalCard({
@@ -30,10 +33,16 @@ export default function HorizontalCard({
   tags,
   image,
   isBookmarked = false,
-  onViewPaper,
+  paperId,
   onDownloadPDF,
   onToggleBookmark,
 }: HorizontalCardProps) {
+  const router = useRouter();
+
+  const handleViewPaper = () => {
+    router.push(`/papers/${paperId}`);
+  };
+
   return (
     <div className="w-full bg-card overflow-hidden rounded-lg flex flex-col md:flex-row shadow-md h-full">
       {/* Left Section - Image */}
@@ -79,6 +88,7 @@ export default function HorizontalCard({
           <button
             onClick={onToggleBookmark}
             className="flex items-center space-x-1 hover:text-secondary transition-colors"
+            aria-label={isBookmarked ? 'Remove bookmark' : 'Add bookmark'}
           >
             <Star
               className={`w-4 h-4 ${
@@ -108,8 +118,9 @@ export default function HorizontalCard({
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-3 mt-auto">
           <button
-            onClick={onViewPaper}
+            onClick={handleViewPaper}
             className="flex items-center space-x-2 px-4 py-2 bg-secondary text-white rounded-md hover:bg-secondary/90 text-sm"
+            aria-label="View paper"
           >
             <Eye className="w-4 h-4" />
             <span>View</span>
@@ -117,6 +128,7 @@ export default function HorizontalCard({
           <button
             onClick={onDownloadPDF}
             className="flex items-center space-x-2 px-4 py-2 bg-gray-700 text-white rounded-md hover:bg-foreground/90 text-sm"
+            aria-label="Download PDF"
           >
             <Download className="w-4 h-4" />
             <span>PDF</span>

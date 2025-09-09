@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { BookOpen, Calendar, Award, Star, Download, Eye } from 'lucide-react';
 
@@ -14,7 +15,7 @@ interface VerticalCardProps {
   tags?: string[];
   image?: string;
   isBookmarked?: boolean;
-  onViewPaper?: () => void;
+  paperId: string;
   onDownloadPDF?: () => void;
   onToggleBookmark?: () => void;
   className?: string;
@@ -31,11 +32,12 @@ export default function VerticalCard({
   tags = [],
   image,
   isBookmarked = false,
-  onViewPaper,
+  paperId,
   onDownloadPDF,
   onToggleBookmark,
   className = '',
 }: VerticalCardProps) {
+  const router = useRouter();
   const displayAuthors =
     authors.length > 2 ? [...authors.slice(0, 2), '...'] : authors;
 
@@ -45,6 +47,10 @@ export default function VerticalCard({
       ? `${abstract.slice(0, 150).trim()}...`
       : abstract
     : '';
+
+  const handleViewPaper = () => {
+    router.push(`/papers/${paperId}`);
+  };
 
   return (
     <div
@@ -134,7 +140,7 @@ export default function VerticalCard({
             {tags.map((tag, idx) => (
               <span
                 key={idx}
-                className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-foreground text-xs sm:text-sm rounded-full font-medium truncate"
+                className="px-2 py-1 text-foreground text-xs sm:text-sm rounded-full font-medium truncate"
               >
                 #{tag}
               </span>
@@ -145,7 +151,7 @@ export default function VerticalCard({
         {/* Action Buttons */}
         <div className="flex gap-2 sm:gap-3 mt-auto">
           <button
-            onClick={onViewPaper}
+            onClick={handleViewPaper}
             className="flex items-center justify-center gap-1 px-3 py-2 sm:px-4 sm:py-2 bg-secondary text-white rounded-md hover:bg-secondary/90 transition-colors text-sm sm:text-base flex-1"
             aria-label="View paper"
           >

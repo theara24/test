@@ -1,8 +1,9 @@
-import { i18n } from './next-i18next.config';
+// import { i18n } from './next-i18next.config'; // Not used in App Router
 
 const nextConfig = {
   reactStrictMode: true,
-  i18n,
+  // Remove i18n for App Router compatibility
+  // i18n, // This is not supported in App Router
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'randomuser.me' },
@@ -24,6 +25,23 @@ const nextConfig = {
       { protocol: 'https', hostname: 'lms-api.istad.co' },
       { protocol: 'https', hostname: 'scontent.fpnh10-1.fna.fbcdn.net' },
     ],
+  },
+  // Add Turbopack configuration instead of webpack
+  experimental: {
+    turbo: {
+      rules: {
+        '*.svg': {
+          loaders: ['@svgr/webpack'],
+          as: '*.js',
+        },
+      },
+    },
+  },
+  // Keep webpack config as fallback for non-Turbopack builds
+  webpack: (config: { resolve: { alias: Record<string, unknown> } }) => {
+    config.resolve.alias.canvas = false;
+    config.resolve.alias.encoding = false;
+    return config;
   },
 };
 
