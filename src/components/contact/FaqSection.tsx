@@ -1,80 +1,181 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import { ChevronDown, ChevronUp } from "lucide-react"
+import { useState, useRef, useEffect } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { useTranslation } from 'next-i18next';
 
 const faqs = [
   {
-    question: "What is DocuHub?",
-    answer:
-      "DocuHub is a comprehensive document management platform that helps you organize, share, and collaborate on documents efficiently.",
+    questionKey: 'faq_1_question',
+    answerKey: 'faq_1_answer',
   },
   {
-    question: "How long does the review process take?",
-    answer:
-      "The review process typically takes 2-3 business days, depending on the complexity and size of the documents submitted.",
+    questionKey: 'faq_2_question',
+    answerKey: 'faq_2_answer',
   },
   {
-    question: "Do I need an account to view content?",
-    answer:
-      "While some content is publicly available, creating an account gives you access to premium features and personalized content.",
+    questionKey: 'faq_3_question',
+    answerKey: 'faq_3_answer',
   },
   {
-    question: "Can I link my social after it's published?",
-    answer:
-      "Yes, you can link your social media accounts at any time through your profile settings, even after content is published.",
+    questionKey: 'faq_4_question',
+    answerKey: 'faq_4_answer',
   },
   {
-    question: "How do I submit my post?",
-    answer:
-      "You can submit your post through the submission form in your dashboard. Make sure to fill out all required fields before submitting.",
+    questionKey: 'faq_5_question',
+    answerKey: 'faq_5_answer',
   },
   {
-    question: "How do I continue support?",
-    answer:
-      "You can continue receiving support by contacting our help desk, checking our knowledge base, or scheduling a consultation with our team.",
+    questionKey: 'faq_6_question',
+    answerKey: 'faq_6_answer',
   },
-]
+];
 
 export function FAQSection() {
-  const [openItems, setOpenItems] = useState<number[]>([])
+  const { t } = useTranslation('common');
+  const [openItems, setOpenItems] = useState<Set<number>>(new Set());
+  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const toggleItem = (index: number) => {
-    setOpenItems((prev) => (prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]))
-  }
+    setOpenItems((prev) => {
+      const newSet = new Set(prev);
+      if (newSet.has(index)) {
+        newSet.delete(index);
+      } else {
+        newSet.add(index);
+      }
+      return newSet;
+    });
+  };
+
+  // Initialize contentRefs array based on the number of FAQs
+  useEffect(() => {
+    contentRefs.current = contentRefs.current.slice(0, faqs.length);
+  }, []);
+
+  // Update maxHeight when openItems changes
+  useEffect(() => {
+    contentRefs.current.forEach((ref, index) => {
+      if (ref) {
+        if (openItems.has(index)) {
+          ref.style.maxHeight = ref.scrollHeight + 'px';
+        } else {
+          ref.style.maxHeight = '0px';
+        }
+      }
+    });
+  }, [openItems]);
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-background">
+    <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-section-headings sm:text-3xl lg:text-4xl font-bold mb-4">Check out our FAQ.</h2>
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-section-headings sm:text-3xl lg:text-4xl font-bold mb-4">
+            {t('faq_title', { defaultValue: 'Check out our FAQ.' })}
+          </h2>
         </div>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
-            {faqs.map((faq, index) => (
-              <div key={index} className="bg-white rounded-lg border shadow-sm">
-                <button
-                  onClick={() => toggleItem(index)}
-                  className="w-full px-4 sm:px-6 py-3 sm:py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                >
-                  <span className="font-medium text-gray-900 text-sm sm:text-base pr-2">{faq.question}</span>
-                  {openItems.includes(index) ? (
-                    <ChevronUp className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
-                  ) : (
-                    <ChevronDown className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
-                  )}
-                </button>
-                {openItems.includes(index) && (
-                  <div className="px-4 sm:px-6 pb-3 sm:pb-4">
-                    <p className="text-gray-600 text-sm sm:text-base leading-relaxed">{faq.answer}</p>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+            {/* Left Column - First 3 cards */}
+            <div className="space-y-4">
+              {faqs.slice(0, 3).map((faq, index) => {
+                const isOpen = openItems.has(index);
+
+                return (
+                  <div
+                    key={index}
+                    className="bg-card rounded-lg border shadow-sm overflow-hidden"
+                  >
+                    <button
+                      onClick={() => toggleItem(index)}
+                      className="w-full text-foreground px-4 sm:px-6 py-3 sm:py-4 text-left flex items-center justify-between transition-colors duration-300"
+                    >
+                      <span className="font-medium text-foreground text-sm sm:text-base pr-2">
+                        {t(faq.questionKey, {
+                          defaultValue: faqs[index].questionKey,
+                        })}
+                      </span>
+                      {isOpen ? (
+                        <ChevronUp className="h-4 w-4 sm:h-5 sm:w-5 text-foreground flex-shrink-0" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4 sm:h-5 sm:w-5 text-foreground flex-shrink-0" />
+                      )}
+                    </button>
+
+                    <div
+                      ref={(el) => {
+                        contentRefs.current[index] = el;
+                      }}
+                      className="px-4 sm:px-6 overflow-hidden transition-[max-height] duration-500 ease-in-out"
+                      style={{
+                        maxHeight: isOpen
+                          ? `${contentRefs.current[index]?.scrollHeight}px`
+                          : '0px',
+                      }}
+                    >
+                      <p className="text-foreground text-sm sm:text-base leading-relaxed py-2">
+                        {t(faq.answerKey, {
+                          defaultValue: faqs[index].answerKey,
+                        })}
+                      </p>
+                    </div>
                   </div>
-                )}
-              </div>
-            ))}
+                );
+              })}
+            </div>
+
+            {/* Right Column - Last 3 cards */}
+            <div className="space-y-4">
+              {faqs.slice(3, 6).map((faq, index) => {
+                const actualIndex = index + 3; // Adjust index for the second half
+                const isOpen = openItems.has(actualIndex);
+
+                return (
+                  <div
+                    key={actualIndex}
+                    className="bg-card rounded-lg border shadow-sm overflow-hidden"
+                  >
+                    <button
+                      onClick={() => toggleItem(actualIndex)}
+                      className="w-full text-foreground px-4 sm:px-6 py-3 sm:py-4 text-left flex items-center justify-between transition-colors duration-300"
+                    >
+                      <span className="font-medium text-foreground text-sm sm:text-base pr-2">
+                        {t(faq.questionKey, {
+                          defaultValue: faqs[actualIndex].questionKey,
+                        })}
+                      </span>
+                      {isOpen ? (
+                        <ChevronUp className="h-4 w-4 sm:h-5 sm:w-5 text-foreground flex-shrink-0" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4 sm:h-5 sm:w-5 text-foreground flex-shrink-0" />
+                      )}
+                    </button>
+
+                    <div
+                      ref={(el) => {
+                        contentRefs.current[actualIndex] = el;
+                      }}
+                      className="px-4 sm:px-6 overflow-hidden transition-[max-height] duration-500 ease-in-out"
+                      style={{
+                        maxHeight: isOpen
+                          ? `${contentRefs.current[actualIndex]?.scrollHeight}px`
+                          : '0px',
+                      }}
+                    >
+                      <p className="text-foreground text-sm sm:text-base leading-relaxed py-2">
+                        {t(faq.answerKey, {
+                          defaultValue: faqs[actualIndex].answerKey,
+                        })}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -24,8 +24,11 @@ const nextConfig = {
       { protocol: 'https', hostname: 'www.cstad.edu.kh' },
       { protocol: 'https', hostname: 'lms-api.istad.co' },
       { protocol: 'https', hostname: 'scontent.fpnh10-1.fna.fbcdn.net' },
+      // ✅ Add your new domain here
+      { protocol: 'https', hostname: 'as1.ftcdn.net' },
     ],
   },
+
   // Add Turbopack configuration instead of webpack
   experimental: {
     turbo: {

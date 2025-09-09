@@ -85,9 +85,9 @@
     @apply font-bold;
   }
   .text-hero-subtitle {
-    font-size: 24px;
+    font-size: 54px;
     line-height: normal;
-    @apply font-semibold;
+    @apply font-bold;
   }
   .text-section-headings {
     font-size: 36px;

@@ -302,24 +302,9 @@ export default function BrowsePage() {
     });
   }, [searchQuery, selectedCategory, t]);
 
-  // Language switcher handler
-  const changeLanguage = (lng: string) => {
-    router.push('/browse', { locale: lng });
-  };
-
   return (
     <div className="min-h-screen bg-background">
-      {/* Language Switcher */}
-      <div className="fixed top-4 right-4 z-50">
-        <select
-          onChange={(e) => changeLanguage(e.target.value)}
-          className="bg-card border border-border rounded-lg px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-secondary"
-        >
-          <option value="en">English</option>
-          <option value="es">Español</option>
-          <option value="km">ភាសាខ្មែរ</option>
-        </select>
-      </div>
+
 
       {/* Main Search Section */}
       <section className="py-25 px-6 bg-background relative overflow-hidden">
