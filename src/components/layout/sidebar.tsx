@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -131,7 +132,16 @@ export function Sidebar({ userRole, userName, userAvatar }: SidebarProps) {
               <BookOpen className="h-6 w-6 text-primary" />
               {isOpen && (
                 <div>
-                  <h1 className="text-lg font-bold text-foreground">IPUB</h1>
+                  <Link href="/" className="inline-block">
+                    <Image
+                        src="/logo/Docohub.png"
+                        alt="DocuHub Logo"
+                        width={120}
+                        height={40}
+                        className="transition-all"
+                        priority
+                    />
+                  </Link>
                   <p className="text-xs text-muted-foreground capitalize">
                     {userRole} Portal
                   </p>
@@ -238,8 +248,8 @@ export function Sidebar({ userRole, userName, userAvatar }: SidebarProps) {
                   className={cn(
                     'flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200',
                     isActive
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-foreground hover:bg-accent hover:text-accent-foreground'
+                      ? 'bg-primary text-foreground'
+                      : 'text-foreground hover:bg-gray-300 hover:text-accent-foreground'
                   )}
                   title={!isOpen ? item.name : undefined}
                 >
@@ -255,7 +265,7 @@ export function Sidebar({ userRole, userName, userAvatar }: SidebarProps) {
                     <span
                       className={cn(
                         'text-sm font-medium truncate',
-                        isActive ? 'text-primary-foreground' : 'text-foreground'
+                        isActive ? 'text-gray-100' : 'text-foreground'
                       )}
                     >
                       {item.name}

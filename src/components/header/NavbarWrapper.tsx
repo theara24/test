@@ -7,9 +7,7 @@ import NavbarUser from './NavbarUser';
 
 function readAuthState(): boolean {
   try {
-    // Common keys your app might set after login
-    const jwt =
-      localStorage.getItem('access_token') || localStorage.getItem('token');
+    const jwt = localStorage.getItem('access_token') || localStorage.getItem('token');
     const user = localStorage.getItem('user');
     return Boolean(jwt || user);
   } catch {
@@ -22,15 +20,9 @@ export default function NavbarWrapper() {
   const [mounted, setMounted] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const hiddenPaths = [
-    '/login',
-    '/register',
-    '/dashboard',
-    '/student',
-    '/mentor',
-  ];
+  const hiddenPaths = ['/login', '/register', '/dashboard', '/student', '/mentor'];
   const shouldHideNavbar = hiddenPaths.some(
-    (path) => pathname === path || pathname.startsWith(`${path}/`)
+      (path) => pathname === path || pathname.startsWith(`${path}/`)
   );
 
   useEffect(() => {

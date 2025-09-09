@@ -106,7 +106,7 @@ export default function StudentProposalsPage() {
         );
       case 'rejected':
         return (
-          <Badge variant="destructive">
+          <Badge variant="destructive" className="bg-red-500">
             <XCircle className="w-3 h-3 mr-1" />
             Rejected
           </Badge>
@@ -342,7 +342,6 @@ export default function StudentProposalsPage() {
         )}
 
         <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">My Proposals</h2>
           {proposals.map((proposal) => (
             <Card key={proposal.id}>
               <CardHeader>

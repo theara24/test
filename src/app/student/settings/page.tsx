@@ -1,24 +1,48 @@
-import { DashboardLayout } from "@/components/layout/dashboard-layout"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Switch } from "@/components/ui/switch"
-import { Separator } from "@/components/ui/separator"
-import { Badge } from "@/components/ui/badge"
-import { Save, User, Bell, LinkIcon, Shield, GraduationCap } from "lucide-react"
+import { DashboardLayout } from '@/components/layout/dashboard-layout';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
+import { Separator } from '@/components/ui/separator';
+import { Badge } from '@/components/ui/badge';
+import {
+  Save,
+  User,
+  Bell,
+  LinkIcon,
+  Shield,
+  GraduationCap,
+} from 'lucide-react';
 
-const researchInterests = ["Machine Learning", "Healthcare Technology", "Data Analysis", "Computer Vision"]
+const researchInterests = [
+  'Machine Learning',
+  'Healthcare Technology',
+  'Data Analysis',
+  'Computer Vision',
+];
 
 export default function StudentSettingsPage() {
   return (
-    <DashboardLayout userRole="student" userName="Sarah Chen" userAvatar="/placeholder.svg?height=40&width=40">
+    <DashboardLayout
+      userRole="student"
+      userName="Sarah Chen"
+      userAvatar="/placeholder.svg?height=40&width=40"
+    >
       <div className="space-y-6">
         {/* Header */}
         <div>
           <h1 className="text-3xl font-bold text-foreground">Settings</h1>
-          <p className="text-muted-foreground">Manage your profile and account preferences</p>
+          <p className="text-muted-foreground">
+            Manage your profile and account preferences
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -29,7 +53,9 @@ export default function StudentSettingsPage() {
                 <User className="h-5 w-5" />
                 Profile Information
               </CardTitle>
-              <CardDescription>Update your public profile information</CardDescription>
+              <CardDescription>
+                Update your public profile information
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -69,7 +95,9 @@ export default function StudentSettingsPage() {
                 <GraduationCap className="h-5 w-5" />
                 Academic Information
               </CardTitle>
-              <CardDescription>Your academic details and achievements</CardDescription>
+              <CardDescription>
+                Your academic details and achievements
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -99,12 +127,18 @@ export default function StudentSettingsPage() {
           <Card>
             <CardHeader>
               <CardTitle>Research Interests</CardTitle>
-              <CardDescription>Manage your areas of academic interest</CardDescription>
+              <CardDescription>
+                Manage your areas of academic interest
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex flex-wrap gap-2">
                 {researchInterests.map((interest, index) => (
-                  <Badge key={index} variant="secondary" className="cursor-pointer">
+                  <Badge
+                    key={index}
+                    variant="secondary"
+                    className="cursor-pointer"
+                  >
                     {interest} ×
                   </Badge>
                 ))}
@@ -112,7 +146,10 @@ export default function StudentSettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="new-interest">Add New Interest</Label>
                 <div className="flex gap-2">
-                  <Input id="new-interest" placeholder="Enter research interest" />
+                  <Input
+                    id="new-interest"
+                    placeholder="Enter research interest"
+                  />
                   <Button size="sm">Add</Button>
                 </div>
               </div>
@@ -126,16 +163,24 @@ export default function StudentSettingsPage() {
                 <LinkIcon className="h-5 w-5" />
                 Social Links
               </CardTitle>
-              <CardDescription>Add links to your professional profiles</CardDescription>
+              <CardDescription>
+                Add links to your professional profiles
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="linkedin">LinkedIn</Label>
-                <Input id="linkedin" placeholder="https://linkedin.com/in/yourprofile" />
+                <Input
+                  id="linkedin"
+                  placeholder="https://linkedin.com/in/yourprofile"
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="github">GitHub</Label>
-                <Input id="github" placeholder="https://github.com/yourusername" />
+                <Input
+                  id="github"
+                  placeholder="https://github.com/yourusername"
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="portfolio">Portfolio Website</Label>
@@ -143,7 +188,10 @@ export default function StudentSettingsPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="orcid">ORCID (Optional)</Label>
-                <Input id="orcid" placeholder="https://orcid.org/0000-0000-0000-0000" />
+                <Input
+                  id="orcid"
+                  placeholder="https://orcid.org/0000-0000-0000-0000"
+                />
               </div>
               <Button>
                 <Save className="h-4 w-4 mr-2" />
@@ -159,13 +207,17 @@ export default function StudentSettingsPage() {
                 <Bell className="h-5 w-5" />
                 Notification Preferences
               </CardTitle>
-              <CardDescription>Configure how you receive notifications</CardDescription>
+              <CardDescription>
+                Configure how you receive notifications
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
                   <Label>Email Notifications</Label>
-                  <p className="text-sm text-muted-foreground">Receive notifications via email</p>
+                  <p className="text-sm text-muted-foreground">
+                    Receive notifications via email
+                  </p>
                 </div>
                 <Switch defaultChecked />
               </div>
@@ -173,7 +225,9 @@ export default function StudentSettingsPage() {
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
                   <Label>Mentor Feedback</Label>
-                  <p className="text-sm text-muted-foreground">When mentors provide feedback on your work</p>
+                  <p className="text-sm text-muted-foreground">
+                    When mentors provide feedback on your work
+                  </p>
                 </div>
                 <Switch defaultChecked />
               </div>
@@ -181,7 +235,9 @@ export default function StudentSettingsPage() {
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
                   <Label>Submission Updates</Label>
-                  <p className="text-sm text-muted-foreground">Status changes on your paper submissions</p>
+                  <p className="text-sm text-muted-foreground">
+                    Status changes on your paper submissions
+                  </p>
                 </div>
                 <Switch defaultChecked />
               </div>
@@ -189,7 +245,9 @@ export default function StudentSettingsPage() {
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
                   <Label>Mentorship Opportunities</Label>
-                  <p className="text-sm text-muted-foreground">New mentorship opportunities and matches</p>
+                  <p className="text-sm text-muted-foreground">
+                    New mentorship opportunities and matches
+                  </p>
                 </div>
                 <Switch />
               </div>
@@ -227,5 +285,5 @@ export default function StudentSettingsPage() {
         </div>
       </div>
     </DashboardLayout>
-  )
+  );
 }

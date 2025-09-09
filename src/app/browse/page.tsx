@@ -2,25 +2,38 @@
 
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
+import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/navigation';
 import HorizontalCard from '@/components/card/HorizontalCard.tsx';
 
-const categories = [
-  'All Categories',
-  'Machine Learning',
-  'AI Ethics',
-  'Computer Vision',
-  'NLP',
-  'Quantum Computing',
-  'Data Science',
-  'Robotics',
-  'Cybersecurity',
-];
-
+// Translated categories and popular searches will be fetched from translation files
 export default function BrowsePage() {
+  const { t } = useTranslation('common');
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
 
-  // Sample search results data
+  // Categories and popular searches from translation files
+  const categories = [
+    t('categoriesList.allCategories'),
+    t('categoriesList.machineLearning'),
+    t('categoriesList.aiEthics'),
+    t('categoriesList.computerVision'),
+    t('categoriesList.nlp'),
+    t('categoriesList.quantumComputing'),
+    t('categoriesList.dataScience'),
+    t('categoriesList.robotics'),
+    t('categoriesList.cybersecurity'),
+  ];
+
+  const popularSearches = [
+    t('popularSearchesList.machineLearning'),
+    t('popularSearchesList.quantumComputing'),
+    t('popularSearchesList.climateChange'),
+    t('popularSearchesList.artificialIntelligence'),
+  ];
+
+  // Sample search results data (static, consider backend for translations)
   const searchResults = [
     {
       id: 1,
@@ -108,14 +121,7 @@ export default function BrowsePage() {
     },
   ];
 
-  const popularSearches = [
-    'Machine Learning',
-    'Quantum Computing',
-    'Climate Change',
-    'Artificial Intelligence',
-  ];
-
-  // Recommendation data
+  // Recommendation data (static, consider backend for translations)
   const recommendations = [
     {
       id: 1,
@@ -179,7 +185,7 @@ export default function BrowsePage() {
     },
   ];
 
-  // Featured researchers data
+  // Featured researchers data (static, consider backend for translations)
   const featuredResearchers = [
     {
       id: 1,
@@ -225,7 +231,7 @@ export default function BrowsePage() {
         return (
           <>
             <div className="absolute top-2 right-2 text-small-text text-blue-200">
-              TRISTATE
+              {t('tristate')}
             </div>
             <div className="absolute bottom-2 right-2 w-8 h-12 bg-blue-300 rounded border-2 border-white"></div>
           </>
@@ -253,7 +259,7 @@ export default function BrowsePage() {
         return (
           <>
             <div className="absolute top-2 right-2 text-small-text text-blue-200">
-              Cloud&Code
+              {t('cloudAndCode')}
             </div>
             <div className="absolute bottom-2 right-2 w-12 h-12 border-4 border-blue-300 rounded-full flex items-center justify-center">
               <div className="w-8 h-8 border-4 border-blue-400 rounded-full"></div>
@@ -273,7 +279,7 @@ export default function BrowsePage() {
       searchQuery,
       'category:',
       selectedCategory
-    ); // Debug
+    );
     return searchResults.filter((result) => {
       const matchesQuery =
         !searchQuery ||
@@ -285,7 +291,7 @@ export default function BrowsePage() {
 
       const matchesCategory =
         !selectedCategory ||
-        selectedCategory === 'All Categories' ||
+        selectedCategory === t('categoriesList.allCategories') ||
         result.tags.some(
           (tag) =>
             tag.replace('#', '').toLowerCase() ===
@@ -294,16 +300,33 @@ export default function BrowsePage() {
 
       return matchesQuery && matchesCategory;
     });
-  }, [searchQuery, selectedCategory, searchResults]);
+  }, [searchQuery, selectedCategory, t]);
+
+  // Language switcher handler
+  const changeLanguage = (lng: string) => {
+    router.push('/browse', { locale: lng });
+  };
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Language Switcher */}
+      <div className="fixed top-4 right-4 z-50">
+        <select
+          onChange={(e) => changeLanguage(e.target.value)}
+          className="bg-card border border-border rounded-lg px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-secondary"
+        >
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="km">ភាសាខ្មែរ</option>
+        </select>
+      </div>
+
       {/* Main Search Section */}
       <section className="py-25 px-6 bg-background relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="/img/browse.jpg"
-            alt="Research background"
+            alt={t('exploreAcademicResearch')}
             fill
             className="object-cover"
             priority
@@ -313,10 +336,10 @@ export default function BrowsePage() {
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <h1 className="text-hero-title font-bold text-white mb-4 drop-shadow-lg">
-            Explore Academic Research
+            {t('exploreAcademicResearch')}
           </h1>
           <p className="text-body-text text-white/90 mb-8 drop-shadow-md">
-            Search through millions of scholarly papers and publications
+            {t('searchPlaceholder')}
           </p>
           <div className="max-w-2xl mx-auto mb-8">
             <div className="bg-black/30 dark:bg-black/50 backdrop-blur-md rounded-2xl p-2 shadow-xl border border-white/10">
@@ -339,7 +362,7 @@ export default function BrowsePage() {
                   </div>
                   <input
                     type="text"
-                    placeholder="Search for papers, authors, keywords..."
+                    placeholder={t('searchPlaceholder')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="block w-full pl-10 pr-4 py-3 text-white placeholder-white/70 caret-white bg-transparent border-0 focus:outline-none focus:ring-0 text-base"
@@ -350,7 +373,7 @@ export default function BrowsePage() {
           </div>
           <div className="text-left max-w-2xl mx-auto">
             <span className="text-small-text text-white/80 drop-shadow-md">
-              Popular searches:{' '}
+              {t('popularSearches')}:{' '}
             </span>
             <div className="flex flex-wrap gap-2 mt-2">
               {popularSearches.map((search, index) => (
@@ -375,10 +398,10 @@ export default function BrowsePage() {
             <div className="lg:col-span-3">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-subheadings font-bold text-foreground">
-                  Search Results
+                  {t('searchResults')}
                 </h2>
                 <span className="text-small-text text-foreground">
-                  Showing {filteredResults.length} of 1,247 results
+                  {t('showingResults', { count: filteredResults.length })}
                 </span>
               </div>
 
@@ -420,20 +443,20 @@ export default function BrowsePage() {
                       clipRule="evenodd"
                     />
                   </svg>
-                  Filters
+                  {t('filters')}
                 </h3>
 
                 <div className="space-y-4">
                   <div>
                     <label className="block text-small-text font-medium text-foreground mb-2">
-                      Categories:
+                      {t('categories')}:
                     </label>
                     <select
                       value={selectedCategory}
                       onChange={(e) => setSelectedCategory(e.target.value)}
                       className="w-full border border-border rounded-lg px-3 py-2 bg-card text-foreground hover:bg-card dark:bg-card dark:text-foreground dark:hover:bg-card focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
                     >
-                      <option value="">Select categories</option>
+                      <option value="">{t('selectCategories')}</option>
                       {categories.map((category, index) => (
                         <option key={index} value={category}>
                           {category}
@@ -444,7 +467,7 @@ export default function BrowsePage() {
 
                   <div className="pt-4">
                     <h4 className="text-small-text font-medium text-foreground mb-2">
-                      Selected Categories:
+                      {t('selectedCategories')}:
                     </h4>
                     <div className="space-y-2">
                       {categories.slice(0, 4).map((category, index) => (
@@ -481,11 +504,11 @@ export default function BrowsePage() {
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
                 <h2 className="text-section-headings font-bold text-foreground">
-                  Recommended for You
+                  {t('recommendedForYou')}
                 </h2>
               </div>
               <button className="text-secondary hover:text-secondary-hover text-small-text font-medium transition-colors">
-                View All Recommendations →
+                {t('viewAllRecommendations')}
               </button>
             </div>
 
@@ -548,7 +571,7 @@ export default function BrowsePage() {
                       {recommendation.year}
                     </p>
                     <button className="w-full bg-secondary hover:bg-secondary-hover text-white py-2 px-4 rounded-lg text-small-text font-medium transition-colors">
-                      View Paper
+                      {t('viewPaper')}
                     </button>
                   </div>
                 </div>
@@ -563,10 +586,10 @@ export default function BrowsePage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-section-headings font-bold text-foreground mb-4">
-              Featured Researchers
+              {t('featuredResearchers')}
             </h2>
             <p className="text-body-text text-foreground">
-              Meet the leading experts in their fields
+              {t('meetLeadingExperts')}
             </p>
           </div>
 
@@ -602,7 +625,7 @@ export default function BrowsePage() {
                       {researcher.papers}
                     </div>
                     <div className="text-small-text text-foreground">
-                      Papers
+                      {t('papers')}
                     </div>
                   </div>
                   <div>
@@ -610,12 +633,12 @@ export default function BrowsePage() {
                       {researcher.citations}
                     </div>
                     <div className="text-small-text text-foreground">
-                      Citations
+                      {t('citations')}
                     </div>
                   </div>
                 </div>
                 <button className="w-full mt-4 bg-muted hover:bg-muted/80 text-foreground py-2 px-4 rounded-lg text-small-text font-medium transition-colors">
-                  View Profile
+                  {t('viewProfile')}
                 </button>
               </div>
             ))}

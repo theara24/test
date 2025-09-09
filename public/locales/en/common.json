@@ -92,6 +92,155 @@
   "banner": {
     "title": "We Prominent Truly Trusted",
     "subtitle": "Hear what our users have to say"
-  }
-
+  },
+  "exploreAcademicResearch": "Explore Academic Research",
+  "searchPlaceholder": "Search for papers, authors, keywords...",
+  "popularSearches": "Popular searches",
+  "searchResults": "Search Results",
+  "showingResults": "Showing {count} of 1,247 results",
+  "filters": "Filters",
+  "categories": "Categories",
+  "selectCategories": "Select categories",
+  "selectedCategories": "Selected Categories",
+  "recommendedForYou": "Recommended for You",
+  "viewAllRecommendations": "View All Recommendations →",
+  "viewPaper": "View Paper",
+  "featuredResearchers": "Featured Researchers",
+  "meetLeadingExperts": "Meet the leading experts in their fields",
+  "papers": "Papers",
+  "citations": "Citations",
+  "viewProfile": "View Profile",
+  "categoriesList": {
+    "allCategories": "All Categories",
+    "machineLearning": "Machine Learning",
+    "aiEthics": "AI Ethics",
+    "computerVision": "Computer Vision",
+    "nlp": "NLP",
+    "quantumComputing": "Quantum Computing",
+    "dataScience": "Data Science",
+    "robotics": "Robotics",
+    "cybersecurity": "Cybersecurity"
+  },
+  "popularSearchesList": {
+    "machineLearning": "Machine Learning",
+    "quantumComputing": "Quantum Computing",
+    "climateChange": "Climate Change",
+    "artificialIntelligence": "Artificial Intelligence"
+  },
+  "aboutUs": "About Us",
+  "docuHubDescription": "DocuHub is your trusted platform for discovering academic documents, sharing your work, and connecting with mentors — all in one place.",
+  "seeMore": "See more",
+  "visionTitle": "The Vision Behind DocuHub",
+  "visionDescription1": "DocuHub was created with a simple but powerful vision — to make high-quality academic resources available to all.",
+  "visionDescription2": "DocuHub bridges the gap by curating an extensive repository of thousands of scholarly papers, journals, datasets, and educational tools, all centralized in one intuitive platform.",
+  "ourStory": "Our Story",
+  "howItStarted": "How It All Started",
+  "storyDescription": "We started DocuHub to transform how academic knowledge is shared. Students, mentors, and researchers struggled with scattered papers and slow feedback, so we built one hub where every paper and idea can find its audience.",
+  "missionTitle": "Our mission is to:",
+  "missionPoints": [
+    "Bridge the gap between knowledge creators and seekers.",
+    "Make academic resources accessible to everyone, anytime, anywhere.",
+    "Foster collaboration and innovation in research and learning."
+  ],
+  "valuesTitle": "What We Stand For",
+  "valuesDescription": "We started DocuHub to transform how academic knowledge is shared. Students, mentors, and researchers struggled with scattered papers and slow feedback, so we built one hub where every paper and idea can find its audience.",
+  "values": [
+    {
+      "title": "Collaboration",
+      "description": "We believe knowledge grows when shared."
+    },
+    {
+      "title": "Quality",
+      "description": "We ensure papers meet high standards before publication."
+    },
+    {
+      "title": "Accessibility",
+      "description": "Everyone should have access to learning resources."
+    },
+    {
+      "title": "Innovation",
+      "description": "We keep improving our tools to serve you better."
+    }
+  ],
+  "whoWeServe": "Who We Serve",
+  "serveGroups": [
+    {
+      "title": "Public Users",
+      "description": "Access thousands of academic papers, and resources in one place."
+    },
+    {
+      "title": "Student",
+      "description": "Showcase research, get mentorship, access feedback."
+    },
+    {
+      "title": "Advisers",
+      "description": "Guide students, review work, provide expertise."
+    }
+  ],
+  "ourMentors": "Our Mentors",
+  "ourTeamMembers": "Our Team Members",
+  "teamRoles": {
+    "teamLeader": "Team Leader",
+    "fullStack": "Full Stack",
+    "mentor": "Mentor"
+  },
+  "tasks": {
+    "finished": "Finished",
+    "tasksCount": "18 <span className=\"text-green-500\">+8 tasks</span>"
+  },
+  "about_us": "About Us",
+  "about_us_description": "DocuHub is your trusted platform for discovering academic documents, sharing your work, and connecting with mentors — all in one place.",
+  "see_more": "See more",
+  "vision_title": "The Vision Behind DocuHub",
+  "vision_description_1": "DocuHub was created with a simple but powerful vision — to make high-quality academic resources available to all.",
+  "vision_description_2": "DocuHub bridges the gap by curating an extensive repository of thousands of scholarly papers, journals, datasets, and educational tools, all centralized in one intuitive platform.",
+  "our_story": "Our Story",
+  "how_it_started": "How It All Started",
+  "history_description": "We started DocuHub to transform how academic knowledge is shared. Students, mentors, and researchers struggled with scattered papers and slow feedback, so we built one hub where every paper and idea can find its audience.",
+  "mission_title": "Our mission is to:",
+  "mission_1": "Bridge the gap between knowledge creators and seekers.",
+  "mission_2": "Make academic resources accessible to everyone, anytime, anywhere.",
+  "mission_3": "Foster collaboration and innovation in research and learning.",
+  "our_values": "Our Values",
+  "what_we_stand_for": "What We Stand For",
+  "values_description": "We started DocuHub to transform how academic knowledge is shared. Students, mentors, and researchers struggled with scattered papers and slow feedback, so we built one hub where every paper and idea can find its audience.",
+  "collaboration": "Collaboration",
+  "collaboration_description": "We believe knowledge grows when shared.",
+  "quality": "Quality",
+  "quality_description": "We ensure papers meet high standards before publication.",
+  "accessibility": "Accessibility",
+  "accessibility_description": "Everyone should have access to learning resources.",
+  "innovation": "Innovation",
+  "innovation_description": "We keep improving our tools to serve you better.",
+  "finished": "Finished",
+  "tasks": "{{count}} tasks",
+  "who_we_serve": "Who We Serve",
+  "public_users": "Public Users",
+  "public_users_description": "Access thousands of academic papers, and resources in one place.",
+  "student": "Student",
+  "student_description": "Showcase research, get mentorship, access feedback.",
+  "advisers": "Advisers",
+  "advisers_description": "Guide students, review work, provide expertise.",
+  "our_mentors": "Our Mentors",
+  "our_team_members": "Our Team Members",
+  "team_member_1_name": "But SeavThong",
+  "team_member_1_role": "Team Leader",
+  "team_member_2_name": "Kry Sobothty",
+  "team_member_2_role": "Full Stack",
+  "team_member_3_name": "Chim Theara",
+  "team_member_3_role": "Full Stack",
+  "team_member_4_name": "Sim PengSeang",
+  "team_member_4_role": "Full Stack",
+  "team_member_5_name": "Sorn Sophamarinet",
+  "team_member_5_role": "Full Stack",
+  "team_member_6_name": "Khim Sokha",
+  "team_member_6_role": "Full Stack",
+  "team_member_7_name": "Pho Hongleap",
+  "team_member_7_role": "Full Stack",
+  "team_member_8_name": "Vyra Vannarith",
+  "team_member_8_role": "Full Stack",
+  "mentor_1_name": "Kim Chansokpheng",
+  "mentor_1_role": "Mentor",
+  "mentor_2_name": "Eung Lyzhia",
+  "mentor_2_role": "Mentor"
 }
