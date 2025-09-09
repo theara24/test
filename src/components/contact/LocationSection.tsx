@@ -1,7 +1,6 @@
 'use client';
 
 import { MapPin, Mail, Phone } from 'lucide-react';
-import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 
 export function LocationSection() {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import HorizontalCard from '@/components/card/HorizontalCard.tsx';
 
@@ -50,10 +50,14 @@ export default function HorizontalCardCarousel({
 
   const totalSlides = Math.ceil(papers.length / cardsToShow);
 
-  const nextSlide = () =>
-    setCurrentIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
-  const prevSlide = () =>
-    setCurrentIndex((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
+  const nextSlide = useCallback(
+    () => setCurrentIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1)),
+    [totalSlides]
+  );
+  const prevSlide = useCallback(
+    () => setCurrentIndex((prev) => (prev === 0 ? totalSlides - 1 : prev - 1)),
+    [totalSlides]
+  );
 
   const handleToggleBookmark = (paperId: number) => {
     setBookmarkedPapers((prev) => {
@@ -68,7 +72,7 @@ export default function HorizontalCardCarousel({
   useEffect(() => {
     const interval = setInterval(() => nextSlide(), 6000);
     return () => clearInterval(interval);
-  }, [currentIndex, totalSlides]);
+  }, [currentIndex, totalSlides, nextSlide]);
 
   return (
     <div className="relative w-full max-w-7xl mx-auto px-2 sm:px-4 mt-10 md:mt-16">

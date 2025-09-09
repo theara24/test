@@ -104,10 +104,12 @@ export default function NavbarGuest() {
                 className="flex items-center space-x-2 cursor-pointer"
                 onClick={toggleLanguage}
             >
-              <img
+              <Image
                   src={currentLang === 'en' ? '/flag-UK.svg' : '/flag-Cam.svg'}
                   alt="flag"
-                  className="w-[45px] h-[25px] rounded-[8px]"
+                  width={45}
+                  height={25}
+                  className="rounded-[8px]"
               />
               <span className="text-foreground font-medium">
               {currentLang.toUpperCase()}
@@ -167,10 +169,12 @@ export default function NavbarGuest() {
                       className="flex items-center space-x-2 cursor-pointer"
                       onClick={toggleLanguage}
                   >
-                    <img
+                    <Image
                         src={currentLang === 'en' ? '/flag-UK.svg' : '/flag-Cam.svg'}
                         alt="flag"
-                        className="w-[32px] h-[20px] rounded-[6px]"
+                        width={32}
+                        height={20}
+                        className="rounded-[6px]"
                     />
                     <span className="text-foreground font-medium">
                   {currentLang.toUpperCase()}

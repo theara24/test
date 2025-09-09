@@ -30,12 +30,6 @@ export function ContactForm() {
     }));
   };
 
-  const isFormValid =
-    formData.fullName.trim() &&
-    formData.email.trim() &&
-    formData.subject.trim() &&
-    formData.message.trim();
-
   return (
     <section className="py-16 px-4">
       <div className="max-w-4xl mx-auto text-center mb-12">

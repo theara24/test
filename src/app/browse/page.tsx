@@ -3,13 +3,11 @@
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
-import { useRouter } from 'next/navigation';
 import HorizontalCard from '@/components/card/HorizontalCard.tsx';
 
 // Translated categories and popular searches will be fetched from translation files
 export default function BrowsePage() {
   const { t } = useTranslation('common');
-  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
 
@@ -33,192 +31,197 @@ export default function BrowsePage() {
     t('popularSearchesList.artificialIntelligence'),
   ];
 
-  // Sample search results data (static, consider backend for translations)
-  const searchResults = [
-    {
-      id: 1,
-      title:
-        'Advancements in Quantum Computing: A Comprehensive Review of Error Correction Methods',
-      authors: ['Dr. Sarah Johnson', 'Prof. Michael Chen'],
-      journal: 'Nature',
-      year: '2024',
-      views: '156',
-      thumbnail: '/subject-logo/blockchain.png',
-      snippet:
-        'This paper presents a comprehensive review of recent advancements in quantum computing, focusing on error correction methods and their applications in modern quantum systems.',
-      tags: ['#Quantum Computing', '#Error Correction'],
-      isFavorited: false,
-    },
-    {
-      id: 2,
-      title:
-        'Machine Learning Applications in Climate Change Prediction Models',
-      authors: ['Dr. Emily Rodriguez', 'Prof. David Kim'],
-      journal: 'Science',
-      year: '2024',
-      views: '89',
-      thumbnail: '/subject-logo/dataanalix.png',
-      snippet:
-        'An innovative approach to climate modeling using advanced machine learning algorithms to predict long-term climate patterns and extreme weather events.',
-      tags: ['#Machine Learning', '#Climate Change'],
-      isFavorited: true,
-    },
-    {
-      id: 3,
-      title:
-        'Blockchain Technology in Supply Chain Management: A Systematic Review',
-      authors: ['Prof. James Wilson', 'Dr. Lisa Thompson'],
-      journal: 'IEEE Transactions',
-      year: '2024',
-      views: '234',
-      thumbnail: '/subject-logo/blockchain.png',
-      snippet:
-        'This systematic review examines the implementation of blockchain technology in supply chain management and its impact on transparency and efficiency.',
-      tags: ['#Blockchain', '#Supply Chain'],
-      isFavorited: false,
-    },
-    {
-      id: 4,
-      title:
-        'DevOps Practices in Modern Software Development: Best Practices and Implementation',
-      authors: ['Dr. Robert Chen', 'Prof. Amanda Davis'],
-      journal: 'ACM Computing Surveys',
-      year: '2024',
-      views: '167',
-      thumbnail: '/subject-logo/devops.png',
-      snippet:
-        'A comprehensive analysis of DevOps methodologies, tools, and best practices for implementing continuous integration and deployment in software projects.',
-      tags: ['#DevOps', '#Software Development'],
-      isFavorited: false,
-    },
-    {
-      id: 5,
-      title:
-        'Data Science Approaches to Healthcare Analytics: Improving Patient Outcomes',
-      authors: ['Dr. Maria Garcia', 'Prof. Thomas Brown'],
-      journal: 'Journal of Medical Internet Research',
-      year: '2024',
-      views: '198',
-      thumbnail: '/subject-logo/dataanalix.png',
-      snippet:
-        'This research explores how data science and analytics can be leveraged to improve healthcare delivery and patient outcomes through predictive modeling.',
-      tags: ['#Data Science', '#Healthcare'],
-      isFavorited: true,
-    },
-    {
-      id: 6,
-      title:
-        'Spring Framework Integration Patterns: A Developer’s Guide to Enterprise Applications',
-      authors: ['Prof. Kevin Lee', 'Dr. Jennifer White'],
-      journal: 'IEEE Software',
-      year: '2024',
-      views: '145',
-      thumbnail: '/subject-logo/spring.png',
-      snippet:
-        'A comprehensive guide to implementing Spring Framework integration patterns for building scalable and maintainable enterprise applications.',
-      tags: ['#Spring Framework', '#Enterprise'],
-      isFavorited: false,
-    },
-  ];
+  // Memoized sample search results data (static, consider backend for translations)
+  const searchResults = useMemo(
+    () => [
+      {
+        id: 1,
+        title:
+          'Advancements in Quantum Computing: A Comprehensive Review of Error Correction Methods',
+        authors: ['Dr. Sarah Johnson', 'Prof. Michael Chen'],
+        journal: 'Nature',
+        year: '2024',
+        views: '156',
+        thumbnail: '/subject-logo/blockchain.png',
+        snippet:
+          'This paper presents a comprehensive review of recent advancements in quantum computing, focusing on error correction methods and their applications in modern quantum systems.',
+        tags: ['#Quantum Computing', '#Error Correction'],
+        isFavorited: false,
+      },
+      {
+        id: 2,
+        title:
+          'Machine Learning Applications in Climate Change Prediction Models',
+        authors: ['Dr. Emily Rodriguez', 'Prof. David Kim'],
+        journal: 'Science',
+        year: '2024',
+        views: '89',
+        thumbnail: '/subject-logo/dataanalix.png',
+        snippet:
+          'An innovative approach to climate modeling using advanced machine learning algorithms to predict long-term climate patterns and extreme weather events.',
+        tags: ['#Machine Learning', '#Climate Change'],
+        isFavorited: true,
+      },
+      {
+        id: 3,
+        title:
+          'Blockchain Technology in Supply Chain Management: A Systematic Review',
+        authors: ['Prof. James Wilson', 'Dr. Lisa Thompson'],
+        journal: 'IEEE Transactions',
+        year: '2024',
+        views: '234',
+        thumbnail: '/subject-logo/blockchain.png',
+        snippet:
+          'This systematic review examines the implementation of blockchain technology in supply chain management and its impact on transparency and efficiency.',
+        tags: ['#Blockchain', '#Supply Chain'],
+        isFavorited: false,
+      },
+      {
+        id: 4,
+        title:
+          'DevOps Practices in Modern Software Development: Best Practices and Implementation',
+        authors: ['Dr. Robert Chen', 'Prof. Amanda Davis'],
+        journal: 'ACM Computing Surveys',
+        year: '2024',
+        views: '167',
+        thumbnail: '/subject-logo/devops.png',
+        snippet:
+          'A comprehensive analysis of DevOps methodologies, tools, and best practices for implementing continuous integration and deployment in software projects.',
+        tags: ['#DevOps', '#Software Development'],
+        isFavorited: false,
+      },
+      {
+        id: 5,
+        title:
+          'Data Science Approaches to Healthcare Analytics: Improving Patient Outcomes',
+        authors: ['Dr. Maria Garcia', 'Prof. Thomas Brown'],
+        journal: 'Journal of Medical Internet Research',
+        year: '2024',
+        views: '198',
+        thumbnail: '/subject-logo/dataanalix.png',
+        snippet:
+          'This research explores how data science and analytics can be leveraged to improve healthcare delivery and patient outcomes through predictive modeling.',
+        tags: ['#Data Science', '#Healthcare'],
+        isFavorited: true,
+      },
+      {
+        id: 6,
+        title:
+          'Spring Framework Integration Patterns: A Developer’s Guide to Enterprise Applications',
+        authors: ['Prof. Kevin Lee', 'Dr. Jennifer White'],
+        journal: 'IEEE Software',
+        year: '2024',
+        views: '145',
+        thumbnail: '/subject-logo/spring.png',
+        snippet:
+          'A comprehensive guide to implementing Spring Framework integration patterns for building scalable and maintainable enterprise applications.',
+        tags: ['#Spring Framework', '#Enterprise'],
+        isFavorited: false,
+      },
+    ],
+    []
+  );
 
-  // Recommendation data (static, consider backend for translations)
-  const recommendations = [
-    {
-      id: 1,
-      title: 'Deep Learning for Flutter Development in Mobile Application',
-      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-      year: '2024',
-      type: 'Flutter',
-      icon: 'F',
-      badge: 'TRISTATE',
-      decoration: 'flutter',
-    },
-    {
-      id: 2,
-      title: 'Deep Learning for UX/UI Design in Web Application',
-      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-      year: '2024',
-      type: 'UI/UX Design',
-      icon: 'UI UX DESIGN',
-      badge: 'RECOMMENDATIONS',
-      decoration: 'ui-ux',
-    },
-    {
-      id: 3,
-      title: 'Deep Learning for Medical Image Analysis',
-      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-      year: '2024',
-      type: 'Blockchain Technology',
-      icon: 'BLOCKCHAIN TECHNOLOGY',
-      decoration: 'blockchain',
-    },
-    {
-      id: 4,
-      title: 'Deep Learning for Medical Image Analysis',
-      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-      year: '2024',
-      type: 'DevOps',
-      icon: 'DevOps',
-      subtitle: 'In Digital Transformation',
-      badge: 'Cloud&Code',
-      decoration: 'devops',
-    },
-    {
-      id: 5,
-      title: 'Deep Learning for Medical Image Analysis',
-      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-      year: '2024',
-      type: 'DevOps',
-      icon: 'DevOps',
-      subtitle: 'In Digital Transformation',
-      badge: 'Cloud&Code',
-      decoration: 'devops',
-    },
-    {
-      id: 6,
-      title: 'Deep Learning for Medical Image Analysis',
-      authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-      year: '2024',
-      type: 'Blockchain Technology',
-      icon: 'BLOCKCHAIN TECHNOLOGY',
-      decoration: 'blockchain',
-    },
-  ];
+  // Memoized recommendation data (static, consider backend for translations)
+  const recommendations = useMemo(
+    () => [
+      {
+        id: 1,
+        title: 'Deep Learning for Flutter Development in Mobile Application',
+        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+        year: '2024',
+        type: 'Flutter',
+        icon: 'F',
+        badge: 'TRISTATE',
+        decoration: 'flutter',
+      },
+      {
+        id: 2,
+        title: 'Deep Learning for UX/UI Design in Web Application',
+        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+        year: '2024',
+        type: 'UI/UX Design',
+        icon: 'UI UX DESIGN',
+        badge: 'RECOMMENDATIONS',
+        decoration: 'ui-ux',
+      },
+      {
+        id: 3,
+        title: 'Deep Learning for Medical Image Analysis',
+        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+        year: '2024',
+        type: 'Blockchain Technology',
+        icon: 'BLOCKCHAIN TECHNOLOGY',
+        decoration: 'blockchain',
+      },
+      {
+        id: 4,
+        title: 'Deep Learning for Medical Image Analysis',
+        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+        year: '2024',
+        type: 'DevOps',
+        icon: 'DevOps',
+        subtitle: 'In Digital Transformation',
+        badge: 'Cloud&Code',
+        decoration: 'devops',
+      },
+      {
+        id: 5,
+        title: 'Deep Learning for Medical Image Analysis',
+        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+        year: '2024',
+        type: 'DevOps',
+        icon: 'DevOps',
+        subtitle: 'In Digital Transformation',
+        badge: 'Cloud&Code',
+        decoration: 'devops',
+      },
+      {
+        id: 6,
+        title: 'Deep Learning for Medical Image Analysis',
+        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
+        year: '2024',
+        type: 'Blockchain Technology',
+        icon: 'BLOCKCHAIN TECHNOLOGY',
+        decoration: 'blockchain',
+      },
+    ],
+    []
+  );
 
-  // Featured researchers data (static, consider backend for translations)
-  const featuredResearchers = [
-    {
-      id: 1,
-      name: 'Mr. But SeavThong',
-      field: 'Quantum Computing',
-      institution: 'MIT',
-      papers: '47',
-      citations: '2.3k',
-      avatar: '/memberTeam/BUTSEAVTHONG.jpg',
-    },
-    {
-      id: 2,
-      name: 'Mr. Kry Sobothty',
-      field: 'Machine Learning',
-      institution: 'Stanford',
-      papers: '89',
-      citations: '5.1k',
-      avatar: '/memberTeam/KRYSOBOTHTY.jpg',
-    },
-    {
-      id: 3,
-      name: 'Ms. Chim Theara',
-      field: 'Climate Science',
-      institution: 'UC Berkeley',
-      papers: '34',
-      citations: '1.8k',
-      avatar: '/memberTeam/ChimTheara.jpg',
-    },
-  ];
-
-  const handleSearch = () => {
-    // Optional: Can be used for future API calls; filtering is real-time
-  };
+  // Memoized featured researchers data (static, consider backend for translations)
+  const featuredResearchers = useMemo(
+    () => [
+      {
+        id: 1,
+        name: 'Mr. But SeavThong',
+        field: 'Quantum Computing',
+        institution: 'MIT',
+        papers: '47',
+        citations: '2.3k',
+        avatar: '/memberTeam/BUTSEAVTHONG.jpg',
+      },
+      {
+        id: 2,
+        name: 'Mr. Kry Sobothty',
+        field: 'Machine Learning',
+        institution: 'Stanford',
+        papers: '89',
+        citations: '5.1k',
+        avatar: '/memberTeam/KRYSOBOTHTY.jpg',
+      },
+      {
+        id: 3,
+        name: 'Ms. Chim Theara',
+        field: 'Climate Science',
+        institution: 'UC Berkeley',
+        papers: '34',
+        citations: '1.8k',
+        avatar: '/memberTeam/ChimTheara.jpg',
+      },
+    ],
+    []
+  );
 
   const toggleFavorite = (id: number) => {
     console.log('Toggling favorite for:', id);
@@ -300,12 +303,10 @@ export default function BrowsePage() {
 
       return matchesQuery && matchesCategory;
     });
-  }, [searchQuery, selectedCategory, t]);
+  }, [searchQuery, selectedCategory, t, searchResults]); // Added searchResults to dependencies
 
   return (
     <div className="min-h-screen bg-background">
-
-
       {/* Main Search Section */}
       <section className="py-25 px-6 bg-background relative overflow-hidden">
         <div className="absolute inset-0 z-0">

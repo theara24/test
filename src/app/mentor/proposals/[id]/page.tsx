@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import {
   Card,
@@ -14,7 +14,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
 import {
   ArrowLeft,
   CheckCircle,
@@ -27,7 +26,6 @@ import {
   Type,
   Highlighter,
   Eraser,
-  Download,
   Trash2,
   Loader2,
   AlertCircle,
@@ -121,13 +119,17 @@ export default function MentorDocumentReviewPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // PDF annotation states
-  const [pdfjsLib, setPdfjsLib] = useState<typeof import('pdfjs-dist') | null>(null);
+  const [pdfjsLib, setPdfjsLib] = useState<typeof import('pdfjs-dist') | null>(
+    null
+  );
   const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [tool, setTool] = useState<'none' | 'draw' | 'text' | 'highlight'>('none');
+  const [tool, setTool] = useState<'none' | 'draw' | 'text' | 'highlight'>(
+    'none'
+  );
   const [isDrawing, setIsDrawing] = useState(false);
   const [isHighlighting, setIsHighlighting] = useState(false);
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
@@ -161,11 +163,144 @@ export default function MentorDocumentReviewPage() {
     loadPdfjs();
   }, []);
 
+  const forceRedrawCurrentPageOnly = useCallback(
+    (pageNumber: number) => {
+      if (!overlayCanvasRef.current) return;
+      const ctx = overlayCanvasRef.current.getContext('2d');
+      if (!ctx) return;
+
+      ctx.clearRect(
+        0,
+        0,
+        overlayCanvasRef.current.width,
+        overlayCanvasRef.current.height
+      );
+      const pageAnnotations = annotations.filter(
+        (ann) => ann.page === pageNumber
+      );
+
+      pageAnnotations.forEach((annotation) => {
+        ctx.save();
+        try {
+          if (annotation.type === 'draw') {
+            ctx.strokeStyle = annotation.color || 'red';
+            ctx.lineWidth = annotation.strokeWidth || 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            if ('points' in annotation && annotation.points.length > 0) {
+              ctx.beginPath();
+              annotation.points.forEach((point, pointIndex) => {
+                if (pointIndex === 0) {
+                  ctx.moveTo(point.x, point.y);
+                } else {
+                  ctx.lineTo(point.x, point.y);
+                }
+              });
+              ctx.stroke();
+            }
+          } else if (annotation.type === 'highlight') {
+            ctx.fillStyle = (annotation.color || 'yellow') + '50';
+            ctx.fillRect(
+              annotation.x || 0,
+              annotation.y || 0,
+              annotation.width || 100,
+              annotation.height || 20
+            );
+          } else if (annotation.type === 'text') {
+            ctx.fillStyle = annotation.color || 'black';
+            ctx.font = `${annotation.fontSize || 16}px Arial`;
+            ctx.textBaseline = 'top';
+            ctx.fillText(
+              annotation.text || '',
+              annotation.x || 0,
+              annotation.y || 0
+            );
+          }
+        } catch (error) {
+          console.error('Error drawing annotation:', error);
+        }
+        ctx.restore();
+      });
+    },
+    [annotations]
+  );
+
+  const renderPage = useCallback(
+    async ({
+      pdf,
+      pageNumber,
+    }: {
+      pdf: PDFDocumentProxy;
+      pageNumber: number;
+    }) => {
+      if (!pdf || !canvasRef.current) return;
+      try {
+        const page = await pdf.getPage(pageNumber);
+        const canvas = canvasRef.current;
+        const overlayCanvas = overlayCanvasRef.current;
+        const context = canvas.getContext('2d');
+        const viewport = page.getViewport({ scale: 1.5 });
+
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
+
+        if (overlayCanvas) {
+          overlayCanvas.height = viewport.height;
+          overlayCanvas.width = viewport.width;
+          const overlayCtx = overlayCanvas.getContext('2d');
+          if (overlayCtx) {
+            overlayCtx.clearRect(
+              0,
+              0,
+              overlayCanvas.width,
+              overlayCanvas.height
+            );
+          }
+        }
+
+        await page.render({
+          canvasContext: context!,
+          canvas: canvas,
+          viewport: viewport,
+        }).promise;
+        setTimeout(() => {
+          forceRedrawCurrentPageOnly(pageNumber);
+        }, 150);
+      } catch (error) {
+        console.error(`Error rendering page ${pageNumber}:`, error);
+        setError(`Failed to render page ${pageNumber}`);
+      }
+    },
+    [forceRedrawCurrentPageOnly, setError]
+  );
+
+  const loadPdf = useCallback(
+    async (pdfUrl: string) => {
+      if (!pdfjsLib) return;
+      setLoading(true);
+      setError('');
+      try {
+        const loadingTask = pdfjsLib.getDocument(pdfUrl);
+        const pdf = await loadingTask.promise;
+        setPdfDoc(pdf);
+        setTotalPages(pdf.numPages);
+        setCurrentPage(1);
+        await renderPage({ pdf, pageNumber: 1 });
+      } catch (error) {
+        console.error('Error loading PDF:', error);
+        setError('Failed to load PDF.');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [pdfjsLib, renderPage]
+  );
+
   useEffect(() => {
     if (document?.pdfUrl && pdfjsLib) {
       loadPdf(document.pdfUrl);
     }
-  }, [document?.pdfUrl, pdfjsLib]);
+  }, [document?.pdfUrl, pdfjsLib, loadPdf]);
 
   useEffect(() => {
     if (showTextInput && textInputRef.current) {
@@ -189,7 +324,9 @@ export default function MentorDocumentReviewPage() {
           <Card>
             <CardHeader>
               <CardTitle>Document not found</CardTitle>
-              <CardDescription>We couldn&apos;t find that document.</CardDescription>
+              <CardDescription>
+                We couldn&apos;t find that document.
+              </CardDescription>
             </CardHeader>
           </Card>
         </div>
@@ -256,126 +393,6 @@ export default function MentorDocumentReviewPage() {
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  // PDF functions (simplified version of your PDFEdit component)
-  const loadPdf = async (pdfUrl: string) => {
-    if (!pdfjsLib) return;
-    setLoading(true);
-    setError('');
-    try {
-      const loadingTask = pdfjsLib.getDocument(pdfUrl);
-      const pdf = await loadingTask.promise;
-      setPdfDoc(pdf);
-      setTotalPages(pdf.numPages);
-      setCurrentPage(1);
-      await renderPage({ pdf, pageNumber: 1 });
-    } catch (error) {
-      console.error('Error loading PDF:', error);
-      setError('Failed to load PDF.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const renderPage = async ({
-    pdf,
-    pageNumber,
-  }: {
-    pdf: PDFDocumentProxy;
-    pageNumber: number;
-  }) => {
-    if (!pdf || !canvasRef.current) return;
-    try {
-      const page = await pdf.getPage(pageNumber);
-      const canvas = canvasRef.current;
-      const overlayCanvas = overlayCanvasRef.current;
-      const context = canvas.getContext('2d');
-      const viewport = page.getViewport({ scale: 1.5 });
-
-      canvas.height = viewport.height;
-      canvas.width = viewport.width;
-
-      if (overlayCanvas) {
-        overlayCanvas.height = viewport.height;
-        overlayCanvas.width = viewport.width;
-        const overlayCtx = overlayCanvas.getContext('2d');
-        if (overlayCtx) {
-          overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
-        }
-      }
-
-      await page.render({
-        canvasContext: context!,
-        canvas: canvas,
-        viewport: viewport,
-      }).promise;
-      setTimeout(() => {
-        forceRedrawCurrentPageOnly(pageNumber);
-      }, 150);
-    } catch (error) {
-      console.error(`Error rendering page ${pageNumber}:`, error);
-      setError(`Failed to render page ${pageNumber}`);
-    }
-  };
-
-  const forceRedrawCurrentPageOnly = (pageNumber: number) => {
-    if (!overlayCanvasRef.current) return;
-    const ctx = overlayCanvasRef.current.getContext('2d');
-    if (!ctx) return;
-
-    ctx.clearRect(
-      0,
-      0,
-      overlayCanvasRef.current.width,
-      overlayCanvasRef.current.height
-    );
-    const pageAnnotations = annotations.filter(
-      (ann) => ann.page === pageNumber
-    );
-
-    pageAnnotations.forEach((annotation) => {
-      ctx.save();
-      try {
-        if (annotation.type === 'draw') {
-          ctx.strokeStyle = annotation.color || 'red';
-          ctx.lineWidth = annotation.strokeWidth || 2;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          if ('points' in annotation && annotation.points.length > 0) {
-            ctx.beginPath();
-            annotation.points.forEach((point, pointIndex) => {
-              if (pointIndex === 0) {
-                ctx.moveTo(point.x, point.y);
-              } else {
-                ctx.lineTo(point.x, point.y);
-              }
-            });
-            ctx.stroke();
-          }
-        } else if (annotation.type === 'highlight') {
-          ctx.fillStyle = (annotation.color || 'yellow') + '50';
-          ctx.fillRect(
-            annotation.x || 0,
-            annotation.y || 0,
-            annotation.width || 100,
-            annotation.height || 20
-          );
-        } else if (annotation.type === 'text') {
-          ctx.fillStyle = annotation.color || 'black';
-          ctx.font = `${annotation.fontSize || 16}px Arial`;
-          ctx.textBaseline = 'top';
-          ctx.fillText(
-            annotation.text || '',
-            annotation.x || 0,
-            annotation.y || 0
-          );
-        }
-      } catch (error) {
-        console.error('Error drawing annotation:', error);
-      }
-      ctx.restore();
-    });
   };
 
   const goToPage = async (pageNumber: number) => {
@@ -471,22 +488,27 @@ export default function MentorDocumentReviewPage() {
         }
         return newAnnotations;
       });
+      forceRedrawCurrentPageOnly(currentPage);
     } else if (isHighlighting && tool === 'highlight') {
       setAnnotations((prev) => {
         const newAnnotations = [...prev];
         const lastAnnotation = newAnnotations[newAnnotations.length - 1];
         if (lastAnnotation && lastAnnotation.type === 'highlight') {
-          (lastAnnotation as HighlightAnnotation).width = coords.x - (lastAnnotation as HighlightAnnotation).x;
-          (lastAnnotation as HighlightAnnotation).height = coords.y - (lastAnnotation as HighlightAnnotation).y;
+          (lastAnnotation as HighlightAnnotation).width =
+            coords.x - (lastAnnotation as HighlightAnnotation).x;
+          (lastAnnotation as HighlightAnnotation).height =
+            coords.y - (lastAnnotation as HighlightAnnotation).y;
         }
         return newAnnotations;
       });
+      forceRedrawCurrentPageOnly(currentPage);
     }
   };
 
   const handleMouseUp = () => {
     setIsDrawing(false);
     setIsHighlighting(false);
+    forceRedrawCurrentPageOnly(currentPage);
   };
 
   const handleTextSubmit = () => {
@@ -502,6 +524,7 @@ export default function MentorDocumentReviewPage() {
         fontSize: 16,
       };
       setAnnotations((prev) => [...prev, newAnnotation]);
+      forceRedrawCurrentPageOnly(currentPage);
     }
     setShowTextInput(false);
     setTextValue('');
@@ -509,12 +532,13 @@ export default function MentorDocumentReviewPage() {
 
   const clearAnnotations = () => {
     setAnnotations((prev) => prev.filter((ann) => ann.page !== currentPage));
+    forceRedrawCurrentPageOnly(currentPage);
   };
 
   const clearAllAnnotations = () => {
     setAnnotations([]);
+    forceRedrawCurrentPageOnly(currentPage);
   };
-
 
   return (
     <DashboardLayout userRole="mentor">

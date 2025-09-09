@@ -2,11 +2,13 @@
 
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import enCommon from '../../public/locales/en/common.json';
+import khCommon from '../../public/locales/kh/common.json';
 
 // Load resources from public/locales
 const resources = {
-  en: { common: require('../../public/locales/en/common.json') },
-  kh: { common: require('../../public/locales/kh/common.json') },
+  en: { common: enCommon },
+  kh: { common: khCommon },
 };
 
 // Initialize once on the client

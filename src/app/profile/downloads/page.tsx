@@ -42,99 +42,99 @@ export default function MyDownloads() {
   ]
 
   return (
-    <DashboardLayout userRole="public">
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">My Downloads</h1>
-          <p className="text-muted-foreground">Papers you've downloaded from the platform</p>
-        </div>
+      <DashboardLayout userRole="public">
+        <div className="space-y-6">
+          <div>
+            <h1 className="text-3xl font-bold text-foreground mb-2">My Downloads</h1>
+            <p className="text-muted-foreground">Papers you&apos;ve downloaded from the platform</p>
+          </div>
 
-        {/* Search and Filter */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Search Downloads</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex gap-4">
-              <div className="flex-1">
-                <div className="relative">
-                  <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <Input placeholder="Search your downloads..." className="pl-10" />
-                </div>
-              </div>
-              <Button variant="outline">Filter</Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Downloads List */}
-        <div className="space-y-4">
-          {downloads.map((paper) => (
-            <Card key={paper.id}>
-              <CardContent className="p-6">
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-foreground mb-2">{paper.title}</h3>
-
-                    <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
-                      <div className="flex items-center gap-1">
-                        <User className="h-4 w-4" />
-                        {paper.author}
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Calendar className="h-4 w-4" />
-                        Downloaded {paper.downloadDate}
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Download className="h-4 w-4" />
-                        {paper.size}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <Badge variant="secondary">{paper.category}</Badge>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-2">
-                    <Button variant="outline" size="sm">
-                      <Download className="h-4 w-4 mr-2" />
-                      Re-download
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      View Details
-                    </Button>
+          {/* Search and Filter */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Search Downloads</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex gap-4">
+                <div className="flex-1">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                    <Input placeholder="Search your downloads..." className="pl-10" />
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                <Button variant="outline">Filter</Button>
+              </div>
+            </CardContent>
+          </Card>
 
-        {/* Download Statistics */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Download Statistics</CardTitle>
-            <CardDescription>Your download activity overview</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid gap-4 md:grid-cols-3">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-primary">24</div>
-                <p className="text-sm text-muted-foreground">Total Downloads</p>
+          {/* Downloads List */}
+          <div className="space-y-4">
+            {downloads.map((paper) => (
+                <Card key={paper.id}>
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <h3 className="text-lg font-semibold text-foreground mb-2">{paper.title}</h3>
+
+                        <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
+                          <div className="flex items-center gap-1">
+                            <User className="h-4 w-4" />
+                            {paper.author}
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Calendar className="h-4 w-4" />
+                            Downloaded {paper.downloadDate}
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Download className="h-4 w-4" />
+                            {paper.size}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <Badge variant="secondary">{paper.category}</Badge>
+                        </div>
+                      </div>
+
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="sm">
+                          <Download className="h-4 w-4 mr-2" />
+                          Re-download
+                        </Button>
+                        <Button variant="outline" size="sm">
+                          View Details
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+            ))}
+          </div>
+
+          {/* Download Statistics */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Download Statistics</CardTitle>
+              <CardDescription>Your download activity overview</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-primary">24</div>
+                  <p className="text-sm text-muted-foreground">Total Downloads</p>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-primary">8.2 MB</div>
+                  <p className="text-sm text-muted-foreground">Total Size</p>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-primary">6</div>
+                  <p className="text-sm text-muted-foreground">This Month</p>
+                </div>
               </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-primary">8.2 MB</div>
-                <p className="text-sm text-muted-foreground">Total Size</p>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-primary">6</div>
-                <p className="text-sm text-muted-foreground">This Month</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </DashboardLayout>
+            </CardContent>
+          </Card>
+        </div>
+      </DashboardLayout>
   )
 }

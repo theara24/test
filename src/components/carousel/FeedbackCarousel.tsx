@@ -71,7 +71,7 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
       }, autoPlayInterval);
       return () => clearInterval(interval);
     }
-  }, [autoPlay, autoPlayInterval, isPaused, feedbacks.length, cardsPerView]);
+  }, [autoPlay, autoPlayInterval, isPaused, feedbacks.length, cardsPerView, nextSlide]);
 
   // Pause on hover
   const handleMouseEnter = () => setIsPaused(true);

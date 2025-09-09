@@ -40,7 +40,6 @@ export function FormField({
   onChange,
   rules,
   error,
-  success,
   disabled,
   multiline,
   rows = 3,

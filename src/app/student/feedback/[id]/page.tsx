@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import {
   Card,
@@ -25,6 +25,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import type { PDFDocumentProxy } from 'pdfjs-dist';
 
 // Mock feedback data
 const mockFeedbackDetails = [
@@ -86,13 +87,16 @@ export default function StudentFeedbackDetailPage() {
   const router = useRouter();
   const id = Number(params?.id);
 
-  const [feedback, setFeedback] = useState(
+  // State for feedback (no setFeedback since it's read-only)
+  const [feedback] = useState(
     mockFeedbackDetails.find((f) => f.id === id) || null
   );
 
   // PDF viewer states
-  const [pdfjsLib, setPdfjsLib] = useState<any>(null);
-  const [pdfDoc, setPdfDoc] = useState<any>(null);
+  const [pdfjsLib, setPdfjsLib] = useState<typeof import('pdfjs-dist') | null>(
+    null
+  );
+  const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -101,6 +105,121 @@ export default function StudentFeedbackDetailPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // PDF functions
+  const renderPage = useCallback(
+    async ({
+      pdf,
+      pageNumber,
+    }: {
+      pdf: PDFDocumentProxy;
+      pageNumber: number;
+    }) => {
+      if (!pdf || !canvasRef.current) return;
+      try {
+        const page = await pdf.getPage(pageNumber);
+        const canvas = canvasRef.current;
+        const context = canvas.getContext('2d');
+        if (!context) return;
+        const viewport = page.getViewport({ scale: 1.5 });
+
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
+
+        await page.render({ canvasContext: context, canvas, viewport }).promise;
+      } catch (error) {
+        console.error(`Error rendering page ${pageNumber}:`, error);
+        setError(`Failed to render page ${pageNumber}`);
+      }
+    },
+    [setError]
+  );
+
+  const loadPdf = useCallback(
+    async (pdfUrl: string) => {
+      if (!pdfjsLib) return;
+      setLoading(true);
+      setError('');
+      try {
+        const loadingTask = pdfjsLib.getDocument(pdfUrl);
+        const pdf = await loadingTask.promise;
+        setPdfDoc(pdf);
+        setTotalPages(pdf.numPages);
+        setCurrentPage(1);
+        await renderPage({ pdf, pageNumber: 1 });
+      } catch (error) {
+        console.error('Error loading PDF:', error);
+        setError('Failed to load PDF.');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [pdfjsLib, renderPage]
+  );
+
+  const goToPage = useCallback(
+    async (pageNumber: number) => {
+      if (!pdfDoc || pageNumber < 1 || pageNumber > totalPages) return;
+      setCurrentPage(pageNumber);
+      await renderPage({ pdf: pdfDoc, pageNumber });
+    },
+    [pdfDoc, totalPages, renderPage]
+  );
+
+  const nextPage = useCallback(() => {
+    if (currentPage < totalPages) goToPage(currentPage + 1);
+  }, [currentPage, totalPages, goToPage]);
+
+  const prevPage = useCallback(() => {
+    if (currentPage > 1) goToPage(currentPage - 1);
+  }, [currentPage, goToPage]);
+
+  useEffect(() => {
+    const loadPdfjs = async () => {
+      try {
+        if (typeof window !== 'undefined') {
+          const pdfjs = await import('pdfjs-dist');
+          pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdfjs-dist/${pdfjs.version}/build/pdf.worker.min.js`;
+          setPdfjsLib(pdfjs);
+        }
+      } catch (error) {
+        console.error('Failed to load PDF.js:', error);
+        setError('Failed to load PDF library');
+      }
+    };
+    loadPdfjs();
+  }, []);
+
+  useEffect(() => {
+    if (feedback?.annotatedPdfUrl && pdfjsLib) {
+      loadPdf(feedback.annotatedPdfUrl);
+    }
+  }, [feedback?.annotatedPdfUrl, pdfjsLib, loadPdf]);
+
+  const handleDownloadFeedback = () => {
+    if (!feedback) return;
+    // Create a text file with the feedback
+    const feedbackText = `Feedback from ${feedback.mentor}
+Date: ${feedback.date} at ${feedback.time}
+Status: ${feedback.status.toUpperCase()}
+
+Detailed Feedback:
+${feedback.detailedFeedback}
+
+Original Message:
+${feedback.message}`;
+
+    const blob = new Blob([feedbackText], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `feedback-${feedback.paper
+      .replace(/[^a-z0-9]/gi, '-')
+      .toLowerCase()}.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // Early return after hooks
   if (!feedback) {
     return (
       <DashboardLayout userRole="student">
@@ -114,7 +233,9 @@ export default function StudentFeedbackDetailPage() {
           <Card>
             <CardHeader>
               <CardTitle>Feedback not found</CardTitle>
-              <CardDescription>We couldn't find that feedback.</CardDescription>
+              <CardDescription>
+                We couldn&apos;t find that feedback.
+              </CardDescription>
             </CardHeader>
           </Card>
         </div>
@@ -164,103 +285,6 @@ export default function StudentFeedbackDetailPage() {
         return <MessageSquare className="h-4 w-4" />;
     }
   };
-
-  // PDF functions
-  useEffect(() => {
-    const loadPdfjs = async () => {
-      try {
-        if (typeof window !== 'undefined') {
-          const pdfjs = await import('pdfjs-dist');
-          pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdfjs-dist/${pdfjs.version}/build/pdf.worker.min.js`;
-          setPdfjsLib(pdfjs);
-        }
-      } catch (error) {
-        console.error('Failed to load PDF.js:', error);
-        setError('Failed to load PDF library');
-      }
-    };
-    loadPdfjs();
-  }, []);
-
-  const loadPdf = async (pdfUrl: string) => {
-    if (!pdfjsLib) return;
-    setLoading(true);
-    setError('');
-    try {
-      const loadingTask = pdfjsLib.getDocument(pdfUrl);
-      const pdf = await loadingTask.promise;
-      setPdfDoc(pdf);
-      setTotalPages(pdf.numPages);
-      setCurrentPage(1);
-      await renderPage({ pdf, pageNumber: 1 });
-    } catch (error) {
-      console.error('Error loading PDF:', error);
-      setError('Failed to load PDF.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const renderPage = async ({ pdf, pageNumber }: any) => {
-    if (!pdf || !canvasRef.current) return;
-    try {
-      const page = await pdf.getPage(pageNumber);
-      const canvas = canvasRef.current;
-      const context = canvas.getContext('2d');
-      const viewport = page.getViewport({ scale: 1.5 });
-
-      canvas.height = viewport.height;
-      canvas.width = viewport.width;
-
-      await page.render({ canvasContext: context, viewport: viewport }).promise;
-    } catch (error) {
-      console.error(`Error rendering page ${pageNumber}:`, error);
-      setError(`Failed to render page ${pageNumber}`);
-    }
-  };
-
-  const goToPage = async (pageNumber: number) => {
-    if (!pdfDoc || pageNumber < 1 || pageNumber > totalPages) return;
-    setCurrentPage(pageNumber);
-    await renderPage({ pdf: pdfDoc, pageNumber });
-  };
-
-  const nextPage = () => {
-    if (currentPage < totalPages) goToPage(currentPage + 1);
-  };
-
-  const prevPage = () => {
-    if (currentPage > 1) goToPage(currentPage - 1);
-  };
-
-  const handleDownloadFeedback = () => {
-    // Create a text file with the feedback
-    const feedbackText = `Feedback from ${feedback.mentor}
-Date: ${feedback.date} at ${feedback.time}
-Status: ${feedback.status.toUpperCase()}
-
-Detailed Feedback:
-${feedback.detailedFeedback}
-
-Original Message:
-${feedback.message}`;
-
-    const blob = new Blob([feedbackText], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `feedback-${feedback.paper
-      .replace(/[^a-z0-9]/gi, '-')
-      .toLowerCase()}.txt`;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
-
-  useEffect(() => {
-    if (feedback?.annotatedPdfUrl && pdfjsLib) {
-      loadPdf(feedback.annotatedPdfUrl);
-    }
-  }, [feedback?.annotatedPdfUrl, pdfjsLib]);
 
   return (
     <DashboardLayout userRole="student">
