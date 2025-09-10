@@ -136,9 +136,9 @@ export function ContactForm() {
 
           {/* Image Section - Right Side */}
           <div className="flex items-center">
-            <div className="relative w-full h-[500px] lg:h-[600px] rounded-xl overflow-hidden shadow-xl">
+            <div className="relative w-full h-[500px] lg:h-[600px] rounded-xl overflow-hidden">
               <Image
-                src="/contactUs/inputFormPic.png"
+                src="/contactUs/inputFormPic.gif"
                 alt={t('contact_image_alt', {
                   defaultValue: 'Person working on laptop',
                 })}
@@ -146,10 +146,9 @@ export function ContactForm() {
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-              <div className="absolute bottom-6 left-6 right-6 text-white">
-                <h4 className="text-xl font-bold mb-2">Professional Team</h4>
-                <p className="text-sm opacity-90">
+              <div className="absolute bottom-6 left-6 right-6">
+                <h4 className="text-section-headings mb-2">Professional Team</h4>
+                <p className="text-subheadings opacity-90">
                   Ready to help you succeed and achieve your goals
                 </p>
               </div>

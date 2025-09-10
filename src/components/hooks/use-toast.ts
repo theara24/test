@@ -169,7 +169,6 @@ function toast({ ...props }: Toast) {
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function useToast() {
   const [state, setState] = React.useState<State>(memoryState)
 

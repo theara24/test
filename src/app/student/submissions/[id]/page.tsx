@@ -36,6 +36,9 @@ type Submission = {
   abstract: string;
 };
 
+type BadgeVariant = 'default' | 'destructive' | 'outline' | 'secondary';
+
+// Define demoSubmissions array
 const demoSubmissions: Submission[] = [
   {
     id: 1,
@@ -95,7 +98,7 @@ function StatusBadge({ status }: { status: Submission['status'] }) {
       <Clock className="h-3 w-3 mr-1" />
     );
 
-  const variant =
+  const variant: BadgeVariant =
     status === 'approved'
       ? 'default'
       : status === 'rejected'
@@ -105,7 +108,7 @@ function StatusBadge({ status }: { status: Submission['status'] }) {
       : 'secondary';
 
   return (
-    <Badge variant={variant as any} className="capitalize">
+    <Badge variant={variant} className="capitalize">
       {icon}
       {status}
     </Badge>
@@ -135,7 +138,7 @@ export default function SubmissionDetailPage() {
             <CardHeader>
               <CardTitle>Submission not found</CardTitle>
               <CardDescription>
-                We couldn't find that document. It may have been moved or
+                We couldn&apos;t find that document. It may have been moved or
                 deleted.
               </CardDescription>
             </CardHeader>
@@ -148,7 +151,6 @@ export default function SubmissionDetailPage() {
   return (
     <DashboardLayout userRole="student">
       <div className="space-y-6">
-        {/* Header banner */}
         <div className="rounded-xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent p-5 sm:p-6 border border-border">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">
@@ -185,7 +187,6 @@ export default function SubmissionDetailPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Main column */}
           <div className="lg:col-span-2 space-y-6">
             <Card>
               <CardHeader>
@@ -218,7 +219,7 @@ export default function SubmissionDetailPage() {
                             <AvatarFallback>
                               {submission.mentor
                                 .split(' ')
-                                .map((n) => n[0])
+                                .map((n: string) => n[0]) // Type n as string
                                 .join('')
                                 .slice(0, 2)}
                             </AvatarFallback>
@@ -304,7 +305,6 @@ export default function SubmissionDetailPage() {
             </Card>
           </div>
 
-          {/* Sidebar */}
           <div className="space-y-6">
             <Card>
               <CardHeader>

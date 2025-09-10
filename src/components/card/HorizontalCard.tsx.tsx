@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { BookOpen, Calendar, Award, Star, Download, Eye } from 'lucide-react';
 
-// In HorizontalCard.tsx
 interface HorizontalCardProps {
+  id: number; // Replace paperId with id
   title: string;
   authors: string[];
   authorImage?: string;
@@ -16,13 +16,14 @@ interface HorizontalCardProps {
   tags: string[];
   image: string;
   isBookmarked?: boolean;
-  paperId: string;
+  onViewPaper?: () => void; // Add onViewPaper
   onDownloadPDF?: () => void;
   onToggleBookmark?: () => void;
-  link?: string; // Add this line
+  link?: string;
 }
 
 export default function HorizontalCard({
+  id, // Replace paperId with id
   title,
   authors,
   authorImage,
@@ -33,15 +34,12 @@ export default function HorizontalCard({
   tags,
   image,
   isBookmarked = false,
-  paperId,
+  onViewPaper, // Add onViewPaper
   onDownloadPDF,
   onToggleBookmark,
+  link,
 }: HorizontalCardProps) {
   const router = useRouter();
-
-  const handleViewPaper = () => {
-    router.push(`/papers/${paperId}`);
-  };
 
   return (
     <div className="w-full bg-card overflow-hidden rounded-lg flex flex-col md:flex-row shadow-md h-full">
@@ -118,7 +116,7 @@ export default function HorizontalCard({
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-3 mt-auto">
           <button
-            onClick={handleViewPaper}
+            onClick={onViewPaper || (() => router.push(`/papers/${id}`))} // Use onViewPaper if provided, else fallback to router
             className="flex items-center space-x-2 px-4 py-2 bg-secondary text-white rounded-md hover:bg-secondary/90 text-sm"
             aria-label="View paper"
           >

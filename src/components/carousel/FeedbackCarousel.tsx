@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import FeedbackCard, { Feedback } from '@/components/card/FeedbackCard';
 
 interface FeedbackCardCarouselProps {
@@ -20,34 +20,31 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  // Hydration-safe: always render 2 cards until mounted
+  const [cardsPerView, setCardsPerView] = useState(2);
+  const [mounted, setMounted] = useState(false);
 
-  // Determine cards per view based on screen size
-  const getCardsPerView = () => {
-    if (typeof window === 'undefined') return 2; // Default for SSR
-    if (window.innerWidth >= 1024) return 2; // Desktop: 2 cards
-    if (window.innerWidth >= 640) return 1; // Tablet: 1 card
-    return 1; // Mobile: 1 card
-  };
-
-  const [cardsPerView, setCardsPerView] = useState(getCardsPerView());
-
-  // Update cards per view on window resize
   useEffect(() => {
-    const handleResize = () => {
-      setCardsPerView(getCardsPerView());
+    setMounted(true);
+    const getCardsPerView = () => {
+      if (window.innerWidth >= 1024) return 2;
+      if (window.innerWidth >= 640) return 1;
+      return 1;
     };
+    setCardsPerView(getCardsPerView());
+    const handleResize = () => setCardsPerView(getCardsPerView());
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   // Handle next slide
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setCurrentIndex((prevIndex) =>
       prevIndex + cardsPerView >= feedbacks.length
         ? 0
         : prevIndex + cardsPerView
     );
-  };
+  }, [cardsPerView, feedbacks.length]); // Add dependencies
 
   // Handle previous slide
   const prevSlide = () => {
@@ -71,7 +68,14 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
       }, autoPlayInterval);
       return () => clearInterval(interval);
     }
-  }, [autoPlay, autoPlayInterval, isPaused, feedbacks.length, cardsPerView, nextSlide]);
+  }, [
+    autoPlay,
+    autoPlayInterval,
+    isPaused,
+    feedbacks.length,
+    cardsPerView,
+    nextSlide,
+  ]);
 
   // Pause on hover
   const handleMouseEnter = () => setIsPaused(true);
@@ -108,6 +112,9 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
       </div>
     );
   }
+
+  // Optionally, you can render nothing until mounted to avoid mismatch
+  // if (!mounted) return null;
 
   return (
     <div

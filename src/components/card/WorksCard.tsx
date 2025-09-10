@@ -1,3 +1,4 @@
+// WorksCard.tsx (with suppressHydrationWarning added)
 'use client';
 
 import React, { FC } from 'react';
@@ -27,6 +28,7 @@ const WorksCard: FC<WorksCardProps> = ({
         transition-all duration-300 ease-in-out
         ${variant === 'hover' ? 'hover:scale-105 hover:shadow-lg' : ''}
       `}
+      suppressHydrationWarning={true}
     >
       {/* Number indicator */}
       <div
@@ -37,12 +39,13 @@ const WorksCard: FC<WorksCardProps> = ({
           transition-transform duration-300
           ${variant === 'hover' ? 'group-hover:scale-110' : ''}
         `}
+        suppressHydrationWarning={true}
       >
         {index}
       </div>
 
       {/* Content */}
-      <div className="text-center">
+      <div className="text-center" suppressHydrationWarning={true}>
         <h3 className="text-subheadings text-[var(--color-foreground)] mb-2">
           {title}
         </h3>

@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 
 const DiscussionForumSection: React.FC = () => {
   return (
@@ -12,10 +13,12 @@ const DiscussionForumSection: React.FC = () => {
         ></div>
         <div className="absolute -top-12 -left-12 w-72 h-[460px] bg-blue-600 rounded-[80%_44%_44%_70%/_100%_100%_100%_100%] filter drop-shadow-lg backdrop-blur-md"></div>
         {/* Person image */}
-        <img
+        <Image
           src="/hero-section/DiscussionForumSection.png"
           alt="Person holding laptop"
           className="relative h-full -top-4 left-4 scale-135 object-contain"
+          width={256} // Adjust based on actual image width
+          height={460} // Match container height
         />
       </div>
 

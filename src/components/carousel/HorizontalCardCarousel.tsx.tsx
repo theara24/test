@@ -35,10 +35,13 @@ export default function HorizontalCardCarousel({
   const [bookmarkedPapers, setBookmarkedPapers] = useState<Set<number>>(
     new Set()
   );
-  const [cardsToShow, setCardsToShow] = useState(1); // default mobile
+  // Hydration-safe: always render 1 card until mounted
+  const [cardsToShow, setCardsToShow] = useState(1);
+  const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setMounted(true);
     const updateCardsToShow = () => {
       if (window.innerWidth < 1024) setCardsToShow(1);
       else setCardsToShow(2);
@@ -74,6 +77,9 @@ export default function HorizontalCardCarousel({
     return () => clearInterval(interval);
   }, [currentIndex, totalSlides, nextSlide]);
 
+  // Optionally, you can render nothing until mounted to avoid mismatch
+  // if (!mounted) return null;
+
   return (
     <div className="relative w-full max-w-7xl mx-auto px-2 sm:px-4 mt-10 md:mt-16">
       <div className="relative overflow-hidden">
@@ -82,7 +88,7 @@ export default function HorizontalCardCarousel({
           className="flex transition-transform duration-500 ease-in-out gap-4 md:gap-6"
           style={{
             transform: `translateX(-${currentIndex * (100 / cardsToShow)}%)`,
-            alignItems: 'stretch', // equal height cards
+            alignItems: 'stretch',
           }}
         >
           {papers.map((paper) => (
