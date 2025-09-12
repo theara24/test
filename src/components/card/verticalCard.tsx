@@ -87,6 +87,8 @@ export default function VerticalCard({
               width={24}
               height={24}
               className="w-6 h-6 sm:w-8 sm:h-8 rounded-full mr-2 sm:mr-3 flex-shrink-0"
+              priority={false}
+              unoptimized
             />
           )}
           <span className="text-sm sm:text-base text-foreground truncate">

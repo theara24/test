@@ -1,34 +1,34 @@
-'use client';
+"use client";
 
-import { useState, useMemo } from 'react';
-import Image from 'next/image';
-import { useTranslation } from 'next-i18next';
-import HorizontalCard from '@/components/card/HorizontalCard.tsx';
+import { useState, useMemo } from "react";
+import Image from "next/image";
+import { useTranslation } from "next-i18next";
+import HorizontalCard from "@/components/card/HorizontalCard.tsx";
 
 // Translated categories and popular searches will be fetched from translation files
 export default function BrowsePage() {
-  const { t } = useTranslation('common');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('');
+  const { t } = useTranslation("common");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
 
   // Categories and popular searches from translation files
   const categories = [
-    t('categoriesList.allCategories'),
-    t('categoriesList.machineLearning'),
-    t('categoriesList.aiEthics'),
-    t('categoriesList.computerVision'),
-    t('categoriesList.nlp'),
-    t('categoriesList.quantumComputing'),
-    t('categoriesList.dataScience'),
-    t('categoriesList.robotics'),
-    t('categoriesList.cybersecurity'),
+    t("categoriesList.allCategories"),
+    t("categoriesList.machineLearning"),
+    t("categoriesList.aiEthics"),
+    t("categoriesList.computerVision"),
+    t("categoriesList.nlp"),
+    t("categoriesList.quantumComputing"),
+    t("categoriesList.dataScience"),
+    t("categoriesList.robotics"),
+    t("categoriesList.cybersecurity"),
   ];
 
   const popularSearches = [
-    t('popularSearchesList.machineLearning'),
-    t('popularSearchesList.quantumComputing'),
-    t('popularSearchesList.climateChange'),
-    t('popularSearchesList.artificialIntelligence'),
+    t("popularSearchesList.machineLearning"),
+    t("popularSearchesList.quantumComputing"),
+    t("popularSearchesList.climateChange"),
+    t("popularSearchesList.artificialIntelligence"),
   ];
 
   // Memoized sample search results data (static, consider backend for translations)
@@ -37,85 +37,85 @@ export default function BrowsePage() {
       {
         id: 1,
         title:
-          'Advancements in Quantum Computing: A Comprehensive Review of Error Correction Methods',
-        authors: ['Dr. Sarah Johnson', 'Prof. Michael Chen'],
-        journal: 'Nature',
-        year: '2024',
-        views: '156',
-        thumbnail: '/subject-logo/blockchain.png',
+          "Advancements in Quantum Computing: A Comprehensive Review of Error Correction Methods",
+        authors: ["Dr. Sarah Johnson", "Prof. Michael Chen"],
+        journal: "Nature",
+        year: "2024",
+        views: "156",
+        thumbnail: "/subject-logo/blockchain.png",
         snippet:
-          'This paper presents a comprehensive review of recent advancements in quantum computing, focusing on error correction methods and their applications in modern quantum systems.',
-        tags: ['#Quantum Computing', '#Error Correction'],
+          "This paper presents a comprehensive review of recent advancements in quantum computing, focusing on error correction methods and their applications in modern quantum systems.",
+        tags: ["#Quantum Computing", "#Error Correction"],
         isFavorited: false,
       },
       {
         id: 2,
         title:
-          'Machine Learning Applications in Climate Change Prediction Models',
-        authors: ['Dr. Emily Rodriguez', 'Prof. David Kim'],
-        journal: 'Science',
-        year: '2024',
-        views: '89',
-        thumbnail: '/subject-logo/dataanalix.png',
+          "Machine Learning Applications in Climate Change Prediction Models",
+        authors: ["Dr. Emily Rodriguez", "Prof. David Kim"],
+        journal: "Science",
+        year: "2024",
+        views: "89",
+        thumbnail: "/subject-logo/dataanalix.png",
         snippet:
-          'An innovative approach to climate modeling using advanced machine learning algorithms to predict long-term climate patterns and extreme weather events.',
-        tags: ['#Machine Learning', '#Climate Change'],
+          "An innovative approach to climate modeling using advanced machine learning algorithms to predict long-term climate patterns and extreme weather events.",
+        tags: ["#Machine Learning", "#Climate Change"],
         isFavorited: true,
       },
       {
         id: 3,
         title:
-          'Blockchain Technology in Supply Chain Management: A Systematic Review',
-        authors: ['Prof. James Wilson', 'Dr. Lisa Thompson'],
-        journal: 'IEEE Transactions',
-        year: '2024',
-        views: '234',
-        thumbnail: '/subject-logo/blockchain.png',
+          "Blockchain Technology in Supply Chain Management: A Systematic Review",
+        authors: ["Prof. James Wilson", "Dr. Lisa Thompson"],
+        journal: "IEEE Transactions",
+        year: "2024",
+        views: "234",
+        thumbnail: "/subject-logo/blockchain.png",
         snippet:
-          'This systematic review examines the implementation of blockchain technology in supply chain management and its impact on transparency and efficiency.',
-        tags: ['#Blockchain', '#Supply Chain'],
+          "This systematic review examines the implementation of blockchain technology in supply chain management and its impact on transparency and efficiency.",
+        tags: ["#Blockchain", "#Supply Chain"],
         isFavorited: false,
       },
       {
         id: 4,
         title:
-          'DevOps Practices in Modern Software Development: Best Practices and Implementation',
-        authors: ['Dr. Robert Chen', 'Prof. Amanda Davis'],
-        journal: 'ACM Computing Surveys',
-        year: '2024',
-        views: '167',
-        thumbnail: '/subject-logo/devops.png',
+          "DevOps Practices in Modern Software Development: Best Practices and Implementation",
+        authors: ["Dr. Robert Chen", "Prof. Amanda Davis"],
+        journal: "ACM Computing Surveys",
+        year: "2024",
+        views: "167",
+        thumbnail: "/subject-logo/devops.png",
         snippet:
-          'A comprehensive analysis of DevOps methodologies, tools, and best practices for implementing continuous integration and deployment in software projects.',
-        tags: ['#DevOps', '#Software Development'],
+          "A comprehensive analysis of DevOps methodologies, tools, and best practices for implementing continuous integration and deployment in software projects.",
+        tags: ["#DevOps", "#Software Development"],
         isFavorited: false,
       },
       {
         id: 5,
         title:
-          'Data Science Approaches to Healthcare Analytics: Improving Patient Outcomes',
-        authors: ['Dr. Maria Garcia', 'Prof. Thomas Brown'],
-        journal: 'Journal of Medical Internet Research',
-        year: '2024',
-        views: '198',
-        thumbnail: '/subject-logo/dataanalix.png',
+          "Data Science Approaches to Healthcare Analytics: Improving Patient Outcomes",
+        authors: ["Dr. Maria Garcia", "Prof. Thomas Brown"],
+        journal: "Journal of Medical Internet Research",
+        year: "2024",
+        views: "198",
+        thumbnail: "/subject-logo/dataanalix.png",
         snippet:
-          'This research explores how data science and analytics can be leveraged to improve healthcare delivery and patient outcomes through predictive modeling.',
-        tags: ['#Data Science', '#Healthcare'],
+          "This research explores how data science and analytics can be leveraged to improve healthcare delivery and patient outcomes through predictive modeling.",
+        tags: ["#Data Science", "#Healthcare"],
         isFavorited: true,
       },
       {
         id: 6,
         title:
-          'Spring Framework Integration Patterns: A Developer’s Guide to Enterprise Applications',
-        authors: ['Prof. Kevin Lee', 'Dr. Jennifer White'],
-        journal: 'IEEE Software',
-        year: '2024',
-        views: '145',
-        thumbnail: '/subject-logo/spring.png',
+          "Spring Framework Integration Patterns: A Developer’s Guide to Enterprise Applications",
+        authors: ["Prof. Kevin Lee", "Dr. Jennifer White"],
+        journal: "IEEE Software",
+        year: "2024",
+        views: "145",
+        thumbnail: "/subject-logo/spring.png",
         snippet:
-          'A comprehensive guide to implementing Spring Framework integration patterns for building scalable and maintainable enterprise applications.',
-        tags: ['#Spring Framework', '#Enterprise'],
+          "A comprehensive guide to implementing Spring Framework integration patterns for building scalable and maintainable enterprise applications.",
+        tags: ["#Spring Framework", "#Enterprise"],
         isFavorited: false,
       },
     ],
@@ -127,63 +127,63 @@ export default function BrowsePage() {
     () => [
       {
         id: 1,
-        title: 'Deep Learning for Flutter Development in Mobile Application',
-        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-        year: '2024',
-        type: 'Flutter',
-        icon: 'F',
-        badge: 'TRISTATE',
-        decoration: 'flutter',
+        title: "Deep Learning for Flutter Development in Mobile Application",
+        authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
+        year: "2024",
+        type: "Flutter",
+        icon: "F",
+        badge: "TRISTATE",
+        decoration: "flutter",
       },
       {
         id: 2,
-        title: 'Deep Learning for UX/UI Design in Web Application',
-        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-        year: '2024',
-        type: 'UI/UX Design',
-        icon: 'UI UX DESIGN',
-        badge: 'RECOMMENDATIONS',
-        decoration: 'ui-ux',
+        title: "Deep Learning for UX/UI Design in Web Application",
+        authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
+        year: "2024",
+        type: "UI/UX Design",
+        icon: "UI UX DESIGN",
+        badge: "RECOMMENDATIONS",
+        decoration: "ui-ux",
       },
       {
         id: 3,
-        title: 'Deep Learning for Medical Image Analysis',
-        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-        year: '2024',
-        type: 'Blockchain Technology',
-        icon: 'BLOCKCHAIN TECHNOLOGY',
-        decoration: 'blockchain',
+        title: "Deep Learning for Medical Image Analysis",
+        authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
+        year: "2024",
+        type: "Blockchain Technology",
+        icon: "BLOCKCHAIN TECHNOLOGY",
+        decoration: "blockchain",
       },
       {
         id: 4,
-        title: 'Deep Learning for Medical Image Analysis',
-        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-        year: '2024',
-        type: 'DevOps',
-        icon: 'DevOps',
-        subtitle: 'In Digital Transformation',
-        badge: 'Cloud&Code',
-        decoration: 'devops',
+        title: "Deep Learning for Medical Image Analysis",
+        authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
+        year: "2024",
+        type: "DevOps",
+        icon: "DevOps",
+        subtitle: "In Digital Transformation",
+        badge: "Cloud&Code",
+        decoration: "devops",
       },
       {
         id: 5,
-        title: 'Deep Learning for Medical Image Analysis',
-        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-        year: '2024',
-        type: 'DevOps',
-        icon: 'DevOps',
-        subtitle: 'In Digital Transformation',
-        badge: 'Cloud&Code',
-        decoration: 'devops',
+        title: "Deep Learning for Medical Image Analysis",
+        authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
+        year: "2024",
+        type: "DevOps",
+        icon: "DevOps",
+        subtitle: "In Digital Transformation",
+        badge: "Cloud&Code",
+        decoration: "devops",
       },
       {
         id: 6,
-        title: 'Deep Learning for Medical Image Analysis',
-        authors: ['Dr. Anna Chen', 'Prof. Mark Johnson'],
-        year: '2024',
-        type: 'Blockchain Technology',
-        icon: 'BLOCKCHAIN TECHNOLOGY',
-        decoration: 'blockchain',
+        title: "Deep Learning for Medical Image Analysis",
+        authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
+        year: "2024",
+        type: "Blockchain Technology",
+        icon: "BLOCKCHAIN TECHNOLOGY",
+        decoration: "blockchain",
       },
     ],
     []
@@ -194,52 +194,52 @@ export default function BrowsePage() {
     () => [
       {
         id: 1,
-        name: 'Mr. But SeavThong',
-        field: 'Quantum Computing',
-        institution: 'MIT',
-        papers: '47',
-        citations: '2.3k',
-        avatar: '/memberTeam/BUTSEAVTHONG.jpg',
+        name: "Mr. But SeavThong",
+        field: "Quantum Computing",
+        institution: "MIT",
+        papers: "47",
+        citations: "2.3k",
+        avatar: "/memberTeam/BUTSEAVTHONG.jpg",
       },
       {
         id: 2,
-        name: 'Mr. Kry Sobothty',
-        field: 'Machine Learning',
-        institution: 'Stanford',
-        papers: '89',
-        citations: '5.1k',
-        avatar: '/memberTeam/KRYSOBOTHTY.jpg',
+        name: "Mr. Kry Sobothty",
+        field: "Machine Learning",
+        institution: "Stanford",
+        papers: "89",
+        citations: "5.1k",
+        avatar: "/memberTeam/KRYSOBOTHTY.jpg",
       },
       {
         id: 3,
-        name: 'Ms. Chim Theara',
-        field: 'Climate Science',
-        institution: 'UC Berkeley',
-        papers: '34',
-        citations: '1.8k',
-        avatar: '/memberTeam/ChimTheara.jpg',
+        name: "Ms. Chim Theara",
+        field: "Climate Science",
+        institution: "UC Berkeley",
+        papers: "34",
+        citations: "1.8k",
+        avatar: "/memberTeam/ChimTheara.jpg",
       },
     ],
     []
   );
 
   const toggleFavorite = (id: number) => {
-    console.log('Toggling favorite for:', id);
+    console.log("Toggling favorite for:", id);
   };
 
   // Helper function to render card decoration based on type
   const renderCardDecoration = (decoration: string) => {
     switch (decoration) {
-      case 'flutter':
+      case "flutter":
         return (
           <>
             <div className="absolute top-2 right-2 text-small-text text-blue-200">
-              {t('tristate')}
+              {t("tristate")}
             </div>
             <div className="absolute bottom-2 right-2 w-8 h-12 bg-blue-300 rounded border-2 border-white"></div>
           </>
         );
-      case 'ui-ux':
+      case "ui-ux":
         return (
           <>
             <div className="absolute bottom-2 right-2 w-8 h-12 bg-blue-300 rounded border-2 border-white flex flex-col items-center justify-center">
@@ -249,7 +249,7 @@ export default function BrowsePage() {
             </div>
           </>
         );
-      case 'blockchain':
+      case "blockchain":
         return (
           <>
             <div className="absolute top-2 left-2 w-3 h-3 bg-blue-400 rounded"></div>
@@ -258,11 +258,11 @@ export default function BrowsePage() {
             <div className="absolute bottom-2 right-2 w-3 h-3 bg-blue-400 rounded"></div>
           </>
         );
-      case 'devops':
+      case "devops":
         return (
           <>
             <div className="absolute top-2 right-2 text-small-text text-blue-200">
-              {t('cloudAndCode')}
+              {t("cloudAndCode")}
             </div>
             <div className="absolute bottom-2 right-2 w-12 h-12 border-4 border-blue-300 rounded-full flex items-center justify-center">
               <div className="w-8 h-8 border-4 border-blue-400 rounded-full"></div>
@@ -278,9 +278,9 @@ export default function BrowsePage() {
   // Filter search results based on query and category
   const filteredResults = useMemo(() => {
     console.log(
-      'Filtering with query:',
+      "Filtering with query:",
       searchQuery,
-      'category:',
+      "category:",
       selectedCategory
     );
     return searchResults.filter((result) => {
@@ -294,10 +294,10 @@ export default function BrowsePage() {
 
       const matchesCategory =
         !selectedCategory ||
-        selectedCategory === t('categoriesList.allCategories') ||
+        selectedCategory === t("categoriesList.allCategories") ||
         result.tags.some(
           (tag) =>
-            tag.replace('#', '').toLowerCase() ===
+            tag.replace("#", "").toLowerCase() ===
             selectedCategory.toLowerCase()
         );
 
@@ -312,7 +312,7 @@ export default function BrowsePage() {
         <div className="absolute inset-0 z-0">
           <Image
             src="/img/browse.jpg"
-            alt={t('exploreAcademicResearch')}
+            alt={t("exploreAcademicResearch")}
             fill
             className="object-cover"
             priority
@@ -322,10 +322,10 @@ export default function BrowsePage() {
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <h1 className="text-hero-title font-bold text-white mb-4 drop-shadow-lg">
-            {t('exploreAcademicResearch')}
+            {t("exploreAcademicResearch")}
           </h1>
           <p className="text-body-text text-white/90 mb-8 drop-shadow-md">
-            {t('searchPlaceholder')}
+            {t("searchPlaceholder")}
           </p>
           <div className="max-w-2xl mx-auto mb-8">
             <div className="bg-black/30 dark:bg-black/50 backdrop-blur-md rounded-2xl p-2 shadow-xl border border-white/10">
@@ -348,7 +348,7 @@ export default function BrowsePage() {
                   </div>
                   <input
                     type="text"
-                    placeholder={t('searchPlaceholder')}
+                    placeholder={t("searchPlaceholder")}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="block w-full pl-10 pr-4 py-3 text-white placeholder-white/70 caret-white bg-transparent border-0 focus:outline-none focus:ring-0 text-base"
@@ -359,7 +359,7 @@ export default function BrowsePage() {
           </div>
           <div className="text-left max-w-2xl mx-auto">
             <span className="text-small-text text-white/80 drop-shadow-md">
-              {t('popularSearches')}:{' '}
+              {t("popularSearches")}:{" "}
             </span>
             <div className="flex flex-wrap gap-2 mt-2">
               {popularSearches.map((search, index) => (
@@ -384,16 +384,17 @@ export default function BrowsePage() {
             <div className="lg:col-span-3">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-subheadings font-bold text-foreground">
-                  {t('searchResults')}
+                  {t("searchResults")}
                 </h2>
                 <span className="text-small-text text-foreground">
-                  {t('showingResults', { count: filteredResults.length })}
+                  {t("showingResults", { count: filteredResults.length })}
                 </span>
               </div>
 
               <div className="space-y-6">
                 {filteredResults.map((result) => (
                   <HorizontalCard
+                    id={result.id}
                     key={result.id}
                     title={result.title}
                     authors={result.authors}
@@ -401,12 +402,12 @@ export default function BrowsePage() {
                     year={result.year}
                     citations={result.views}
                     abstract={result.snippet}
-                    tags={result.tags.map((tag) => tag.replace('#', ''))}
+                    tags={result.tags.map((tag) => tag.replace("#", ""))}
                     image={result.thumbnail}
                     isBookmarked={result.isFavorited}
-                    paperId={result.id.toString()}
+                    authorImage={result.thumbnail}
                     onDownloadPDF={() =>
-                      console.log('Download PDF:', result.id)
+                      console.log("Download PDF:", result.id)
                     }
                     onToggleBookmark={() => toggleFavorite(result.id)}
                   />
@@ -429,20 +430,20 @@ export default function BrowsePage() {
                       clipRule="evenodd"
                     />
                   </svg>
-                  {t('filters')}
+                  {t("filters")}
                 </h3>
 
                 <div className="space-y-4">
                   <div>
                     <label className="block text-small-text font-medium text-foreground mb-2">
-                      {t('categories')}:
+                      {t("categories")}:
                     </label>
                     <select
                       value={selectedCategory}
                       onChange={(e) => setSelectedCategory(e.target.value)}
                       className="w-full border border-border rounded-lg px-3 py-2 bg-card text-foreground hover:bg-card dark:bg-card dark:text-foreground dark:hover:bg-card focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
                     >
-                      <option value="">{t('selectCategories')}</option>
+                      <option value="">{t("selectCategories")}</option>
                       {categories.map((category, index) => (
                         <option key={index} value={category}>
                           {category}
@@ -453,7 +454,7 @@ export default function BrowsePage() {
 
                   <div className="pt-4">
                     <h4 className="text-small-text font-medium text-foreground mb-2">
-                      {t('selectedCategories')}:
+                      {t("selectedCategories")}:
                     </h4>
                     <div className="space-y-2">
                       {categories.slice(0, 4).map((category, index) => (
@@ -490,11 +491,11 @@ export default function BrowsePage() {
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
                 <h2 className="text-section-headings font-bold text-foreground">
-                  {t('recommendedForYou')}
+                  {t("recommendedForYou")}
                 </h2>
               </div>
               <button className="text-secondary hover:text-secondary-hover text-small-text font-medium transition-colors">
-                {t('viewAllRecommendations')}
+                {t("viewAllRecommendations")}
               </button>
             </div>
 
@@ -505,7 +506,7 @@ export default function BrowsePage() {
                   className="bg-card rounded-lg border border-border overflow-hidden hover:shadow-md transition-shadow"
                 >
                   <div className="h-32 bg-secondary relative overflow-hidden">
-                    {recommendation.type === 'Flutter' ? (
+                    {recommendation.type === "Flutter" ? (
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="text-center">
                           <div className="text-6xl font-bold text-blue-300 mb-2">
@@ -516,7 +517,7 @@ export default function BrowsePage() {
                           </div>
                         </div>
                       </div>
-                    ) : recommendation.type === 'UI/UX Design' ? (
+                    ) : recommendation.type === "UI/UX Design" ? (
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="w-28 h-28 bg-blue-600 rounded-full flex items-center justify-center border-4 border-blue-400">
                           <span className="text-white text-small-text font-bold text-center leading-tight line-clamp-2 px-2">
@@ -524,7 +525,7 @@ export default function BrowsePage() {
                           </span>
                         </div>
                       </div>
-                    ) : recommendation.type === 'Blockchain Technology' ? (
+                    ) : recommendation.type === "Blockchain Technology" ? (
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="w-28 h-28 bg-blue-600 rounded-full flex items-center justify-center border-4 border-blue-400">
                           <span className="text-white text-small-text font-bold text-center leading-tight">
@@ -532,7 +533,7 @@ export default function BrowsePage() {
                           </span>
                         </div>
                       </div>
-                    ) : recommendation.type === 'DevOps' ? (
+                    ) : recommendation.type === "DevOps" ? (
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="text-center">
                           <div className="text-white font-bold text-2xl">
@@ -553,11 +554,11 @@ export default function BrowsePage() {
                       {recommendation.title}
                     </h3>
                     <p className="text-small-text text-foreground mb-3 line-clamp-1">
-                      {recommendation.authors.join(', ')} •{' '}
+                      {recommendation.authors.join(", ")} •{" "}
                       {recommendation.year}
                     </p>
                     <button className="w-full bg-secondary hover:bg-secondary-hover text-white py-2 px-4 rounded-lg text-small-text font-medium transition-colors">
-                      {t('viewPaper')}
+                      {t("viewPaper")}
                     </button>
                   </div>
                 </div>
@@ -572,10 +573,10 @@ export default function BrowsePage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-section-headings font-bold text-foreground mb-4">
-              {t('featuredResearchers')}
+              {t("featuredResearchers")}
             </h2>
             <p className="text-body-text text-foreground">
-              {t('meetLeadingExperts')}
+              {t("meetLeadingExperts")}
             </p>
           </div>
 
@@ -611,7 +612,7 @@ export default function BrowsePage() {
                       {researcher.papers}
                     </div>
                     <div className="text-small-text text-foreground">
-                      {t('papers')}
+                      {t("papers")}
                     </div>
                   </div>
                   <div>
@@ -619,12 +620,12 @@ export default function BrowsePage() {
                       {researcher.citations}
                     </div>
                     <div className="text-small-text text-foreground">
-                      {t('citations')}
+                      {t("citations")}
                     </div>
                   </div>
                 </div>
                 <button className="w-full mt-4 bg-muted hover:bg-muted/80 text-foreground py-2 px-4 rounded-lg text-small-text font-medium transition-colors">
-                  {t('viewProfile')}
+                  {t("viewProfile")}
                 </button>
               </div>
             ))}
