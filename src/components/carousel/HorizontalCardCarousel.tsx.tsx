@@ -2,10 +2,10 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import HorizontalCard from '@/components/card/HorizontalCard.tsx';
+import HorizontalCard from '@/components/card/HorizontalCard';
 
 interface ResearchPaper {
-  id: number;
+  id: string; // changed from number to string
   title: string;
   authors: string[];
   authorImage?: string;
@@ -32,16 +32,13 @@ export default function HorizontalCardCarousel({
   onToggleBookmark,
 }: HorizontalCardCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [bookmarkedPapers, setBookmarkedPapers] = useState<Set<number>>(
+  const [bookmarkedPapers, setBookmarkedPapers] = useState<Set<string>>(
     new Set()
   );
-  // Hydration-safe: always render 1 card until mounted
   const [cardsToShow, setCardsToShow] = useState(1);
-  const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
     const updateCardsToShow = () => {
       if (window.innerWidth < 1024) setCardsToShow(1);
       else setCardsToShow(2);
@@ -62,23 +59,20 @@ export default function HorizontalCardCarousel({
     [totalSlides]
   );
 
-  const handleToggleBookmark = (paperId: number) => {
+  const handleToggleBookmark = (paperId: string) => {
     setBookmarkedPapers((prev) => {
       const newSet = new Set(prev);
       if (newSet.has(paperId)) newSet.delete(paperId);
       else newSet.add(paperId);
       return newSet;
     });
-    onToggleBookmark?.(paperId);
+    onToggleBookmark?.(Number(paperId));
   };
 
   useEffect(() => {
     const interval = setInterval(() => nextSlide(), 6000);
     return () => clearInterval(interval);
   }, [currentIndex, totalSlides, nextSlide]);
-
-  // Optionally, you can render nothing until mounted to avoid mismatch
-  // if (!mounted) return null;
 
   return (
     <div className="relative w-full max-w-7xl mx-auto px-2 sm:px-4 mt-10 md:mt-16">
@@ -100,8 +94,8 @@ export default function HorizontalCardCarousel({
               <HorizontalCard
                 {...paper}
                 isBookmarked={bookmarkedPapers.has(paper.id)}
-                onViewPaper={() => onViewPaper?.(paper.id)}
-                onDownloadPDF={() => onDownloadPDF?.(paper.id)}
+                onViewPaper={() => onViewPaper?.(Number(paper.id))}
+                onDownloadPDF={() => onDownloadPDF?.(Number(paper.id))}
                 onToggleBookmark={() => handleToggleBookmark(paper.id)}
               />
             </div>

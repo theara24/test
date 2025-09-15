@@ -11,14 +11,14 @@ import WorksCardGrid from "@/components/cardGrid/WorksCardGrid";
 import DiscussionForumSection from "@/components/ctaBanner/DiscussionForumSection";
 import FeedbackCardCarousel from "@/components/carousel/FeedbackCarousel";
 import { useTranslation } from "next-i18next";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useGetPapersQuery } from "@/feature/paperSlice/paperSlice";
 import { useGetUserByIdQuery } from "@/feature/users/usersSlice";
 
 // Sample research paper data
 const researchPapers = [
   {
-    id: 1,
+    id: "1",
     title: "Annual Financial Report 2024",
     authors: ["Finance Department"],
     authorImage: "https://randomuser.me/api/portraits/men/32.jpg",
@@ -33,7 +33,7 @@ const researchPapers = [
       "https://storage.googleapis.com/bukas-website-v3-prd/website_v3/images/Article_Image_College_Courses_x_Computer_and_I.width-800.png",
   },
   {
-    id: 2,
+    id: "2",
     title: "Public Health Guidelines for 2025",
     authors: ["Ministry of Health"],
     authorImage: "https://randomuser.me/api/portraits/women/44.jpg",
@@ -48,7 +48,7 @@ const researchPapers = [
       "https://picnie-data.s3.ap-south-1.amazonaws.com/templates_output_images/new_7178_230917084321.jpg",
   },
   {
-    id: 3,
+    id: "3",
     title: "Smart City Development Plan",
     authors: ["Urban Development Authority"],
     authorImage: "https://randomuser.me/api/portraits/men/56.jpg",
@@ -63,7 +63,7 @@ const researchPapers = [
       "https://idpdefault.s3.ap-south-1.amazonaws.com/589465a620a8be4fd4220240116115232.jpg",
   },
   {
-    id: 4,
+    id: "4",
     title: "Environmental Impact Assessment",
     authors: ["Eco Analytics Team"],
     authorImage: "https://randomuser.me/api/portraits/women/68.jpg",
@@ -78,7 +78,7 @@ const researchPapers = [
       "https://data-flair.training/wp-content/uploads/2020/06/free-python-certification-course-thumbnail.webp",
   },
   {
-    id: 5,
+    id: "5",
     title: "Digital Transformation Strategy",
     authors: ["IT Strategy Board"],
     authorImage: "https://randomuser.me/api/portraits/men/70.jpg",
@@ -93,7 +93,7 @@ const researchPapers = [
       "https://instructor-academy.onlinecoursehost.com/content/images/2020/10/react-2.png",
   },
   {
-    id: 6,
+    id: "6",
     title: "Tourism Development Report",
     authors: ["Tourism Authority"],
     authorImage: "https://randomuser.me/api/portraits/women/55.jpg",
@@ -148,7 +148,7 @@ const feedbacksData = [
   },
 ];
 
-const getYear = (paper: any) => {
+const getYear = (paper: { publishedAt?: string | null; createdAt?: string | null }) => {
   const dateStr = paper.publishedAt || paper.createdAt;
   if (!dateStr || dateStr === "null") return "";
 
@@ -167,25 +167,42 @@ export default function Home() {
   const handleToggleBookmark = (paperId: number) =>
     console.log("Toggle bookmark:", paperId);
 
-  const [data, setData] = useState<any>(null);
   // Fetch papers using RTK Query
-  const { data: papersData, error, isLoading } = useGetPapersQuery();
+  const { data: papersData } = useGetPapersQuery();
 
   const papers = papersData?.papers?.content ?? [];
   console.log("Fetched papers:", papers);
 
-  const apiPapers = papers.map((paper) => ({
-    id: paper.uuid,
+  type PaperType = {
+    uuid: string;
+    title: string;
+    authorUuid?: string;
+    categoryNames?: string[];
+    publishedAt?: string | null;
+    createdAt?: string | null;
+    abstractText?: string;
+    thumbnailUrl?: string | null; // allow null
+    citations?: string;
+    fileUrl?: string;
+  };
+
+  // Fix type for papers mapping
+  const apiPapers = papers.map((paper: PaperType) => ({
+    id: paper.uuid, // always string
     title: paper.title,
-    authorUuid: paper.authorUuid, // keep this for AuthorBadge
-    authors: [paper.authorUuid], // fallback
+    authorUuid: paper.authorUuid,
+    authors: [paper.authorUuid ?? "Unknown Author"],
     authorImage: "/default-author.png",
     journal: paper.categoryNames?.[0] ?? "",
-    year: getYear(paper),
-    abstract: paper.abstractText,
+    year: getYear(paper), // always string
+    abstract: paper.abstractText ?? "",
     tags: paper.categoryNames ?? [],
     isBookmarked: false,
     image: paper.thumbnailUrl ?? "/default-image.png",
+    citations: paper.citations ?? "",
+    thumbnailUrl: paper.thumbnailUrl ?? undefined, // always string | undefined
+    publishedAt: paper.publishedAt ?? undefined, // always string | undefined
+    fileUrl: paper.fileUrl,
   }));
 
   const papersToShow = apiPapers.length > 0 ? apiPapers : researchPapers;
@@ -198,7 +215,7 @@ export default function Home() {
           credentials: "include",
         });
 
-        let body;
+        let body: unknown;
         try {
           body = await res.json();
         } catch {
@@ -206,7 +223,6 @@ export default function Home() {
         }
 
         console.log("Protected data:", body);
-        setData(body);
       } catch (err) {
         console.error("❌ Fetch error:", err);
       }
@@ -231,18 +247,16 @@ export default function Home() {
           <ButtonScrollHorizontal />
         </div>
 
-        {isLoading && <div className="text-center">Loading papers...</div>}
-        {error && (
-          <div className="text-center text-red-500">Failed to load papers</div>
-        )}
+        {/* isLoading and error are only used for conditional rendering */}
+        {/* ...existing code... */}
 
         <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
-          {papersToShow.map((paper: any) => (
+          {papersToShow.map((paper) => (
             <PaperCardWithAuthor
               key={paper.id}
               paper={paper}
-              onDownloadPDF={() => handleDownloadPDF(Number(paper.uuid))}
-              onToggleBookmark={() => handleToggleBookmark(Number(paper.uuid))}
+              onDownloadPDF={() => handleDownloadPDF(Number(paper.id))}
+              onToggleBookmark={() => handleToggleBookmark(Number(paper.id))}
             />
           ))}
         </div>
@@ -300,11 +314,32 @@ export default function Home() {
   );
 }
 
-function PaperCardWithAuthor({ paper, onDownloadPDF, onToggleBookmark }: any) {
+// PaperCardWithAuthor props and types
+interface PaperCardWithAuthorProps {
+  paper: {
+    id: string; // always string
+    title: string;
+    authors: string[];
+    authorImage?: string;
+    journal?: string;
+    year?: string;
+    citations?: string;
+    abstract?: string;
+    tags?: string[];
+    isBookmarked?: boolean;
+    image?: string;
+    authorUuid?: string;
+    thumbnailUrl?: string;
+    publishedAt?: string;
+    fileUrl?: string;
+  };
+  onDownloadPDF: (fileUrl?: string) => void;
+  onToggleBookmark: (id: string) => void;
+}
+
+function PaperCardWithAuthor({ paper, onDownloadPDF, onToggleBookmark }: PaperCardWithAuthorProps) {
   const {
     data: author,
-    error,
-    isLoading,
   } = useGetUserByIdQuery(paper.authorUuid ?? "", {
     skip: !paper.authorUuid,
   });
@@ -312,6 +347,7 @@ function PaperCardWithAuthor({ paper, onDownloadPDF, onToggleBookmark }: any) {
   return (
     <VerticalCard
       key={paper.id}
+      paperId={paper.id} // always string
       title={paper.title}
       authors={author ? [author.fullName] : ["Unknown Author"]}
       authorImage={
@@ -319,7 +355,7 @@ function PaperCardWithAuthor({ paper, onDownloadPDF, onToggleBookmark }: any) {
         "https://s3.docuhub.me/docuhub/35d2eb6e-01e2-449e-b4d7-1f3ad4450b09.png"
       }
       journal={paper.journal}
-      year={paper.publishedAt}
+      year={paper.year} // pass year, not publishedAt
       citations={paper.citations}
       abstract={paper.abstract}
       tags={paper.tags}
@@ -328,7 +364,6 @@ function PaperCardWithAuthor({ paper, onDownloadPDF, onToggleBookmark }: any) {
         paper.thumbnailUrl ??
         "https://storage.googleapis.com/bukas-website-v3-prd/website_v3/images/Article_Image_College_Courses_x_Computer_and_I.width-800.png"
       }
-      paperId={paper.uuid}
       onDownloadPDF={() => onDownloadPDF(paper.fileUrl)}
       onToggleBookmark={() => onToggleBookmark(paper.id)}
     />

@@ -8,7 +8,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import HorizontalCard from '@/components/card/HorizontalCard.tsx';
+import HorizontalCard from '@/components/card/HorizontalCard';
 import {
   MapPin,
   Mail,
@@ -293,6 +293,7 @@ export function MentorPublicProfile({ mentor }: MentorPublicProfileProps) {
                   mentor.publications.map((publication, index) => (
                     <HorizontalCard
                       key={index}
+                      id={index.toString()} // Use id instead of paperId
                       title={publication.title}
                       authors={[mentor.name]} // Placeholder author
                       journal={publication.journal}
@@ -301,8 +302,6 @@ export function MentorPublicProfile({ mentor }: MentorPublicProfileProps) {
                       abstract="No abstract available." // Placeholder abstract
                       tags={mentor.researchInterests.slice(0, 2)} // Use research interests as tags
                       image="https://idpdefault.s3.ap-south-1.amazonaws.com/589465a620a8be4fd4220240116115232.jpg" // Placeholder image
-                      paperId={index.toString()} // Placeholder ID
-                      link={publication.link}
                     />
                   ))
                 ) : (

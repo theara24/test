@@ -25,13 +25,13 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import Link from 'next/link';
-import HorizontalCard from '@/components/card/HorizontalCard.tsx';
+import HorizontalCard from '@/components/card/HorizontalCard';
 import { useState } from 'react';
 
 // Updated savedDocuments to match HorizontalCardProps
 const savedDocuments = [
   {
-    id: 1,
+    id: 'ml-healthcare-2024', // change id to string for compatibility
     title: 'Machine Learning Applications in Healthcare',
     status: 'approved',
     savedDate: '2024-08-15',
@@ -48,10 +48,9 @@ const savedDocuments = [
       'This paper explores the applications of machine learning in healthcare, focusing on diagnostic tools and predictive analytics.',
     tags: ['Machine Learning', 'Healthcare', 'AI'],
     image: '/placeholder.svg?height=200&width=300',
-    paperId: 'ml-healthcare-2024',
   },
   {
-    id: 2,
+    id: 'climate-impact-2024', // change id to string for compatibility
     title: 'Climate Change Impact Analysis',
     status: 'pending',
     savedDate: '2024-08-20',
@@ -68,10 +67,9 @@ const savedDocuments = [
       'An analysis of climate change impacts on coastal ecosystems, with a focus on adaptation strategies.',
     tags: ['Climate Change', 'Environment', 'Sustainability'],
     image: '/placeholder.svg?height=200&width=300',
-    paperId: 'climate-impact-2024',
   },
   {
-    id: 3,
+    id: 'economic-recovery-2024', // change id to string for compatibility
     title: 'Economic Recovery Patterns',
     status: 'revision',
     savedDate: '2024-08-18',
@@ -88,7 +86,6 @@ const savedDocuments = [
       'This study examines patterns of economic recovery post-recession, with emphasis on regional differences.',
     tags: ['Economics', 'Recovery', 'Policy'],
     image: '/placeholder.svg?height=200&width=300',
-    paperId: 'economic-recovery-2024',
   },
 ];
 
@@ -374,6 +371,7 @@ export default function StudentOverviewPage() {
                   {filteredDocuments.map((doc) => (
                     <HorizontalCard
                       key={doc.id}
+                      id={doc.id} // use id prop instead of paperId
                       title={doc.title}
                       authors={doc.authors}
                       authorImage="/placeholder.svg?height=24&width=24"
@@ -384,7 +382,6 @@ export default function StudentOverviewPage() {
                       tags={doc.tags}
                       image={doc.image}
                       isBookmarked={doc.isWishlist}
-                      paperId={doc.paperId}
                       onDownloadPDF={() =>
                         console.log(`Download PDF for ${doc.title}`)
                       }

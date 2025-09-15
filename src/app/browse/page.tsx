@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import { useTranslation } from "next-i18next";
-import HorizontalCard from "@/components/card/HorizontalCard.tsx";
+import HorizontalCard from "@/components/card/HorizontalCard";
 
 // Translated categories and popular searches will be fetched from translation files
 export default function BrowsePage() {
@@ -35,7 +35,7 @@ export default function BrowsePage() {
   const searchResults = useMemo(
     () => [
       {
-        id: 1,
+        id: "1",
         title:
           "Advancements in Quantum Computing: A Comprehensive Review of Error Correction Methods",
         authors: ["Dr. Sarah Johnson", "Prof. Michael Chen"],
@@ -49,7 +49,7 @@ export default function BrowsePage() {
         isFavorited: false,
       },
       {
-        id: 2,
+        id: "2",
         title:
           "Machine Learning Applications in Climate Change Prediction Models",
         authors: ["Dr. Emily Rodriguez", "Prof. David Kim"],
@@ -63,7 +63,7 @@ export default function BrowsePage() {
         isFavorited: true,
       },
       {
-        id: 3,
+        id: "3",
         title:
           "Blockchain Technology in Supply Chain Management: A Systematic Review",
         authors: ["Prof. James Wilson", "Dr. Lisa Thompson"],
@@ -77,7 +77,7 @@ export default function BrowsePage() {
         isFavorited: false,
       },
       {
-        id: 4,
+        id: "4",
         title:
           "DevOps Practices in Modern Software Development: Best Practices and Implementation",
         authors: ["Dr. Robert Chen", "Prof. Amanda Davis"],
@@ -91,7 +91,7 @@ export default function BrowsePage() {
         isFavorited: false,
       },
       {
-        id: 5,
+        id: "5",
         title:
           "Data Science Approaches to Healthcare Analytics: Improving Patient Outcomes",
         authors: ["Dr. Maria Garcia", "Prof. Thomas Brown"],
@@ -105,7 +105,7 @@ export default function BrowsePage() {
         isFavorited: true,
       },
       {
-        id: 6,
+        id: "6",
         title:
           "Spring Framework Integration Patterns: A Developer’s Guide to Enterprise Applications",
         authors: ["Prof. Kevin Lee", "Dr. Jennifer White"],
@@ -126,7 +126,7 @@ export default function BrowsePage() {
   const recommendations = useMemo(
     () => [
       {
-        id: 1,
+        id: "1",
         title: "Deep Learning for Flutter Development in Mobile Application",
         authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
         year: "2024",
@@ -136,7 +136,7 @@ export default function BrowsePage() {
         decoration: "flutter",
       },
       {
-        id: 2,
+        id: "2",
         title: "Deep Learning for UX/UI Design in Web Application",
         authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
         year: "2024",
@@ -146,7 +146,7 @@ export default function BrowsePage() {
         decoration: "ui-ux",
       },
       {
-        id: 3,
+        id: "3",
         title: "Deep Learning for Medical Image Analysis",
         authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
         year: "2024",
@@ -155,7 +155,7 @@ export default function BrowsePage() {
         decoration: "blockchain",
       },
       {
-        id: 4,
+        id: "4",
         title: "Deep Learning for Medical Image Analysis",
         authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
         year: "2024",
@@ -166,7 +166,7 @@ export default function BrowsePage() {
         decoration: "devops",
       },
       {
-        id: 5,
+        id: "5",
         title: "Deep Learning for Medical Image Analysis",
         authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
         year: "2024",
@@ -177,7 +177,7 @@ export default function BrowsePage() {
         decoration: "devops",
       },
       {
-        id: 6,
+        id: "6",
         title: "Deep Learning for Medical Image Analysis",
         authors: ["Dr. Anna Chen", "Prof. Mark Johnson"],
         year: "2024",
@@ -193,7 +193,7 @@ export default function BrowsePage() {
   const featuredResearchers = useMemo(
     () => [
       {
-        id: 1,
+        id: "1",
         name: "Mr. But SeavThong",
         field: "Quantum Computing",
         institution: "MIT",
@@ -202,7 +202,7 @@ export default function BrowsePage() {
         avatar: "/memberTeam/BUTSEAVTHONG.jpg",
       },
       {
-        id: 2,
+        id: "2",
         name: "Mr. Kry Sobothty",
         field: "Machine Learning",
         institution: "Stanford",
@@ -211,7 +211,7 @@ export default function BrowsePage() {
         avatar: "/memberTeam/KRYSOBOTHTY.jpg",
       },
       {
-        id: 3,
+        id: "3",
         name: "Ms. Chim Theara",
         field: "Climate Science",
         institution: "UC Berkeley",
@@ -223,7 +223,7 @@ export default function BrowsePage() {
     []
   );
 
-  const toggleFavorite = (id: number) => {
+  const toggleFavorite = (id: string) => {
     console.log("Toggling favorite for:", id);
   };
 

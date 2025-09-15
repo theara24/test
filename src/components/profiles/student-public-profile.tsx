@@ -18,7 +18,7 @@ import {
   User,
   GraduationCap,
 } from 'lucide-react';
-import HorizontalCard from '@/components/card/HorizontalCard.tsx';
+import HorizontalCard from '@/components/card/HorizontalCard';
 
 interface StudentPublicProfileProps {
   student: {
@@ -282,7 +282,7 @@ export function StudentPublicProfile({ student }: StudentPublicProfileProps) {
                 {student.publishedPapers.map((paper, index) => (
                   <HorizontalCard
                     key={index}
-                    id={index} // Use index as id (number)
+                    id={index.toString()} // Ensure id is a string
                     title={paper.title}
                     authors={[student.name]} // Placeholder author
                     journal="IPUB Academic Platform" // Placeholder journal
@@ -291,7 +291,6 @@ export function StudentPublicProfile({ student }: StudentPublicProfileProps) {
                     abstract="No abstract available." // Placeholder abstract
                     tags={student.researchInterests.slice(0, 2)} // Use research interests as tags
                     image="https://idpdefault.s3.ap-south-1.amazonaws.com/589465a620a8be4fd4220240116115232.jpg" // Placeholder image
-                    link={paper.link}
                   />
                 ))}
               </div>
