@@ -4,12 +4,45 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import { useTranslation } from "next-i18next";
 import HorizontalCard from "@/components/card/HorizontalCard";
+import { useGetPublishedPapersQuery } from "@/feature/apiSlice/paperApi";
+import { Paper } from "@/types/paperType";
 
 // Translated categories and popular searches will be fetched from translation files
 export default function BrowsePage() {
   const { t } = useTranslation("common");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [currentPage, setCurrentPage] = useState(0);
+  const [pageSize] = useState(12);
+
+  // Fetch papers from API
+  const {
+    data: papersResponse,
+    error: papersError,
+    isLoading: papersLoading,
+    isSuccess: papersSuccess,
+  } = useGetPublishedPapersQuery({
+    page: currentPage,
+    size: pageSize,
+  });
+
+  // Transform API data to match UI expectations
+  const apiPapers = useMemo(() => {
+    if (!papersResponse?.papers?.content) return [];
+    
+    return papersResponse.papers.content.map((paper: Paper) => ({
+      id: paper.uuid,
+      title: paper.title,
+      authors: [`Author ${paper.authorUuid.slice(0, 8)}`], // You may want to fetch actual author names
+      journal: "Unknown Journal", // Not available in current API response
+      year: new Date(paper.publishedAt || paper.createdAt).getFullYear().toString(),
+      views: "0", // Not available in current API response
+      thumbnail: paper.thumbnailUrl || "/subject-logo/default.png",
+      snippet: paper.abstractText,
+      tags: paper.categoryNames || [],
+      isFavorited: false,
+    }));
+  }, [papersResponse]);
 
   // Categories and popular searches from translation files
   const categories = [
@@ -278,19 +311,25 @@ export default function BrowsePage() {
   // Filter search results based on query and category
   const filteredResults = useMemo(() => {
     console.log(
-      "Filtering with query:",
+      "🔍 Browse Page - Filtering with query:",
       searchQuery,
       "category:",
-      selectedCategory
+      selectedCategory,
+      "API papers count:",
+      apiPapers.length
     );
-    return searchResults.filter((result) => {
+    
+    // Use API data if available, otherwise fall back to static data
+    const dataToFilter = apiPapers.length > 0 ? apiPapers : searchResults;
+    
+    return dataToFilter.filter((result) => {
       const matchesQuery =
         !searchQuery ||
         result.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         result.authors.some((author) =>
           author.toLowerCase().includes(searchQuery.toLowerCase())
         ) ||
-        result.journal.toLowerCase().includes(searchQuery.toLowerCase());
+        (result.journal && result.journal.toLowerCase().includes(searchQuery.toLowerCase()));
 
       const matchesCategory =
         !selectedCategory ||
@@ -303,7 +342,7 @@ export default function BrowsePage() {
 
       return matchesQuery && matchesCategory;
     });
-  }, [searchQuery, selectedCategory, t, searchResults]); // Added searchResults to dependencies
+  }, [searchQuery, selectedCategory, t, apiPapers, searchResults]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -391,28 +430,94 @@ export default function BrowsePage() {
                 </span>
               </div>
 
-              <div className="space-y-6">
-                {filteredResults.map((result) => (
-                  <HorizontalCard
-                    id={result.id}
-                    key={result.id}
-                    title={result.title}
-                    authors={result.authors}
-                    journal={result.journal}
-                    year={result.year}
-                    citations={result.views}
-                    abstract={result.snippet}
-                    tags={result.tags.map((tag) => tag.replace("#", ""))}
-                    image={result.thumbnail}
-                    isBookmarked={result.isFavorited}
-                    authorImage={result.thumbnail}
-                    onDownloadPDF={() =>
-                      console.log("Download PDF:", result.id)
-                    }
-                    onToggleBookmark={() => toggleFavorite(result.id)}
-                  />
-                ))}
+              {/* API Debug Info */}
+              <div className="bg-muted p-4 rounded-lg mb-6 border border-border" suppressHydrationWarning>
+                <h3 className="font-semibold text-foreground mb-2">📊 API Status:</h3>
+                <div className="text-small-text text-foreground space-y-1">
+                  <div>Status: <span className={papersLoading ? "text-yellow-600" : papersSuccess ? "text-green-600" : "text-red-600"}>
+                    {papersLoading ? "Loading..." : papersSuccess ? "Success" : "Error"}
+                  </span></div>
+                  <div>Papers from API: {apiPapers.length}</div>
+                  <div>Total Available: {papersResponse?.papers?.totalElements || 0}</div>
+                  <div>Current Page: {currentPage + 1} of {papersResponse?.papers?.totalPages || 1}</div>
+                  {papersError && <div className="text-red-600">Error: {JSON.stringify(papersError)}</div>}
+                </div>
               </div>
+
+              {papersLoading ? (
+                <div className="space-y-6">
+                  {[...Array(3)].map((_, index) => (
+                    <div key={index} className="bg-card rounded-lg border border-border p-6 animate-pulse">
+                      <div className="flex space-x-4">
+                        <div className="w-24 h-24 bg-muted rounded"></div>
+                        <div className="flex-1 space-y-2">
+                          <div className="h-4 bg-muted rounded w-3/4"></div>
+                          <div className="h-3 bg-muted rounded w-1/2"></div>
+                          <div className="h-3 bg-muted rounded w-2/3"></div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : papersError ? (
+                <div className="text-center py-12">
+                  <div className="text-red-600 mb-2">⚠️ Error loading papers</div>
+                  <p className="text-foreground">{JSON.stringify(papersError)}</p>
+                </div>
+              ) : filteredResults.length > 0 ? (
+                <>
+                  <div className="space-y-6">
+                    {filteredResults.map((result) => (
+                      <HorizontalCard
+                        id={result.id}
+                        key={result.id}
+                        title={result.title}
+                        authors={result.authors}
+                        journal={result.journal || "Unknown Journal"}
+                        year={result.year}
+                        citations={result.views}
+                        abstract={result.snippet}
+                        tags={result.tags.map((tag) => tag.replace("#", ""))}
+                        image={result.thumbnail}
+                        isBookmarked={result.isFavorited}
+                        authorImage={result.thumbnail}
+                        onDownloadPDF={() =>
+                          console.log("Download PDF:", result.id)
+                        }
+                        onToggleBookmark={() => toggleFavorite(result.id)}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Pagination Controls */}
+                  {papersResponse?.papers?.totalPages && papersResponse.papers.totalPages > 1 && (
+                    <div className="flex justify-center items-center space-x-4 mt-8">
+                      <button
+                        onClick={() => setCurrentPage(Math.max(0, currentPage - 1))}
+                        disabled={currentPage === 0}
+                        className="px-4 py-2 bg-secondary text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-secondary-hover"
+                      >
+                        Previous
+                      </button>
+                      <span className="text-foreground">
+                        Page {currentPage + 1} of {papersResponse.papers.totalPages}
+                      </span>
+                      <button
+                        onClick={() => setCurrentPage(Math.min(papersResponse.papers.totalPages - 1, currentPage + 1))}
+                        disabled={currentPage >= papersResponse.papers.totalPages - 1}
+                        className="px-4 py-2 bg-secondary text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-secondary-hover"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="text-center py-12">
+                  <div className="text-foreground mb-2">📄 No papers found</div>
+                  <p className="text-foreground">Try adjusting your search or filters</p>
+                </div>
+              )}
             </div>
 
             {/* Right Column - Filters */}

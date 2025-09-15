@@ -57,7 +57,7 @@ export default function NavbarGuest() {
   ];
 
   return (
-      <nav className="fixed top-14 left-0 w-full z-40 border-b bg-background border-border py-2 shadow-md">
+      <nav className="fixed top-14 left-0 w-full z-40 border-b bg-background/95 backdrop-blur-sm border-border py-2 shadow-md transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
           <Link href="/" className="inline-block">
             <Image
@@ -76,10 +76,10 @@ export default function NavbarGuest() {
                 <Link
                     key={idx}
                     href={link.path}
-                    className={`transition ${
+                    className={`transition-all duration-200 ${
                         pathname === link.path
-                            ? 'text-accent font-semibold'
-                            : 'text-foreground hover:text-accent'
+                            ? 'text-accent font-semibold border-b-2 border-accent pb-1'
+                            : 'text-foreground hover:text-accent hover:scale-105'
                     }`}
                 >
                   {link.name}
@@ -137,8 +137,9 @@ export default function NavbarGuest() {
         </div>
 
         {/* Mobile menu */}
-        {mobileOpen && (
-            <div className="md:hidden border-t border-border bg-background">
+        <div className={`md:hidden border-t border-border bg-background/95 backdrop-blur-sm transition-all duration-300 ease-in-out ${
+          mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'
+        }`}>
               <div className="px-4 py-3 flex flex-col gap-3">
                 {navLinks.map((link, idx) => (
                     <Link
@@ -188,8 +189,7 @@ export default function NavbarGuest() {
                   </Button>
                 </div>
               </div>
-            </div>
-        )}
+        </div>
       </nav>
   );
 }

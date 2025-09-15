@@ -2,19 +2,26 @@
 export type UserRole = "admin" | "mentor" | "student" | "public"
 
 export interface User {
-  id: string
+  slug: string
+  uuid: string
+  userName: string
+  gender: string | null
   email: string
-  name: string
-  role: UserRole
-  title?: string
-  department?: string
-  university?: string
-  bio?: string
-  researchInterests?: string[]
-  profilePicture?: string
-  isActive: boolean
-  createdAt: string
-  lastLogin?: string
+  fullName: string
+  firstName: string
+  lastName: string
+  imageUrl: string | null
+  status: string | null
+  createDate: string
+  updateDate: string
+  bio: string | null
+  address: string | null
+  contactNumber: string | null
+  telegramId: string | null
+  isUser: boolean
+  isAdmin: boolean
+  isStudent: boolean
+  isAdvisor: boolean
 }
 
 export interface AuthState {
@@ -31,54 +38,92 @@ export async function signIn(email: string, password: string): Promise<{ user: U
   // Mock user data based on email for demo purposes
   const mockUsers: Record<string, User> = {
     "admin@ipub.com": {
-      id: "1",
+      slug: "admin-user",
+      uuid: "1",
+      userName: "admin001",
+      gender: null,
       email: "admin@ipub.com",
-      name: "Admin User",
-      role: "admin",
-      title: "Platform Administrator",
-      isActive: true,
-      createdAt: "2024-01-01",
-      lastLogin: new Date().toISOString(),
+      fullName: "Admin User",
+      firstName: "Admin",
+      lastName: "User",
+      imageUrl: null,
+      status: "active",
+      createDate: "2024-01-01",
+      updateDate: "2024-01-01",
+      bio: null,
+      address: null,
+      contactNumber: null,
+      telegramId: null,
+      isUser: true,
+      isAdmin: true,
+      isStudent: false,
+      isAdvisor: false,
     },
     "mentor@ipub.com": {
-      id: "2",
+      slug: "dr-sarah-chen",
+      uuid: "2",
+      userName: "sarahchen",
+      gender: "female",
       email: "mentor@ipub.com",
-      name: "Dr. Sarah Chen",
-      role: "mentor",
-      title: "Professor of Computer Science",
-      department: "Computer Science",
-      university: "Tech University",
+      fullName: "Dr. Sarah Chen",
+      firstName: "Sarah",
+      lastName: "Chen",
+      imageUrl: null,
+      status: "active",
+      createDate: "2024-01-01",
+      updateDate: "2024-01-01",
       bio: "Expert in machine learning and AI research",
-      researchInterests: ["Machine Learning", "AI", "Data Science"],
-      isActive: true,
-      createdAt: "2024-01-01",
-      lastLogin: new Date().toISOString(),
+      address: null,
+      contactNumber: null,
+      telegramId: null,
+      isUser: true,
+      isAdmin: false,
+      isStudent: false,
+      isAdvisor: true,
     },
     "student@ipub.com": {
-      id: "3",
+      slug: "john-smith",
+      uuid: "3",
+      userName: "johnsmith",
+      gender: "male",
       email: "student@ipub.com",
-      name: "John Smith",
-      role: "student",
-      title: "Graduate Student",
-      department: "Computer Science",
-      university: "Tech University",
+      fullName: "John Smith",
+      firstName: "John",
+      lastName: "Smith",
+      imageUrl: null,
+      status: "active",
+      createDate: "2024-01-01",
+      updateDate: "2024-01-01",
       bio: "PhD candidate researching neural networks",
-      researchInterests: ["Deep Learning", "Computer Vision"],
-      isActive: true,
-      createdAt: "2024-01-01",
-      lastLogin: new Date().toISOString(),
+      address: null,
+      contactNumber: null,
+      telegramId: null,
+      isUser: true,
+      isAdmin: false,
+      isStudent: true,
+      isAdvisor: false,
     },
     "user@ipub.com": {
-      id: "4",
+      slug: "jane-doe",
+      uuid: "4",
+      userName: "janedoe",
+      gender: "female",
       email: "user@ipub.com",
-      name: "Jane Doe",
-      role: "public",
-      title: "Independent Researcher",
+      fullName: "Jane Doe",
+      firstName: "Jane",
+      lastName: "Doe",
+      imageUrl: null,
+      status: "active",
+      createDate: "2024-01-01",
+      updateDate: "2024-01-01",
       bio: "Passionate about AI ethics and research",
-      researchInterests: ["AI Ethics", "Philosophy"],
-      isActive: true,
-      createdAt: "2024-01-01",
-      lastLogin: new Date().toISOString(),
+      address: null,
+      contactNumber: null,
+      telegramId: null,
+      isUser: true,
+      isAdmin: false,
+      isStudent: false,
+      isAdvisor: false,
     },
   }
 
@@ -89,7 +134,7 @@ export async function signIn(email: string, password: string): Promise<{ user: U
 
   return {
     user,
-    token: `mock-jwt-token-${user.id}`,
+    token: `mock-jwt-token-${user.uuid}`,
   }
 }
 
@@ -106,20 +151,31 @@ export async function signUp(data: {
   await new Promise((resolve) => setTimeout(resolve, 1000))
 
   const user: User = {
-    id: Math.random().toString(36).substr(2, 9),
+    slug: data.name.toLowerCase().replace(/\s+/g, '-'),
+    uuid: Math.random().toString(36).substr(2, 9),
+    userName: data.name.toLowerCase().replace(/\s+/g, ''),
+    gender: null,
     email: data.email,
-    name: data.name,
-    role: data.role,
-    title: data.title,
-    department: data.department,
-    university: data.university,
-    isActive: true,
-    createdAt: new Date().toISOString(),
+    fullName: data.name,
+    firstName: data.name.split(' ')[0] || '',
+    lastName: data.name.split(' ').slice(1).join(' ') || '',
+    imageUrl: null,
+    status: 'active',
+    createDate: new Date().toISOString().split('T')[0],
+    updateDate: new Date().toISOString().split('T')[0],
+    bio: null,
+    address: null,
+    contactNumber: null,
+    telegramId: null,
+    isUser: true,
+    isAdmin: data.role === 'admin',
+    isStudent: data.role === 'student',
+    isAdvisor: data.role === 'mentor',
   }
 
   return {
     user,
-    token: `mock-jwt-token-${user.id}`,
+    token: `mock-jwt-token-${user.uuid}`,
   }
 }
 
@@ -141,54 +197,92 @@ export async function getCurrentUser(token: string): Promise<User | null> {
   const userId = token.replace("mock-jwt-token-", "")
   const mockUsers: Record<string, User> = {
     "1": {
-      id: "1",
+      slug: "admin-user",
+      uuid: "1",
+      userName: "admin001",
+      gender: null,
       email: "admin@ipub.com",
-      name: "Admin User",
-      role: "admin",
-      title: "Platform Administrator",
-      isActive: true,
-      createdAt: "2024-01-01",
-      lastLogin: new Date().toISOString(),
+      fullName: "Admin User",
+      firstName: "Admin",
+      lastName: "User",
+      imageUrl: null,
+      status: "active",
+      createDate: "2024-01-01",
+      updateDate: "2024-01-01",
+      bio: null,
+      address: null,
+      contactNumber: null,
+      telegramId: null,
+      isUser: true,
+      isAdmin: true,
+      isStudent: false,
+      isAdvisor: false,
     },
     "2": {
-      id: "2",
+      slug: "dr-sarah-chen",
+      uuid: "2",
+      userName: "sarahchen",
+      gender: "female",
       email: "mentor@ipub.com",
-      name: "Dr. Sarah Chen",
-      role: "mentor",
-      title: "Professor of Computer Science",
-      department: "Computer Science",
-      university: "Tech University",
+      fullName: "Dr. Sarah Chen",
+      firstName: "Sarah",
+      lastName: "Chen",
+      imageUrl: null,
+      status: "active",
+      createDate: "2024-01-01",
+      updateDate: "2024-01-01",
       bio: "Expert in machine learning and AI research",
-      researchInterests: ["Machine Learning", "AI", "Data Science"],
-      isActive: true,
-      createdAt: "2024-01-01",
-      lastLogin: new Date().toISOString(),
+      address: null,
+      contactNumber: null,
+      telegramId: null,
+      isUser: true,
+      isAdmin: false,
+      isStudent: false,
+      isAdvisor: true,
     },
     "3": {
-      id: "3",
+      slug: "john-smith",
+      uuid: "3",
+      userName: "johnsmith",
+      gender: "male",
       email: "student@ipub.com",
-      name: "John Smith",
-      role: "student",
-      title: "Graduate Student",
-      department: "Computer Science",
-      university: "Tech University",
+      fullName: "John Smith",
+      firstName: "John",
+      lastName: "Smith",
+      imageUrl: null,
+      status: "active",
+      createDate: "2024-01-01",
+      updateDate: "2024-01-01",
       bio: "PhD candidate researching neural networks",
-      researchInterests: ["Deep Learning", "Computer Vision"],
-      isActive: true,
-      createdAt: "2024-01-01",
-      lastLogin: new Date().toISOString(),
+      address: null,
+      contactNumber: null,
+      telegramId: null,
+      isUser: true,
+      isAdmin: false,
+      isStudent: true,
+      isAdvisor: false,
     },
     "4": {
-      id: "4",
+      slug: "jane-doe",
+      uuid: "4",
+      userName: "janedoe",
+      gender: "female",
       email: "user@ipub.com",
-      name: "Jane Doe",
-      role: "public",
-      title: "Independent Researcher",
+      fullName: "Jane Doe",
+      firstName: "Jane",
+      lastName: "Doe",
+      imageUrl: null,
+      status: "active",
+      createDate: "2024-01-01",
+      updateDate: "2024-01-01",
       bio: "Passionate about AI ethics and research",
-      researchInterests: ["AI Ethics", "Philosophy"],
-      isActive: true,
-      createdAt: "2024-01-01",
-      lastLogin: new Date().toISOString(),
+      address: null,
+      contactNumber: null,
+      telegramId: null,
+      isUser: true,
+      isAdmin: false,
+      isStudent: false,
+      isAdvisor: false,
     },
   }
 

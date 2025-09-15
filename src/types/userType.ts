@@ -20,3 +20,35 @@ export interface UserProfile {
   isStudent: boolean;
   isAdvisor: boolean;
 }
+
+// Alias for consistency with API endpoints
+export type User = UserProfile;
+
+// Response type wrappers
+export interface GetUsersResponse {
+  users: User[];
+  total?: number;
+}
+
+export interface GetUserByIdResponse {
+  user: User;
+}
+
+export interface GetUsersByRoleResponse {
+  users: User[];
+  total?: number;
+}
+
+export interface GetUserBySlugResponse {
+  users: User[];
+}
+
+// User role types
+export type UserRole = 'student' | 'mentor' | 'admin' | 'user';
+
+// User filter types
+export interface UserFilters {
+  role?: UserRole;
+  search?: string;
+  isActive?: boolean;
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, use } from 'react';
+import { useGetPaperByIdQuery, useGetUserByIdQuery, useGetPublishedPapersQuery } from '@/feature/apiSlice/paperApi';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -18,11 +19,7 @@ import {
   Eye,
   MessageSquare,
   Calendar,
-  User,
   Star,
-  BookOpen,
-  Clock,
-  FileText,
   Share2,
   Bookmark,
   ChevronLeft,
@@ -31,97 +28,37 @@ import {
   Reply,
   Link as LinkIcon,
   MoreHorizontal,
+  ArrowLeft,
 } from 'lucide-react';
 import Link from 'next/link';
-import VerticalCard from '@/components/card/verticalCard';
-import { Document, Page, pdfjs } from 'react-pdf';
+import Loading from '@/app/Loading';
+import PaperCard from '@/components/card/PaperCard';
+import dynamic from 'next/dynamic';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
 
-// Set up the PDF.js worker
-pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+// Dynamically import react-pdf components to avoid SSR issues
+const Document = dynamic(
+  () => import('react-pdf').then((mod) => ({ default: mod.Document })),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="text-center text-muted-foreground py-8">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-2"></div>
+        Loading PDF viewer...
+      </div>
+    ),
+  }
+);
 
-const paperData = {
-  id: 1,
-  title: 'Deep Learning Fundamentals: A Comprehensive Guide to Neural Networks',
-  author: 'Dr. Sarah Chen',
-  authorBio:
-    'Professor of Computer Science at Stanford University, specializing in machine learning and artificial intelligence.',
-  mentor: 'Prof. Michael Rodriguez',
-  publishDate: '2024-01-15',
-  category: 'Machine Learning',
-  subcategory: 'Deep Learning',
-  downloads: 1247,
-  views: 3421,
-  comments: 23,
-  rating: 4.8,
-  citations: 45,
-  pages: 67,
-  fileSize: '2.4 MB',
-  language: 'English',
-  keywords: [
-    'Deep Learning',
-    'Neural Networks',
-    'AI',
-    'Machine Learning',
-    'Backpropagation',
-    'CNN',
-    'RNN',
-  ],
-  abstract:
-    'This comprehensive guide explores the fundamental concepts of deep learning, covering neural network architectures, training methodologies, and practical applications in various domains. The paper provides both theoretical foundations and practical implementations, making it suitable for researchers and practitioners alike.',
-  difficulty: 'Intermediate',
-  readTime: 45,
-  featured: true,
-  doi: '10.1000/182',
-  license: 'Creative Commons',
-  pdfUrl: '/papers/sample.pdf', // Updated to standard public path
-};
+const Page = dynamic(
+  () => import('react-pdf').then((mod) => ({ default: mod.Page })),
+  {
+    ssr: false,
+  }
+);
 
-const relatedPapers = [
-  {
-    id: 2,
-    title: 'Advanced Neural Network Architectures',
-    authors: ['Dr. Michael Chen'],
-    journal: 'IEEE Transactions',
-    year: '2024',
-    citations: '892',
-    abstract:
-      'This paper explores advanced neural network architectures for improved performance in complex tasks.',
-    tags: ['Neural Networks', 'AI'],
-    image:
-      'https://idpdefault.s3.ap-south-1.amazonaws.com/589465a620a8be4fd4220240116115232.jpg',
-    isBookmarked: false,
-  },
-  {
-    id: 3,
-    title: 'Machine Learning in Practice',
-    authors: ['Prof. Emily Watson'],
-    journal: 'ACM Computing Surveys',
-    year: '2024',
-    citations: '654',
-    abstract:
-      'A practical guide to implementing machine learning algorithms in real-world applications.',
-    tags: ['Machine Learning', 'Applications'],
-    image:
-      'https://picnie-data.s3.ap-south-1.amazonaws.com/templates_output_images/new_7178_230917084321.jpg',
-    isBookmarked: true,
-  },
-  {
-    id: 4,
-    title: 'AI Ethics and Responsible Development',
-    authors: ['Dr. James Liu'],
-    journal: 'Ethics in AI Journal',
-    year: '2024',
-    citations: '743',
-    abstract:
-      'An exploration of ethical considerations in AI development and deployment.',
-    tags: ['AI Ethics', 'Responsible AI'],
-    image:
-      'https://storage.googleapis.com/bukas-website-v3-prd/website_v3/images/Article_Image_College_Courses_x_Computer_and_I.width-800.png',
-    isBookmarked: false,
-  },
-];
+// Static data removed - now using real API data
 
 interface Comment {
   id: number;
@@ -208,7 +145,8 @@ export default function PaperDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
-  console.log('Paper ID:', id);
+  
+  // All useState hooks must be at the top level, before any conditional logic
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [numPages, setNumPages] = useState<number | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
@@ -242,28 +180,79 @@ export default function PaperDetailPage({
   }>({});
   const [editingCommentId, setEditingCommentId] = useState<number | null>(null);
   const [editCommentContent, setEditCommentContent] = useState('');
+  
+  // Set up PDF.js worker when component mounts
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      import('react-pdf').then((pdfjs) => {
+        pdfjs.pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.pdfjs.version}/build/pdf.worker.min.mjs`;
+      });
+    }
+  }, []);
+  
+  // Fetch paper data using RTK Query - all hooks must be before conditionals
+  const { data: paper, isLoading: paperLoading, error: paperError } = useGetPaperByIdQuery(id);
+  const { data: author, isLoading: authorLoading } = useGetUserByIdQuery(paper?.authorUuid || '', {
+    skip: !paper?.authorUuid,
+  });
+  
+  // Fetch related papers (similar papers)
+  const { data: relatedPapersData } = useGetPublishedPapersQuery({ page: 0, size: 3 });
+  const relatedPapers = relatedPapersData?.papers?.content?.filter(p => p.uuid !== id)?.slice(0, 3) || [];
+  
+  // useEffect must also be before conditionals
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+  
+  // Loading and error states - now after all hooks
+  if (paperLoading) return <Loading />;
+  
+  if (paperError || !paper) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[400px] space-y-4">
+        <p className="text-red-500 text-center text-lg">Failed to load paper</p>
+        <Link href="/papers">
+          <Button variant="outline">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Papers
+          </Button>
+        </Link>
+      </div>
+    );
+  }
 
   const handleDownloadPDF = () => {
-    console.log('Downloading PDF for paper:', paperData.id);
+    console.log('Downloading PDF for paper:', paper?.uuid);
     const link = document.createElement('a');
-    link.href = paperData.pdfUrl;
-    link.download = `${paperData.title}.pdf`;
+    link.href = paper?.fileUrl || '';
+    link.download = `${paper?.title || 'paper'}.pdf`;
     link.target = '_blank';
     link.click();
   };
 
   const handleViewPDFInNewTab = () => {
-    window.open(paperData.pdfUrl, '_blank');
+    if (paper?.fileUrl) {
+      window.open(paper.fileUrl, '_blank');
+    }
   };
 
   const handleToggleBookmark = () => {
     setIsBookmarked(!isBookmarked);
-    console.log('Toggling bookmark for paper:', paperData.id);
+    console.log('Toggling bookmark for paper:', paper?.uuid);
+  };
+  
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
   };
 
   const handleShare = (platform: string) => {
     const url = window.location.href;
-    const title = paperData.title;
+    const title = paper?.title || 'Paper';
     let shareUrl = '';
     switch (platform) {
       case 'twitter':
@@ -291,7 +280,7 @@ export default function PaperDetailPage({
       default:
         return;
     }
-    console.log(`Sharing paper ${paperData.id} on ${platform}`);
+    console.log(`Sharing paper ${paper?.uuid} on ${platform}`);
   };
 
   const handleAddComment = () => {
@@ -434,21 +423,19 @@ export default function PaperDetailPage({
     setPageNumber((prev) => (numPages ? Math.min(prev + 1, numPages) : prev));
   };
 
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-6 sm:py-8 max-w-6xl">
         <div className="space-y-6">
-          {/* Breadcrumb */}
+          {/* Back Button */}
           <div className="flex items-center mt-10 gap-2 text-sm text-muted-foreground">
-            <Link href="/browse" className="hover:text-foreground">
-              Browse
+            <Link href="/papers" className="hover:text-foreground flex items-center gap-2">
+              <ArrowLeft className="h-4 w-4" />
+              Back to Papers
             </Link>
             <span>/</span>
-            <span>{paperData.category}</span>
+            <span>{paper.categoryNames?.[0] || 'Research'}</span>
             <span>/</span>
             <span className="text-foreground">Paper Details</span>
           </div>
@@ -458,17 +445,14 @@ export default function PaperDetailPage({
             <div className="flex-1 space-y-4">
               <div className="flex items-start gap-3">
                 <h1 className="text-2xl sm:text-3xl font-bold text-foreground leading-tight">
-                  {paperData.title}
+                  {paper.title}
                 </h1>
-                {paperData.featured && (
-                  <Badge
-                    variant="default"
-                    className="bg-yellow-500 hover:bg-yellow-600 flex-shrink-0"
-                  >
-                    <Star className="h-3 w-3 mr-1" />
-                    Featured
-                  </Badge>
-                )}
+                <Badge
+                  variant={paper.isApproved ? 'default' : 'secondary'}
+                  className="flex-shrink-0"
+                >
+                  {paper.status}
+                </Badge>
               </div>
 
               <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
@@ -476,47 +460,41 @@ export default function PaperDetailPage({
                   <Avatar className="h-6 w-6">
                     <AvatarImage
                       src="/placeholder.svg"
-                      alt={paperData.author}
+                      alt={author?.name || 'Author'}
                     />
                     <AvatarFallback className="text-xs">
-                      {paperData.author
+                      {(author?.name || 'A')
                         .split(' ')
                         .map((n) => n[0])
                         .join('')}
                     </AvatarFallback>
                   </Avatar>
-                  <Link
-                    href={`/students/${id}`}
-                    className="hover:text-foreground"
-                  >
-                    {paperData.author}
-                  </Link>
-                </div>
-                <div className="flex items-center gap-1">
-                  <User className="h-4 w-4" />
-                  <span>Mentor: {paperData.mentor}</span>
+                  <span className="hover:text-foreground">
+                    {authorLoading ? 'Loading...' : author?.name || 'Unknown Author'}
+                  </span>
                 </div>
                 <div className="flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
-                  <span>{paperData.publishDate}</span>
+                  <span>Published: {formatDate(paper?.publishedAt || paper?.createdAt || new Date().toISOString())}</span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" />
-                  <span>{paperData.readTime} min read</span>
+                  <Calendar className="h-4 w-4" />
+                  <span>Submitted: {formatDate(paper?.submittedAt || new Date().toISOString())}</span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="secondary">{paperData.category}</Badge>
-                <Badge variant="outline">{paperData.subcategory}</Badge>
-                <Badge variant="outline">{paperData.difficulty}</Badge>
+                {(paper.categoryNames || []).map((category, index) => (
+                  <Badge key={index} variant="secondary">
+                    {category}
+                  </Badge>
+                ))}
+                <Badge variant={paper.isApproved ? 'default' : 'outline'}>
+                  {paper.isApproved ? 'Approved' : 'Pending'}
+                </Badge>
                 <div className="flex items-center gap-1">
-                  <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                  <span className="text-sm font-medium">
-                    {paperData.rating}
-                  </span>
                   <span className="text-sm text-muted-foreground">
-                    ({comments.length} reviews)
+                    ({comments.length} comments)
                   </span>
                 </div>
               </div>
@@ -611,20 +589,20 @@ export default function PaperDetailPage({
                     </CardHeader>
                     <CardContent>
                       <p className="text-muted-foreground leading-relaxed">
-                        {paperData.abstract}
+                        {paper?.abstractText || 'No abstract available.'}
                       </p>
                     </CardContent>
                   </Card>
 
                   <Card>
                     <CardHeader>
-                      <CardTitle>Keywords</CardTitle>
+                      <CardTitle>Categories</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="flex flex-wrap gap-2">
-                        {paperData.keywords.map((keyword, index) => (
+                        {(paper.categoryNames || []).map((category, index) => (
                           <Badge key={index} variant="outline">
-                            {keyword}
+                            {category}
                           </Badge>
                         ))}
                       </div>
@@ -673,7 +651,7 @@ export default function PaperDetailPage({
                         <div className="relative bg-card rounded-lg overflow-hidden">
                           <div className="border border-border rounded-lg p-4">
                             <Document
-                              file={paperData.pdfUrl}
+                              file={paper?.fileUrl}
                               onLoadSuccess={onDocumentLoadSuccess}
                               onLoadError={onDocumentLoadError}
                               className="flex justify-center"
@@ -1075,24 +1053,23 @@ export default function PaperDetailPage({
                       <div>
                         <h4 className="font-medium mb-2">APA Citation</h4>
                         <div className="p-3 bg-muted rounded-lg text-sm font-mono">
-                          {paperData.author} (
-                          {new Date(paperData.publishDate).getFullYear()}).{' '}
-                          {paperData.title}. <em>IPUB Academic Platform</em>.
-                          DOI: {paperData.doi}
+                          {author?.name || 'Unknown Author'} (
+                          {new Date(paper.publishedAt || paper.createdAt).getFullYear()}).{' '}
+                          {paper.title}. <em>IPUB Academic Platform</em>.
                         </div>
                       </div>
                       <div>
                         <h4 className="font-medium mb-2">BibTeX</h4>
                         <div className="p-3 bg-muted rounded-lg text-sm font-mono">
-                          @article{'{chen2024deep,'}
+                          @article{'{'}paper{paper.uuid?.slice(0, 8)},{'}'},
                           <br />
-                          &nbsp;&nbsp;title={'{'} {paperData.title} {'}'},<br />
-                          &nbsp;&nbsp;author={'{'} {paperData.author} {'}'},
+                          &nbsp;&nbsp;title={'{'} {paper.title} {'}'},<br />
+                          &nbsp;&nbsp;author={'{'} {author?.name || 'Unknown Author'} {'}'},
                           <br />
                           &nbsp;&nbsp;year={'{'}{' '}
-                          {new Date(paperData.publishDate).getFullYear()} {'}'},
+                          {new Date(paper.publishedAt || paper.createdAt).getFullYear()} {'}'},
                           <br />
-                          &nbsp;&nbsp;doi={'{'} {paperData.doi} {'}'}
+                          &nbsp;&nbsp;abstract={'{'} {paper.abstractText} {'}'}
                           <br />
                           {'}'}
                         </div>
@@ -1111,55 +1088,36 @@ export default function PaperDetailPage({
                 <CardContent className="space-y-3">
                   <div className="flex items-center justify-between text-sm">
                     <div className="flex items-center gap-2">
-                      <Download className="h-4 w-4 text-muted-foreground" />
-                      <span>Downloads</span>
-                    </div>
-                    <span className="font-medium">
-                      {paperData.downloads.toLocaleString()}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-2">
-                      <Eye className="h-4 w-4 text-muted-foreground" />
-                      <span>Views</span>
-                    </div>
-                    <span className="font-medium">
-                      {paperData.views.toLocaleString()}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-2">
-                      <BookOpen className="h-4 w-4 text-muted-foreground" />
-                      <span>Citations</span>
-                    </div>
-                    <span className="font-medium">{paperData.citations}</span>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-2">
                       <MessageSquare className="h-4 w-4 text-muted-foreground" />
                       <span>Comments</span>
                     </div>
                     <span className="font-medium">{comments.length}</span>
                   </div>
-                  <Separator />
                   <div className="flex items-center justify-between text-sm">
                     <div className="flex items-center gap-2">
-                      <FileText className="h-4 w-4 text-muted-foreground" />
-                      <span>Pages</span>
+                      <Calendar className="h-4 w-4 text-muted-foreground" />
+                      <span>Status</span>
                     </div>
-                    <span className="font-medium">{paperData.pages}</span>
+                    <Badge variant={paper.isApproved ? 'default' : 'secondary'}>
+                      {paper.status}
+                    </Badge>
+                  </div>
+                  <Separator />
+                  <div className="flex items-center justify-between text-sm">
+                    <span>Published</span>
+                    <span className="font-medium">{formatDate(paper.publishedAt || paper.createdAt)}</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <span>File Size</span>
-                    <span className="font-medium">{paperData.fileSize}</span>
+                    <span>Submitted</span>
+                    <span className="font-medium">{formatDate(paper.submittedAt)}</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <span>Language</span>
-                    <span className="font-medium">{paperData.language}</span>
+                    <span>Categories</span>
+                    <span className="font-medium">{paper.categoryNames?.length || 0}</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <span>License</span>
-                    <span className="font-medium">{paperData.license}</span>
+                    <span>Author ID</span>
+                    <span className="font-medium text-xs">{paper.authorUuid?.slice(0, 8) || 'Unknown'}...</span>
                   </div>
                 </CardContent>
               </Card>
@@ -1173,30 +1131,35 @@ export default function PaperDetailPage({
                     <Avatar className="h-12 w-12">
                       <AvatarImage
                         src="/placeholder.svg"
-                        alt={paperData.author}
+                        alt={author?.name || 'Author'}
                       />
                       <AvatarFallback>
-                        {paperData.author
+                        {(author?.name || 'A')
                           .split(' ')
                           .map((n) => n[0])
                           .join('')}
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <h4 className="font-medium">{paperData.author}</h4>
+                      <h4 className="font-medium">
+                        {authorLoading ? 'Loading...' : author?.name || 'Unknown Author'}
+                      </h4>
                       <p className="text-sm text-muted-foreground">Author</p>
                     </div>
                   </div>
-                  <p className="text-sm text-muted-foreground mb-3">
-                    {paperData.authorBio}
-                  </p>
+                  {author?.email && (
+                    <p className="text-sm text-muted-foreground mb-3">
+                      {author.email}
+                    </p>
+                  )}
                   <Button
                     variant="outline"
                     size="sm"
                     className="w-full bg-transparent"
                     asChild
+                    disabled={!author}
                   >
-                    <Link href={`/students/${id}`}>View Profile</Link>
+                    <Link href={`/users/${paper?.authorUuid || ''}`}>View Profile</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -1206,28 +1169,20 @@ export default function PaperDetailPage({
                   <CardTitle>Related Papers</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-6">
-                    {relatedPapers.map((paper) => (
-                      <VerticalCard
-                        key={paper.id}
-                        title={paper.title}
-                        authors={paper.authors}
-                        journal={paper.journal}
-                        year={paper.year}
-                        citations={paper.citations}
-                        abstract={paper.abstract}
-                        tags={paper.tags}
-                        image={paper.image}
-                        isBookmarked={paper.isBookmarked}
-                        paperId={paper.id.toString()}
-                        onDownloadPDF={() =>
-                          console.log('Download PDF:', paper.id)
-                        }
-                        onToggleBookmark={() =>
-                          console.log('Toggle bookmark:', paper.id)
-                        }
-                      />
-                    ))}
+                  <div className="space-y-4">
+                    {relatedPapers.length > 0 ? (
+                      relatedPapers.map((relatedPaper) => (
+                        <PaperCard
+                          key={relatedPaper.uuid}
+                          paper={relatedPaper}
+                          onDownloadPDF={() => window.open(relatedPaper.fileUrl, '_blank')}
+                          onToggleBookmark={() => console.log(`Toggle bookmark for paper ${relatedPaper.uuid}`)}
+                          isBookmarked={false}
+                        />
+                      ))
+                    ) : (
+                      <p className="text-muted-foreground">No related papers found.</p>
+                    )}
                   </div>
                 </CardContent>
               </Card>
