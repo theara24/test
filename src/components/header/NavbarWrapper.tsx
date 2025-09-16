@@ -1,5 +1,6 @@
 'use client';
 import { usePathname } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 import { useAuth } from '@/components/contexts/auth-context';
 import NavbarGuest from './NavbarGuest';
 import NavbarUser from './NavbarUser';
