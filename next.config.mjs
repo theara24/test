@@ -23,6 +23,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'scontent.fpnh10-1.fna.fbcdn.net' },
       // ✅ Add your new domain here
       { protocol: 'https', hostname: 'as1.ftcdn.net' },
+      { protocol: 'https', hostname: 's3.docuhub.me' },
     ],
   },
   webpack: (config) => {

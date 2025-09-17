@@ -4,13 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { Moon, Sun } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+// import { useTranslation } from 'react-i18next';
 import { Button } from '../ui/button';
 import Image from 'next/image';
 
 export default function NavbarGuest() {
   const pathname = usePathname();
-  const { t, i18n } = useTranslation('common');
+  // const { t, i18n } = useTranslation('common');
 
   const [mounted, setMounted] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -26,8 +26,7 @@ export default function NavbarGuest() {
     setIsDarkMode(initialDarkMode);
     document.documentElement.classList.toggle('dark', initialDarkMode);
 
-    if (i18n?.language) setCurrentLang(i18n.language as 'en' | 'kh');
-  }, [i18n]);
+  }, []);
 
   const toggleDarkMode = () => {
     const newMode = !isDarkMode;
@@ -37,23 +36,18 @@ export default function NavbarGuest() {
   };
 
   const toggleLanguage = async () => {
-    if (!mounted || !i18n?.changeLanguage) return;
+    if (!mounted) return;
     const newLang = currentLang === 'en' ? 'kh' : 'en';
-    try {
-      await i18n.changeLanguage(newLang);
-      setCurrentLang(newLang);
-    } catch (err) {
-      console.error('Failed to change language', err);
-    }
+    setCurrentLang(newLang);
   };
 
   if (!mounted) return null;
 
   const navLinks = [
-    { path: '/', name: t('home') },
-    { path: '/browse', name: t('browse') },
-    { path: '/about', name: t('about') },
-    { path: '/contact', name: t('contact') },
+    { path: '/', name: 'Home' },
+    { path: '/browse', name: 'Browse' },
+    { path: '/about', name: 'About' },
+    { path: '/contact', name: 'Contact' },
   ];
 
   return (
@@ -185,7 +179,7 @@ export default function NavbarGuest() {
                       asChild
                       className="bg-accent text-white hover:bg-accent/90 font-semibold"
                   >
-                    <Link href="/register">{t('signup')}</Link>
+                    <Link href="/register">Sign Up</Link>
                   </Button>
                 </div>
               </div>

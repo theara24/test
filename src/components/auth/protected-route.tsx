@@ -4,8 +4,8 @@ import type React from "react"
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { useAuth } from "@/components/contexts/auth-context"
-import { type UserRole, canAccessRoute } from "@/lib/auth"
+import { useSession } from "next-auth/react"
+import { type UserRole } from "@/lib/auth"
 
 interface ProtectedRouteProps {
   children: React.ReactNode
@@ -14,8 +14,11 @@ interface ProtectedRouteProps {
 }
 
 export default function ProtectedRoute({ children, requiredRole, redirectTo = "/login" }: ProtectedRouteProps) {
-  const { user, isLoading, isAuthenticated } = useAuth()
+  const { data: session, status } = useSession()
   const router = useRouter()
+  const isLoading = status === "loading"
+  const isAuthenticated = status === "authenticated"
+  const user = session?.user
 
   useEffect(() => {
     if (!isLoading) {
@@ -24,23 +27,21 @@ export default function ProtectedRoute({ children, requiredRole, redirectTo = "/
         return
       }
 
-      if (requiredRole && user && !canAccessRoute(user.role, `/${requiredRole}`)) {
-        // Redirect to appropriate dashboard based on user role
-        switch (user.role) {
-          case "admin":
+      if (requiredRole && user?.roles) {
+        const roles = user.roles as string[]
+        const hasRequiredRole = requiredRole === "public" || roles.includes(requiredRole.toUpperCase())
+        
+        if (!hasRequiredRole) {
+          // Redirect to appropriate dashboard based on user role
+          if (roles.includes("ADMIN")) {
             router.push("/admin")
-            break
-          case "mentor":
+          } else if (roles.includes("ADVISER")) {
             router.push("/mentor")
-            break
-          case "student":
+          } else if (roles.includes("STUDENT")) {
             router.push("/student")
-            break
-          case "public":
+          } else {
             router.push("/profile")
-            break
-          default:
-            router.push("/login")
+          }
         }
       }
     }
@@ -61,8 +62,13 @@ export default function ProtectedRoute({ children, requiredRole, redirectTo = "/
     return null
   }
 
-  if (requiredRole && user && !canAccessRoute(user.role, `/${requiredRole}`)) {
-    return null
+  if (requiredRole && user?.roles) {
+    const roles = user.roles as string[]
+    const hasRequiredRole = requiredRole === "public" || roles.includes(requiredRole.toUpperCase())
+    
+    if (!hasRequiredRole) {
+      return null
+    }
   }
 
   return <>{children}</>

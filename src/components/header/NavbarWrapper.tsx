@@ -1,7 +1,6 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
-import { useAuth } from '@/components/contexts/auth-context';
 import NavbarGuest from './NavbarGuest';
 import NavbarUser from './NavbarUser';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -30,8 +29,7 @@ function NavbarSkeleton() {
 
 export default function NavbarWrapper() {
   const pathname = usePathname();
-  const { isAuthenticated, isLoading } = useAuth();
-  const {data: session, status} = useSession(); 
+  const { data: session, status } = useSession(); 
   const hiddenPaths = ['/login', '/register', '/dashboard', '/student', '/mentor'];
   const shouldHideNavbar = hiddenPaths.some(
       (path) => pathname === path || pathname.startsWith(`${path}/`)
@@ -40,9 +38,9 @@ export default function NavbarWrapper() {
   if (shouldHideNavbar) return null;
 
   // Show skeleton while loading authentication state
-  if (isLoading) {
+  if (status === "loading") {
     return <NavbarSkeleton />;
   }
 
-  return isAuthenticated ? <NavbarUser /> : <NavbarGuest />;
+  return session ? <NavbarUser /> : <NavbarGuest />;
 }

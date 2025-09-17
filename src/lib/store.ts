@@ -1,13 +1,19 @@
 import { configureStore } from "@reduxjs/toolkit";
 import counterReducer from "@/feature/counter/counterSlice";
 import { apiSlide } from "@/feature/apiSlice/apiSlice";
-import { authApi } from "@/feature/apiSlice/authApi";
+import { adviserDetailApi } from "@/feature/apiSlice/adviserDetailApiSlice";
+import adviserDetailReducer from "@/feature/adviserSlice/adviserDetailSlice";
+import { categoryApi } from "@/feature/apiSlice/categoryApiSlice";
+import categoryReducer from "@/feature/categorySlice";
 
 export const store = configureStore({
   reducer: {
     counter: counterReducer,
+    adviserDetail: adviserDetailReducer,
+    category: categoryReducer,
     [apiSlide.reducerPath]: apiSlide.reducer,
-    [authApi.reducerPath]: authApi.reducer,
+    [adviserDetailApi.reducerPath]: adviserDetailApi.reducer,
+    [categoryApi.reducerPath]: categoryApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -15,7 +21,7 @@ export const store = configureStore({
         // Ignore these action types
         ignoredActions: ['persist/PERSIST', 'persist/REHYDRATE'],
       },
-    }).concat(apiSlide.middleware, authApi.middleware),
+    }).concat(apiSlide.middleware, adviserDetailApi.middleware, categoryApi.middleware),
   devTools: process.env.NODE_ENV !== "production"
 });
 

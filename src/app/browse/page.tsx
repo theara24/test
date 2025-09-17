@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import { useTranslation } from "next-i18next";
 import HorizontalCard from "@/components/card/HorizontalCard";
-import { useGetPublishedPapersQuery } from "@/feature/apiSlice/paperApi";
+import { useGetPapersWithPaginationQuery } from "@/feature/apiSlice/paperApi";
 import { Paper } from "@/types/paperType";
 
 // Translated categories and popular searches will be fetched from translation files
@@ -21,9 +21,9 @@ export default function BrowsePage() {
     error: papersError,
     isLoading: papersLoading,
     isSuccess: papersSuccess,
-  } = useGetPublishedPapersQuery({
-    page: currentPage,
-    size: pageSize,
+  } = useGetPapersWithPaginationQuery({
+    page: currentPage.toString(),
+    size: pageSize.toString(),
   });
 
   // Transform API data to match UI expectations

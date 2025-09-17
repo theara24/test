@@ -22,13 +22,42 @@ export interface User {
   isAdvisor: boolean;
 }
 
-// Type for Student (same as User but with isStudent: true)
-export type Student = User & {
+// Student profile interface
+export interface Student {
+  uuid: string;
+  studentCardUrl: string;
+  university: string;
+  major: string;
+  yearsOfStudy: number | null;
+  isStudent: boolean;
+  userUuid: string;
+}
+
+// Adviser profile interface
+export interface Adviser {
+  uuid: string;
+  advisorCardUrl: string;
+  university: string;
+  department: string;
+  position: string;
+  isAdvisor: boolean;
+  userUuid: string;
+}
+
+// User profile response from /auth/user/profile
+export interface UserProfileResponse {
+  user: User;
+  student: Student | null;
+  adviser: Adviser | null;
+}
+
+// Type for Student User (same as User but with isStudent: true)
+export type StudentUser = User & {
   isStudent: true;
 };
 
-// Type for Mentor/Advisor (same as User but with isAdvisor: true)
-export type Mentor = User & {
+// Type for Mentor/Advisor User (same as User but with isAdvisor: true)
+export type MentorUser = User & {
   isAdvisor: true;
 };
 
@@ -46,14 +75,14 @@ export interface UsersResponse {
 }
 
 export interface StudentsResponse {
-  students: Student[];
+  students: StudentUser[];
   totalStudents?: number;
   currentPage?: number;
   totalPages?: number;
 }
 
 export interface MentorsResponse {
-  mentors: Mentor[];
+  mentors: MentorUser[];
   totalMentors?: number;
   currentPage?: number;
   totalPages?: number;
@@ -75,15 +104,39 @@ export interface AuthState {
 }
 
 export interface LoginCredentials {
-  email: string;
+  username: string;
   password: string;
 }
 
 export interface RegisterData {
+  username: string;
   email: string;
+  firstname: string;
+  lastname: string;
   password: string;
+  confirmedPassword: string;
+}
+
+// Token response from Keycloak
+export interface TokenResponse {
+  access_token: string;
+  refresh_token: string;
+  token_type: string;
+  expires_in: number;
+}
+
+// Current user response from backend
+export interface CurrentUser {
+  slug: string;
+  uuid: string;
+  userName: string;
+  email: string;
+  fullName: string;
   firstName: string;
   lastName: string;
-  userName: string;
-  fullName: string;
+  imageUrl: string | null;
+  isUser: boolean;
+  isAdmin: boolean;
+  isStudent: boolean;
+  isAdvisor: boolean;
 }

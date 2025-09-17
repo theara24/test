@@ -14,6 +14,110 @@ export interface Paper {
   publishedAt: string | null;
 }
 
+// Backend DTO types
+export interface PaperRequest {
+  title: string;
+  abstractText: string;
+  fileUrl: string;
+  thumbnailUrl: string;
+  categoryNames: string[];
+}
+
+export interface AdminPaperRequest {
+  title: string;
+  abstractText: string;
+  fileUrl?: string;
+  thumbnailUrl?: string;
+  category: string[];
+}
+
+export interface PaperResponse {
+  uuid: string;
+  title: string;
+  abstractText: string;
+  fileUrl: string;
+  thumbnailUrl: string | null;
+  authorUuid: string;
+  categoryNames: string[];
+  status: string;
+  isApproved: boolean;
+  submittedAt: string;
+  createdAt: string;
+  isPublished: boolean;
+  publishedAt: string | null;
+}
+
+// API Query Parameters
+export interface PaginationParams {
+  page?: number;
+  size?: number;
+  sortBy?: string;
+  direction?: 'asc' | 'desc';
+}
+
+// API Response wrappers
+export interface ApiResponse<T> {
+  message: string;
+  data?: T;
+}
+
+export interface PaperListResponse {
+  papers: PapersData;
+  message: string;
+}
+
+// Backend DTO types
+export interface PaperRequest {
+  title: string;
+  abstractText: string;
+  fileUrl: string;
+  thumbnailUrl: string;
+  categoryNames: string[];
+}
+
+export interface AdminPaperRequest {
+  title: string;
+  abstractText: string;
+  fileUrl?: string;
+  thumbnailUrl?: string;
+  category: string[];
+}
+
+export interface PaperResponse {
+  uuid: string;
+  title: string;
+  abstractText: string;
+  fileUrl: string;
+  thumbnailUrl: string | null;
+  authorUuid: string;
+  categoryNames: string[];
+  status: string;
+  isApproved: boolean;
+  submittedAt: string;
+  createdAt: string;
+  isPublished: boolean;
+  publishedAt: string | null;
+}
+
+// API Query Parameters
+export interface PaginationParams {
+  page?: number;
+  size?: number;
+  sortBy?: string;
+  direction?: 'asc' | 'desc';
+}
+
+// API Response wrappers
+export interface ApiResponse<T> {
+  message: string;
+  data?: T;
+}
+
+export interface PaperListResponse {
+  papers: PapersData;
+  message: string;
+}
+
 export interface ResearchPaper {
   id: string;
   title: string;

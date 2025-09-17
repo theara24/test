@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -31,7 +31,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
 } from 'lucide-react';
-import { useAuth } from '@/components/contexts/auth-context';
+import { signOut } from 'next-auth/react';
 import { NotificationSystem } from '@/components/ui/notification-system';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { LanguageSwitcher } from '@/components/ui/language-switcher';
@@ -84,15 +84,13 @@ export function Sidebar({ userRole, userName, userAvatar }: SidebarProps) {
   const { isOpen, toggleSidebar } = useSidebar();
   const pathname = usePathname();
   const navigation = roleNavigation[userRole] || [];
-  const { signOut } = useAuth();
-  const router = useRouter();
+  // Using NextAuth signOut function
 
   const handleLogout = async () => {
     try {
-      await signOut();
-      router.push('/');
+      await signOut({ callbackUrl: '/' });
     } catch (error) {
-      console.error('Logout error:', error);
+      console.error('Logout failed:', error);
     }
   };
 

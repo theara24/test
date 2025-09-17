@@ -1,10 +1,10 @@
 'use client';
 
-import { useGetPublishedPapersQuery } from '@/feature/apiSlice/paperApi';
+import { useGetPapersWithPaginationQuery } from '@/feature/apiSlice/paperApi';
 import { useEffect, useState } from 'react';
 
 export default function ApiTest() {
-  const { data, isLoading, error, isError, isSuccess } = useGetPublishedPapersQuery({ page: 0, size: 5 });
+  const { data, isLoading, error, isError, isSuccess } = useGetPapersWithPaginationQuery({ page: '0', size: '5' });
   const [browserTest, setBrowserTest] = useState<any>(null);
   const [browserError, setBrowserError] = useState<string | null>(null);
 

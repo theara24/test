@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, use } from 'react';
-import { useGetPaperByIdQuery, useGetUserByIdQuery, useGetPublishedPapersQuery } from '@/feature/apiSlice/paperApi';
+import { useGetPaperByIdQuery, useGetUserByIdQuery, useGetPapersQuery } from '@/feature/apiSlice/paperApi';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -191,13 +191,14 @@ export default function PaperDetailPage({
   }, []);
   
   // Fetch paper data using RTK Query - all hooks must be before conditionals
-  const { data: paper, isLoading: paperLoading, error: paperError } = useGetPaperByIdQuery(id);
+  const { data: paperData, isLoading: paperLoading, error: paperError } = useGetPaperByIdQuery(id);
+  const paper = paperData?.paper; // Extract the actual paper object from the response
   const { data: author, isLoading: authorLoading } = useGetUserByIdQuery(paper?.authorUuid || '', {
     skip: !paper?.authorUuid,
   });
   
   // Fetch related papers (similar papers)
-  const { data: relatedPapersData } = useGetPublishedPapersQuery({ page: 0, size: 3 });
+  const { data: relatedPapersData } = useGetPapersQuery();
   const relatedPapers = relatedPapersData?.papers?.content?.filter(p => p.uuid !== id)?.slice(0, 3) || [];
   
   // useEffect must also be before conditionals
@@ -208,7 +209,7 @@ export default function PaperDetailPage({
   // Loading and error states - now after all hooks
   if (paperLoading) return <Loading />;
   
-  if (paperError || !paper) {
+  if (paperError || !paperData || !paper) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] space-y-4">
         <p className="text-red-500 text-center text-lg">Failed to load paper</p>

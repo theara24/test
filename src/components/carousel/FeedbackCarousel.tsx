@@ -173,8 +173,9 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
             <div
               key={feedback.id}
               className={`flex-shrink-0 px-2 sm:px-4 w-full sm:w-1/2 lg:w-1/2`}
+              suppressHydrationWarning
             >
-              <div className="flex justify-center">
+              <div className="flex justify-center" suppressHydrationWarning>
                 <FeedbackCard feedback={feedback} />
               </div>
             </div>
@@ -184,7 +185,7 @@ const FeedbackCardCarousel: React.FC<FeedbackCardCarouselProps> = ({
 
       {/* Indicators */}
       {showIndicators && feedbacks.length > cardsPerView && (
-        <div className="flex justify-center mt-4 sm:mt-6 space-x-2">
+        <div className="flex justify-center mt-4 sm:mt-6 space-x-2" suppressHydrationWarning>
           {Array.from({
             length: Math.ceil(feedbacks.length / cardsPerView),
           }).map((_, index) => (

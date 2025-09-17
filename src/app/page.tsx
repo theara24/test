@@ -10,10 +10,9 @@ import AdventureSection from "@/components/ctaBanner/CtaBanner";
 import WorksCardGrid from "@/components/cardGrid/WorksCardGrid";
 import DiscussionForumSection from "@/components/ctaBanner/DiscussionForumSection";
 import FeedbackCardCarousel from "@/components/carousel/FeedbackCarousel";
-import { useTranslation } from "next-i18next";
+// import { useTranslation } from "next-i18next";
 import { useEffect } from "react";
-import { useGetPublishedPapersQuery, useGetUserByIdQuery } from "@/feature/apiSlice/paperApi";
-import ApiTest from "@/components/test/ApiTest";
+import { useGetPapersQuery, useGetUserByIdQuery } from "@/feature/apiSlice/paperApi";
 
 // Sample research paper data
 const researchPapers = [
@@ -157,7 +156,7 @@ const getYear = (paper: { publishedAt?: string | null; createdAt?: string | null
 };
 
 export default function Home() {
-  const { t } = useTranslation("common");
+  // const { t } = useTranslation("common");
 
   const handleViewPaper = (paperId: number) => {
     window.location.href = `/papers/${paperId}`;
@@ -168,7 +167,7 @@ export default function Home() {
     console.log("Toggle bookmark:", paperId);
 
   // Fetch papers using RTK Query
-  const { data: papersData, isLoading, error } = useGetPublishedPapersQuery({ page: 0, size: 6 });
+  const { data: papersData, isLoading, error } = useGetPapersQuery();
 
   const papers = papersData?.papers?.content ?? [];
   console.log("Fetched papers:", papers);
@@ -235,8 +234,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* API Test - Remove this after testing */}
-      <ApiTest />
       
       {/* Hero Section */}
       <HeroSection />
@@ -246,7 +243,7 @@ export default function Home() {
       {/* Card Section */}
       <section className="w-full max-w-[1400px] mx-auto px-2 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 lg:py-12">
         <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center text-[var(--color-foreground)] mb-2 sm:mb-4 md:mb-6 lg:mb-8">
-          {t("newDocuments")}
+          New Documents
         </h2>
         <div className="mb-2 sm:mb-4 md:mb-6">
           <ButtonScrollHorizontal />
@@ -286,7 +283,7 @@ export default function Home() {
       {/* Most Popular Documents */}
       <section className="w-full px-2 sm:px-4 md:px-6 py-6 sm:py-8 md:py-12 bg-background">
         <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-section-headings text-center mb-6 sm:mb-8 md:mb-10">
-          {t("popularDocuments")}
+          Popular Documents
         </h2>
         <HorizontalCardCarousel
           papers={researchPapers}
@@ -312,10 +309,10 @@ export default function Home() {
           {/* Text Content */}
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 px-2 sm:px-4 md:px-6 text-center sm:text-left sm:pl-10 z-10">
             <h1 className="text-lg sm:text-xl md:text-2xl lg:text-5xl font-bold text-white mb-1 sm:mb-2 md:mb-4">
-              {t("banner.title")}
+              Discover Academic Excellence
             </h1>
             <p className="text-sm sm:text-base md:text-lg text-gray-200">
-              {t("banner.subtitle")}
+              Access thousands of research papers and connect with academic mentors
             </p>
           </div>
         </div>

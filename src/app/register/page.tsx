@@ -1,82 +1,84 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { BookOpen, Eye, EyeOff } from "lucide-react"
-import { useAuth } from "@/components/contexts/auth-context"
-import type { UserRole } from "@/lib/auth"
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { BookOpen, Eye, EyeOff } from "lucide-react";
+import {
+  RegisterRequest,
+  useRegisterUserMutation,
+} from "@/feature/auth/registerApi";
 
 export default function RegisterPage() {
   const [formData, setFormData] = useState({
+    username: "",
     email: "",
+    firstName: "",
+    lastName: "",
     password: "",
     confirmPassword: "",
-    name: "",
-    role: "" as UserRole | "",
-    title: "",
-    department: "",
-    university: "",
-  })
-  const [showPassword, setShowPassword] = useState(false)
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  const [error, setError] = useState("")
-  const [isLoading, setIsLoading] = useState(false)
+  });
 
-  const { signUp } = useAuth()
-  const router = useRouter()
+  const data: RegisterRequest = {
+    username: formData.username,
+    email: formData.email,
+    firstname: formData.firstName,
+    lastname: formData.lastName,
+    password: formData.password,
+    confirmedPassword: formData.confirmPassword,
+  };
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+  const [registerUser] = useRegisterUserMutation();
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError("")
+    e.preventDefault();
+    setError("");
 
     // Validation
     if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match")
-      return
+      setError("Passwords do not match");
+      return;
     }
 
     if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters")
-      return
+      setError("Password must be at least 6 characters");
+      return;
     }
 
-    if (!formData.role) {
-      setError("Please select a role")
-      return
-    }
-
-    setIsLoading(true)
+    setIsLoading(true);
 
     try {
-      await signUp({
-        email: formData.email,
-        password: formData.password,
-        name: formData.name,
-        role: formData.role as UserRole,
-        title: formData.title || undefined,
-        department: formData.department || undefined,
-        university: formData.university || undefined,
-      })
-      router.push("/dashboard")
+      await registerUser(data).unwrap();
+      router.push("/dashboard");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An error occurred")
+      setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
   const updateFormData = (field: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }))
-  }
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
@@ -98,7 +100,9 @@ export default function RegisterPage() {
         <Card>
           <CardHeader>
             <CardTitle>Sign Up</CardTitle>
-            <CardDescription>Create a new account to get started</CardDescription>
+            <CardDescription>
+              Create a new account to get started
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -109,13 +113,13 @@ export default function RegisterPage() {
               )}
 
               <div className="space-y-2">
-                <Label htmlFor="name">Full Name</Label>
+                <Label htmlFor="email">User Name</Label>
                 <Input
-                  id="name"
+                  id="username"
                   type="text"
-                  value={formData.name}
-                  onChange={(e) => updateFormData("name", e.target.value)}
-                  placeholder="Enter your full name"
+                  value={formData.username}
+                  onChange={(e) => updateFormData("username", e.target.value)}
+                  placeholder="Enter your username"
                   required
                 />
               </div>
@@ -133,68 +137,27 @@ export default function RegisterPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="role">Role</Label>
-                <Select value={formData.role} onValueChange={(value) => updateFormData("role", value)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select your role" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="student">Student</SelectItem>
-                    <SelectItem value="mentor">Mentor</SelectItem>
-                    <SelectItem value="public">Public User</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Label htmlFor="name">First Name</Label>
+                <Input
+                  id="firstName"
+                  type="text"
+                  value={formData.firstName}
+                  onChange={(e) => updateFormData("firstName", e.target.value)}
+                  placeholder="Enter your firstName"
+                  required
+                />
               </div>
-
-              {(formData.role === "student" || formData.role === "mentor") && (
-                <>
-                  <div className="space-y-2">
-                    <Label htmlFor="title">Title/Position</Label>
-                    <Input
-                      id="title"
-                      type="text"
-                      value={formData.title}
-                      onChange={(e) => updateFormData("title", e.target.value)}
-                      placeholder={formData.role === "student" ? "e.g., Graduate Student" : "e.g., Professor, Dr."}
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="department">Department</Label>
-                    <Input
-                      id="department"
-                      type="text"
-                      value={formData.department}
-                      onChange={(e) => updateFormData("department", e.target.value)}
-                      placeholder="e.g., Computer Science"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="university">University/Institution</Label>
-                    <Input
-                      id="university"
-                      type="text"
-                      value={formData.university}
-                      onChange={(e) => updateFormData("university", e.target.value)}
-                      placeholder="e.g., Tech University"
-                    />
-                  </div>
-                </>
-              )}
-
-              {formData.role === "public" && (
-                <div className="space-y-2">
-                  <Label htmlFor="title">Title (Optional)</Label>
-                  <Input
-                    id="title"
-                    type="text"
-                    value={formData.title}
-                    onChange={(e) => updateFormData("title", e.target.value)}
-                    placeholder="e.g., Independent Researcher"
-                  />
-                </div>
-              )}
+              <div className="space-y-2">
+                <Label htmlFor="name">Last Name</Label>
+                <Input
+                  id="lastName"
+                  type="text"
+                  value={formData.lastName}
+                  onChange={(e) => updateFormData("lastName", e.target.value)}
+                  placeholder="Enter your lastName"
+                  required
+                />
+              </div>
 
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>

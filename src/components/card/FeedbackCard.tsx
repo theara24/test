@@ -54,12 +54,13 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({
         flexDirection: 'column',
         gap: '20px',
       }}
+      suppressHydrationWarning
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between" suppressHydrationWarning>
         {/* Profile section */}
-        <div className="flex items-center">
+        <div className="flex items-center" suppressHydrationWarning>
           {feedback.userImage ? (
-            <div className="relative h-16 w-16 rounded-full overflow-hidden mr-4">
+            <div className="relative h-16 w-16 rounded-full overflow-hidden mr-4" suppressHydrationWarning>
               <Image
                 src={feedback.userImage}
                 alt={feedback.userName}
@@ -68,13 +69,13 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({
               />
             </div>
           ) : (
-            <div className="h-12 w-12 rounded-full bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mr-4">
+            <div className="h-12 w-12 rounded-full bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mr-4" suppressHydrationWarning>
               <span className="text-secondary dark:text-accent font-medium">
                 {feedback.userName.charAt(0)}
               </span>
             </div>
           )}
-          <div>
+          <div suppressHydrationWarning>
             <p className="text-subheadings text-[var(--color-foreground)]">
               {feedback.userName}
             </p>
@@ -103,8 +104,12 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({
 
       {/* Rating and date row */}
       {(feedback.rating !== undefined || feedback.date) && (
-        <div className="flex justify-between items-center">
-          {feedback.rating !== undefined && renderRating(feedback.rating)}
+        <div className="flex justify-between items-center" suppressHydrationWarning>
+          {feedback.rating !== undefined && (
+            <div className="flex items-center mt-1" suppressHydrationWarning>
+              {renderRating(feedback.rating)}
+            </div>
+          )}
           {feedback.date && (
             <span className="text-small-text text-gray-500 dark:text-gray-400">
               {feedback.date}

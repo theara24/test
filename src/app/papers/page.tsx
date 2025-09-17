@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useGetPublishedPapersQuery } from '@/feature/apiSlice/paperApi';
+import { useGetPapersWithPaginationQuery } from '@/feature/apiSlice/paperApi';
 import { Paper } from '@/types/paperType';
 import PaperCard from '@/components/card/PaperCard';
 import Loading from '@/app/Loading';
@@ -11,9 +11,9 @@ export default function PapersListPage() {
   const [currentPage, setCurrentPage] = useState(0);
   const pageSize = 12;
 
-  const { data, isLoading, error, refetch, isSuccess, isError } = useGetPublishedPapersQuery({ 
-    page: currentPage, 
-    size: pageSize 
+  const { data, isLoading, error, refetch, isSuccess, isError } = useGetPapersWithPaginationQuery({ 
+    page: currentPage.toString(), 
+    size: pageSize.toString() 
   });
 
   // Enhanced debugging

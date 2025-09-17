@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { Moon, Sun, Bell, Heart, User, Settings, LogOut, ChevronDown } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+// import { useTranslation } from 'react-i18next';
 import Image from 'next/image';
-import { useAuth } from '@/components/contexts/auth-context';
+import { useSession, signOut } from 'next-auth/react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,8 +22,9 @@ import { Badge } from '@/components/ui/badge';
 export default function NavbarUser() {
   const pathname = usePathname();
   const router = useRouter();
-  const { t, i18n } = useTranslation('common');
-  const { user, signOut } = useAuth();
+  // const { t, i18n } = useTranslation('common');
+  const { data: session } = useSession();
+  const user = session?.user;
 
   const [mounted, setMounted] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -40,8 +41,8 @@ export default function NavbarUser() {
     setIsDarkMode(initialDarkMode);
     document.documentElement.classList.toggle('dark', initialDarkMode);
 
-    if (i18n?.language) setCurrentLang(i18n.language as 'en' | 'kh');
-  }, [i18n]);
+    // if (i18n?.language) setCurrentLang(i18n.language as 'en' | 'kh');
+  }, []);
 
   const toggleDarkMode = () => {
     const newMode = !isDarkMode;
@@ -51,17 +52,9 @@ export default function NavbarUser() {
   };
 
   const toggleLanguage = async () => {
-    if (!mounted || !i18n?.changeLanguage) return;
+    if (!mounted) return;
     const newLang = currentLang === 'en' ? 'kh' : 'en';
-    try {
-      await i18n.changeLanguage(newLang);
-      setCurrentLang(newLang);
-      // Force re-render after language change
-      setMounted(false);
-      setTimeout(() => setMounted(true), 0);
-    } catch (err) {
-      console.error('Failed to change language', err);
-    }
+    setCurrentLang(newLang);
   };
 
   const getInitials = (name: string | undefined) => {
@@ -75,33 +68,37 @@ export default function NavbarUser() {
   };
 
   const getRoleBadge = () => {
-    if (!user) return null;
+    if (!user) return <Badge variant="default" className="text-xs">User</Badge>;
     if (user.isAdmin) return <Badge variant="destructive" className="text-xs">Admin</Badge>;
     if (user.isAdvisor) return <Badge variant="secondary" className="text-xs">Mentor</Badge>;
     if (user.isStudent) return <Badge variant="outline" className="text-xs">Student</Badge>;
     return <Badge variant="default" className="text-xs">User</Badge>;
   };
 
-  const handleLogout = () => {
-    signOut();
-    router.push('/');
+  const handleLogout = async () => {
+    try {
+      console.log('Logout initiated...');
+      await signOut({ 
+        callbackUrl: '/',
+        redirect: true 
+      });
+      console.log('Logout completed');
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
   };
 
   const handleProfileClick = () => {
-    if (user) {
-      router.push(`/users/${user.uuid}`);
-    } else {
-      router.push('/profile');
-    }
+    router.push('/profile');
   };
 
   if (!mounted) return null;
 
   const navLinks = [
-    { path: '/', name: t('home') },
-    { path: '/browse', name: t('browse') },
-    { path: '/about', name: t('about') },
-    { path: '/contact', name: t('contact') },
+    { path: '/', name: 'Home' },
+    { path: '/browse', name: 'Browse' },
+    { path: '/about', name: 'About' },
+    { path: '/contact', name: 'Contact' },
   ];
 
   return (
@@ -183,15 +180,15 @@ export default function NavbarUser() {
                     <Avatar className="h-8 w-8">
                       <AvatarImage
                         src={user?.imageUrl || '/avatar.png'}
-                        alt={user?.fullName || 'User'}
+                        alt={user?.fullName || user?.username || 'User'}
                       />
                       <AvatarFallback className="bg-primary text-primary-foreground">
-                        {user ? getInitials(user.fullName) : 'U'}
+                        {user ? getInitials(user.fullName || user.username || '') : 'U'}
                       </AvatarFallback>
                     </Avatar>
                     <div className="hidden md:flex flex-col items-start">
                       <span className="text-sm font-medium truncate max-w-24">
-                        {user?.fullName || 'User'}
+                        {user?.fullName || user?.username || 'User'}
                       </span>
                       {getRoleBadge()}
                     </div>
@@ -203,7 +200,7 @@ export default function NavbarUser() {
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
                     <p className="text-sm font-medium leading-none">
-                      {user?.fullName || 'User'}
+                      {user?.fullName || user?.username || 'User'}
                     </p>
                     <p className="text-xs leading-none text-muted-foreground">
                       {user?.email || 'user@example.com'}
@@ -310,16 +307,16 @@ export default function NavbarUser() {
                     <div className="flex items-center space-x-2">
                       <Avatar className="h-8 w-8">
                         <AvatarImage
-                          src={user?.imageUrl || '/avatar.png'}
-                          alt={user?.fullName || 'User'}
+                          src="/avatar.png"
+                          alt={user?.username || 'User'}
                         />
                         <AvatarFallback className="bg-primary text-primary-foreground">
-                          {user ? getInitials(user.fullName) : 'U'}
+                          {user ? getInitials(user.fullName || user.username || '') : 'U'}
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex flex-col">
                         <span className="text-xs font-medium">
-                          {user?.fullName || 'User'}
+                          {user?.fullName || user?.username || 'User'}
                         </span>
                         {getRoleBadge()}
                       </div>

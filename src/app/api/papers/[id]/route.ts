@@ -29,7 +29,8 @@ export async function GET(
     }
 
     const data = await response.json();
-    console.log('✅ Successfully fetched paper:', data.title);
+    console.log('✅ Successfully fetched paper:', data.paper?.title || 'No title found');
+    console.log('📋 Full API response:', JSON.stringify(data, null, 2));
     
     return NextResponse.json(data, {
       headers: {

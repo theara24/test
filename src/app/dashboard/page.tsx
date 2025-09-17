@@ -2,10 +2,13 @@
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { useAuth } from "@/components/contexts/auth-context"
+import { useSession } from "next-auth/react"
 
 export default function DashboardPage() {
-  const { user, isLoading, isAuthenticated } = useAuth()
+  const { data: session, status } = useSession()
+  const user = session?.user
+  const isLoading = status === 'loading'
+  const isAuthenticated = status === 'authenticated'
   const router = useRouter()
 
   useEffect(() => {
@@ -15,22 +18,20 @@ export default function DashboardPage() {
         return
       }
 
-      // Redirect to role-specific dashboard
-      switch (user?.role) {
-        case "admin":
+      // Redirect to role-specific dashboard based on roles array
+      if (user?.roles) {
+        const roles = user.roles as string[]
+        if (roles.includes("ADMIN")) {
           router.push("/admin")
-          break
-        case "mentor":
+        } else if (roles.includes("ADVISER")) {
           router.push("/mentor")
-          break
-        case "student":
+        } else if (roles.includes("STUDENT")) {
           router.push("/student")
-          break
-        case "public":
+        } else {
           router.push("/profile")
-          break
-        default:
-          router.push("/login")
+        }
+      } else {
+        router.push("/login")
       }
     }
   }, [user, isLoading, isAuthenticated, router])

@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useAuth } from '@/components/contexts/auth-context';
+import { useSession } from 'next-auth/react';
 import { Sidebar } from './sidebar';
 import {
   SidebarProvider,
@@ -21,7 +21,9 @@ function DashboardLayoutContent({
   userName,
   userAvatar,
 }: DashboardLayoutProps) {
-  const { user, isLoading } = useAuth();
+  const { data: session, status } = useSession();
+  const user = session?.user;
+  const isLoading = status === 'loading';
   const { isOpen } = useSidebar();
 
   if (isLoading) {
@@ -43,7 +45,7 @@ function DashboardLayoutContent({
     <div className="min-h-screen bg-background">
       <Sidebar
         userRole={userRole}
-        userName={userName || user.name || 'User'}
+        userName={userName || user?.username || 'User'}
         userAvatar={userAvatar || '/placeholder.svg'} // Remove user.avatar reference
       />
 

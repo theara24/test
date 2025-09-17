@@ -24,6 +24,113 @@ export interface UserProfile {
 // Alias for consistency with API endpoints
 export type User = UserProfile;
 
+// Backend DTO types to match Java backend
+export interface UserCreateDto {
+  username: string;
+  email: string;
+  firstname: string;
+  lastname: string;
+  password: string;
+  confirmedPassword: string;
+}
+
+export interface UserResponse {
+  slug: string;
+  uuid: string;
+  userName: string;
+  gender?: string;
+  email: string;
+  fullName: string;
+  firstName: string;
+  lastName: string;
+  imageUrl?: string;
+  status?: boolean;
+  createDate: string;
+  updateDate: string;
+  bio?: string;
+  address?: string;
+  contactNumber?: string;
+  telegramId?: string;
+  isUser: boolean;
+  isAdmin: boolean;
+  isStudent: boolean;
+  isAdvisor: boolean;
+}
+
+export interface UpdateUserDto {
+  userName?: string;
+  gender?: string;
+  email?: string;
+  fullName?: string;
+  firstName?: string;
+  lastName?: string;
+  status?: boolean;
+  bio?: string;
+  address?: string;
+  contactNumber?: string;
+  telegramId?: string;
+}
+
+export interface UpdateUserImageDto {
+  imageUrl: string;
+}
+
+export interface AuthResponse {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export interface LoginDto {
+  username: string;
+  password: string;
+}
+
+export interface TokenResponseRecord {
+  accessToken: string;
+  refreshToken: string | null;
+  idToken: string;
+  claims: Record<string, any>;
+}
+
+export interface CurrentUser {
+  id: string;
+}
+
+export interface StudentResponse {
+  uuid: string;
+  studentCardUrl?: string;
+  university?: string;
+  major?: string;
+  yearsOfStudy?: number;
+  isStudent: boolean;
+  userUuid: string;
+}
+
+export interface AdviserDetailResponse {
+  experienceYears?: number;
+  linkedinUrl?: string;
+  publication?: string;
+  status?: string;
+  socialLinks?: string;
+  userUuid: string;
+}
+
+export interface UserProfileResponse {
+  user: UserResponse;
+  student?: StudentResponse;
+  adviser?: AdviserDetailResponse;
+}
+
+export interface AuthTokenResponse {
+  status: string;
+  no: number;
+  message: string;
+  access_token?: string;
+  refresh_token?: string;
+  claims?: Record<string, any>;
+  accessTokenExpires?: number;
+}
+
 // Response type wrappers
 export interface GetUsersResponse {
   users: User[];

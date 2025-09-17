@@ -1,9 +1,15 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { Mail, Phone } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export default function StickyBanner() {
   const pathname = usePathname();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
   const hiddenPaths = [
     '/login',
     '/register',
@@ -15,6 +21,11 @@ export default function StickyBanner() {
     (path) => pathname === path || pathname.startsWith(`${path}/`)
   );
   if (shouldHide) return null;
+
+  // Prevent hydration mismatch by only rendering on client
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div className="fixed top-0 left-0 w-full z-50 bg-primary text-foreground py-2 sm:py-3 px-2">

@@ -1,10 +1,10 @@
 'use client';
 
-import { useGetPublishedPapersQuery } from '@/feature/apiSlice/paperApi';
+import { useGetPapersWithPaginationQuery } from '@/feature/apiSlice/paperApi';
 import PaperCard from '@/components/card/PaperCard';
 
 export default function TestPapersPage() {
-  const { data, isLoading, error } = useGetPublishedPapersQuery({ page: 0, size: 10 });
+  const { data, isLoading, error } = useGetPapersWithPaginationQuery({ page: '0', size: '10' });
 
   console.log('🧪 Test Papers Page:', { data, isLoading, error });
 
