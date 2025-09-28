@@ -24,12 +24,9 @@ const nextConfig = {
       // ✅ Add your new domain here
       { protocol: 'https', hostname: 'as1.ftcdn.net' },
       { protocol: 'https', hostname: 's3.docuhub.me' },
+      // Allow example.com over HTTP for external images
+      { protocol: 'http', hostname: 'example.com' },
     ],
-  },
-  webpack: (config) => {
-    config.resolve.alias.canvas = false;
-    config.resolve.alias.encoding = false;
-    return config;
   },
 };
 

@@ -4,17 +4,17 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { Moon, Sun } from 'lucide-react';
-// import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../ui/button';
 import Image from 'next/image';
+import { LanguageSwitcher } from '@/components/ui/language-switcher';
 
 export default function NavbarGuest() {
   const pathname = usePathname();
-  // const { t, i18n } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
 
   const [mounted, setMounted] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
-  const [currentLang, setCurrentLang] = useState<'en' | 'kh'>('en');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -35,23 +35,16 @@ export default function NavbarGuest() {
     localStorage.setItem('darkMode', newMode.toString());
   };
 
-  const toggleLanguage = async () => {
-    if (!mounted) return;
-    const newLang = currentLang === 'en' ? 'kh' : 'en';
-    setCurrentLang(newLang);
-  };
-
-  if (!mounted) return null;
 
   const navLinks = [
-    { path: '/', name: 'Home' },
-    { path: '/browse', name: 'Browse' },
-    { path: '/about', name: 'About' },
-    { path: '/contact', name: 'Contact' },
+    { path: '/', name: t('home', 'Home') },
+    { path: '/browse', name: t('browse', 'Browse') },
+    { path: '/about', name: t('about', 'About Us') },
+    { path: '/contact', name: t('contact', 'Contact') },
   ];
 
   return (
-      <nav className="fixed top-14 left-0 w-full z-40 border-b bg-background/95 backdrop-blur-sm border-border py-2 shadow-md transition-all duration-300">
+      <nav className="fixed top-12 left-0 w-full z-40 border-b bg-background border-border py-2 shadow-md">
         <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
           <Link href="/" className="inline-block">
             <Image
@@ -59,7 +52,7 @@ export default function NavbarGuest() {
                 alt="DocuHub Logo"
                 width={120}
                 height={40}
-                className="transition-all"
+                className="transition-all hover:brightness-110"
                 priority
             />
           </Link>
@@ -70,10 +63,10 @@ export default function NavbarGuest() {
                 <Link
                     key={idx}
                     href={link.path}
-                    className={`transition-all duration-200 ${
-                        pathname === link.path
-                            ? 'text-accent font-semibold border-b-2 border-accent pb-1'
-                            : 'text-foreground hover:text-accent hover:scale-105'
+                    className={`transition ${
+                      pathname === link.path
+                        ? 'text-accent font-semibold'
+                        : 'text-foreground hover:text-accent'
                     }`}
                 >
                   {link.name}
@@ -94,27 +87,13 @@ export default function NavbarGuest() {
               )}
             </button>
 
-            <div
-                className="flex items-center space-x-2 cursor-pointer"
-                onClick={toggleLanguage}
-            >
-              <Image
-                  src={currentLang === 'en' ? '/flag-UK.svg' : '/flag-Cam.svg'}
-                  alt="flag"
-                  width={45}
-                  height={25}
-                  className="rounded-[8px]"
-              />
-              <span className="text-foreground font-medium">
-              {currentLang.toUpperCase()}
-            </span>
-            </div>
+            <LanguageSwitcher />
 
             <Button
                 asChild
                 className="bg-accent text-white hover:bg-accent/90 font-semibold"
             >
-              <Link href="/register">{t('signup')}</Link>
+              <Link href="/register">{t('signup', 'Sign Up')}</Link>
             </Button>
           </div>
 
@@ -131,7 +110,7 @@ export default function NavbarGuest() {
         </div>
 
         {/* Mobile menu */}
-        <div className={`md:hidden border-t border-border bg-background/95 backdrop-blur-sm transition-all duration-300 ease-in-out ${
+        <div className={`md:hidden border-t border-border bg-background transition-all duration-300 ease-in-out ${
           mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'
         }`}>
               <div className="px-4 py-3 flex flex-col gap-3">
@@ -141,8 +120,8 @@ export default function NavbarGuest() {
                         href={link.path}
                         className={`transition ${
                             pathname === link.path
-                                ? 'text-accent font-semibold'
-                                : 'text-foreground hover:text-accent'
+                              ? 'text-accent font-semibold'
+                              : 'text-foreground hover:text-accent'
                         }`}
                         onClick={() => setMobileOpen(false)}
                     >
@@ -160,26 +139,12 @@ export default function NavbarGuest() {
                         <Moon className="h-5 w-5 text-secondary" />
                     )}
                   </button>
-                  <div
-                      className="flex items-center space-x-2 cursor-pointer"
-                      onClick={toggleLanguage}
-                  >
-                    <Image
-                        src={currentLang === 'en' ? '/flag-UK.svg' : '/flag-Cam.svg'}
-                        alt="flag"
-                        width={32}
-                        height={20}
-                        className="rounded-[6px]"
-                    />
-                    <span className="text-foreground font-medium">
-                  {currentLang.toUpperCase()}
-                </span>
-                  </div>
+                  <LanguageSwitcher />
                   <Button
                       asChild
                       className="bg-accent text-white hover:bg-accent/90 font-semibold"
                   >
-                    <Link href="/register">Sign Up</Link>
+                    <Link href="/register">{t('signup', 'Sign Up')}</Link>
                   </Button>
                 </div>
               </div>

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import WorksCard from '@/components/card/WorksCard';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 
 type UserType = 'Public User' | 'Student' | 'Adviser';
 

@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Image from "next/image";
-import { useTranslation } from "next-i18next";
+import { useTranslation } from "react-i18next";
 import HorizontalCard from "@/components/card/HorizontalCard";
 import { useGetPapersWithPaginationQuery } from "@/feature/apiSlice/paperApi";
 import { Paper } from "@/types/paperType";

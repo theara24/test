@@ -10,7 +10,8 @@ import AdventureSection from "@/components/ctaBanner/CtaBanner";
 import WorksCardGrid from "@/components/cardGrid/WorksCardGrid";
 import DiscussionForumSection from "@/components/ctaBanner/DiscussionForumSection";
 import FeedbackCardCarousel from "@/components/carousel/FeedbackCarousel";
-// import { useTranslation } from "next-i18next";
+import LanguageTest from "@/components/test/LanguageTest";
+import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import { useGetPapersQuery, useGetUserByIdQuery } from "@/feature/apiSlice/paperApi";
 
@@ -156,7 +157,7 @@ const getYear = (paper: { publishedAt?: string | null; createdAt?: string | null
 };
 
 export default function Home() {
-  // const { t } = useTranslation("common");
+  const { t } = useTranslation("common");
 
   const handleViewPaper = (paperId: number) => {
     window.location.href = `/papers/${paperId}`;
@@ -237,6 +238,11 @@ export default function Home() {
       
       {/* Hero Section */}
       <HeroSection />
+
+      {/* Language Test - Remove this after testing */}
+      <section className="py-8">
+        <LanguageTest />
+      </section>
 
       <DevelopmentServicesBanner />
 

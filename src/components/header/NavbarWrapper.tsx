@@ -42,5 +42,6 @@ export default function NavbarWrapper() {
     return <NavbarSkeleton />;
   }
 
-  return session ? <NavbarUser /> : <NavbarGuest />;
+  // Use explicit status instead of truthiness of session to avoid edge cases
+  return status === 'authenticated' ? <NavbarUser /> : <NavbarGuest />;
 }

@@ -27,25 +27,9 @@ const nextConfig = {
       // ✅ Add your new domain here
       { protocol: 'https', hostname: 'as1.ftcdn.net' },
       { protocol: 'https', hostname: 's3.docuhub.me' },
+      // Allow example.com over HTTP for external images
+      { protocol: 'http', hostname: 'example.com' },
     ],
-  },
-
-  // Add Turbopack configuration instead of webpack
-  experimental: {
-    turbo: {
-      rules: {
-        '*.svg': {
-          loaders: ['@svgr/webpack'],
-          as: '*.js',
-        },
-      },
-    },
-  },
-  // Keep webpack config as fallback for non-Turbopack builds
-  webpack: (config: { resolve: { alias: Record<string, unknown> } }) => {
-    config.resolve.alias.canvas = false;
-    config.resolve.alias.encoding = false;
-    return config;
   },
 };
 

@@ -1,7 +1,7 @@
 'use client';
 
 import FeatureCard from '@/components/card/FeatureCard';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { FC } from 'react';
 
 const FeatureCardGrid: FC = () => {
