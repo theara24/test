@@ -1,9 +1,11 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import NavbarGuest from './NavbarGuest';
 import NavbarUser from './NavbarUser';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/contexts/AuthContext';
 
 function NavbarSkeleton() {
   return (
@@ -28,8 +30,16 @@ function NavbarSkeleton() {
 }
 
 export default function NavbarWrapper() {
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
-  const { data: session, status } = useSession(); 
+  const { status } = useSession(); 
+  const { isAuthenticated } = useAuth();
+  
+  // Prevent hydration mismatch by rendering nothing until mounted on client
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const hiddenPaths = ['/login', '/register', '/dashboard', '/student', '/mentor'];
   const shouldHideNavbar = hiddenPaths.some(
       (path) => pathname === path || pathname.startsWith(`${path}/`)
@@ -37,11 +47,12 @@ export default function NavbarWrapper() {
 
   if (shouldHideNavbar) return null;
 
-  // Show skeleton while loading authentication state
-  if (status === "loading") {
-    return <NavbarSkeleton />;
-  }
+  // Avoid SSR/CSR differences
+  if (!mounted) return null;
 
-  // Use explicit status instead of truthiness of session to avoid edge cases
-  return status === 'authenticated' ? <NavbarUser /> : <NavbarGuest />;
+  // Show skeleton while NextAuth is resolving
+  if (status === 'loading') return <NavbarSkeleton />;
+
+  const showUser = status === 'authenticated' || isAuthenticated;
+  return showUser ? <NavbarUser /> : <NavbarGuest />;
 }

@@ -10,10 +10,15 @@ import {
 
 export interface User {
   uuid: string;
-  name: string;
+  // Some endpoints may return different name fields; keep them optional
+  name?: string;
+  fullName?: string;
+  userName?: string;
+  firstName?: string;
+  lastName?: string;
   email?: string;
   avatar?: string;
-  // Add other fields as needed
+  imageUrl?: string | null;
 }
 
 export const paperApi = apiSlide.injectEndpoints({

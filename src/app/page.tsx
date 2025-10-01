@@ -212,7 +212,7 @@ export default function Home() {
   useEffect(() => {
     const fetchProtected = async () => {
       try {
-        const res = await fetch("https://api.docuhub.me/api/v1/auth/tokens", {
+        const res = await fetch("/api/auth/tokens", {
           method: "GET",
           credentials: "include",
         });

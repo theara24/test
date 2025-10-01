@@ -2,18 +2,24 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: { id: string } | Promise<{ id: string }> }
 ) {
   try {
-    const { id } = params;
+    const { id } = await context.params;
     const externalApiUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/auth/user/${id}`;
     
-    console.log('🚀 Proxying request for user ID:', id);
+    console.log(' Proxying request for user ID:', id);
+
+    // Try multiple sources for the access token: Authorization header or cookie set by our login route
+    const incomingAuth = request.headers.get('authorization');
+    const cookieToken = request.cookies.get('access_token')?.value;
+    const bearer = incomingAuth || (cookieToken ? `Bearer ${cookieToken}` : undefined);
 
     const response = await fetch(externalApiUrl, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
+        ...(bearer ? { Authorization: bearer } : {}),
       },
       next: { revalidate: 300 }, // Cache for 5 minutes
     });

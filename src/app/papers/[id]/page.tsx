@@ -196,6 +196,12 @@ export default function PaperDetailPage({
   const { data: author, isLoading: authorLoading } = useGetUserByIdQuery(paper?.authorUuid || '', {
     skip: !paper?.authorUuid,
   });
+  // Prefer fullName, then first+last, then userName, then name
+  const authorName = (author?.fullName && author.fullName.trim())
+    || ([author?.firstName, author?.lastName].filter(Boolean).join(' ').trim())
+    || (author?.userName && author.userName.trim())
+    || (author?.name && author.name.trim())
+    || '';
   
   // Fetch related papers (similar papers)
   const { data: relatedPapersData } = useGetPapersQuery();
@@ -458,21 +464,23 @@ export default function PaperDetailPage({
 
               <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-2">
-                  <Avatar className="h-6 w-6">
-                    <AvatarImage
-                      src="/placeholder.svg"
-                      alt={author?.name || 'Author'}
-                    />
-                    <AvatarFallback className="text-xs">
-                      {(author?.name || 'A')
-                        .split(' ')
-                        .map((n) => n[0])
-                        .join('')}
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="hover:text-foreground">
-                    {authorLoading ? 'Loading...' : author?.name || 'Unknown Author'}
-                  </span>
+                  <Link href={paper?.authorUuid ? `/users/${paper.authorUuid}` : '#'} className="flex items-center gap-2">
+                    <Avatar className="h-6 w-6">
+                      <AvatarImage
+                        src="/placeholder.svg"
+                        alt={authorName || 'Author'}
+                      />
+                      <AvatarFallback className="text-xs">
+                        {(authorName || 'A')
+                          .split(' ')
+                          .map((n) => n[0])
+                          .join('')}
+                      </AvatarFallback>
+                    </Avatar>
+                    <span className="hover:text-foreground">
+                      {authorLoading ? 'Loading...' : authorName || 'Unknown Author'}
+                    </span>
+                  </Link>
                 </div>
                 <div className="flex items-center gap-1">
                   <Calendar className="h-4 w-4" />

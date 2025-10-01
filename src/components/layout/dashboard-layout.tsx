@@ -1,7 +1,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
+import type { Session } from 'next-auth';
 import { Sidebar } from './sidebar';
 import {
   SidebarProvider,
@@ -21,10 +23,19 @@ function DashboardLayoutContent({
   userName,
   userAvatar,
 }: DashboardLayoutProps) {
+  const [mounted, setMounted] = useState(false);
   const { data: session, status } = useSession();
-  const user = session?.user;
+  const typedSession = (session as unknown as Session | null);
+  const user = typedSession?.user;
   const isLoading = status === 'loading';
   const { isOpen } = useSidebar();
+
+  // Avoid SSR/CSR mismatch by waiting until client mount
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
 
   if (isLoading) {
     return (
@@ -45,7 +56,7 @@ function DashboardLayoutContent({
     <div className="min-h-screen bg-background">
       <Sidebar
         userRole={userRole}
-        userName={userName || user?.username || 'User'}
+        userName={userName || user?.userName || user?.fullName || 'User'}
         userAvatar={userAvatar || '/placeholder.svg'} // Remove user.avatar reference
       />
 

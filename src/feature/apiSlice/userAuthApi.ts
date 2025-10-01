@@ -13,6 +13,7 @@ import {
 } from '@/types/userAuthType';
 
 export const userAuthApi = apiSlide.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     // Authentication endpoints
     login: builder.mutation<AuthResponse, LoginRequest>({

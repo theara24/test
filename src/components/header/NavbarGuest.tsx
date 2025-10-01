@@ -7,7 +7,6 @@ import { Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../ui/button';
 import Image from 'next/image';
-import { LanguageSwitcher } from '@/components/ui/language-switcher';
 
 export default function NavbarGuest() {
   const pathname = usePathname();
@@ -15,6 +14,7 @@ export default function NavbarGuest() {
 
   const [mounted, setMounted] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
+  const [currentLang, setCurrentLang] = useState<'en' | 'kh'>('en');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -26,7 +26,8 @@ export default function NavbarGuest() {
     setIsDarkMode(initialDarkMode);
     document.documentElement.classList.toggle('dark', initialDarkMode);
 
-  }, []);
+    if (i18n?.language) setCurrentLang(i18n.language as 'en' | 'kh');
+  }, [i18n]);
 
   const toggleDarkMode = () => {
     const newMode = !isDarkMode;
@@ -34,6 +35,19 @@ export default function NavbarGuest() {
     document.documentElement.classList.toggle('dark', newMode);
     localStorage.setItem('darkMode', newMode.toString());
   };
+
+  const toggleLanguage = async () => {
+    if (!mounted || !i18n?.changeLanguage) return;
+    const newLang = currentLang === 'en' ? 'kh' : 'en';
+    try {
+      await i18n.changeLanguage(newLang);
+      setCurrentLang(newLang);
+    } catch (err) {
+      console.error('Failed to change language', err);
+    }
+  };
+
+  if (!mounted) return null;
 
 
   const navLinks = [
@@ -44,7 +58,7 @@ export default function NavbarGuest() {
   ];
 
   return (
-      <nav className="fixed top-12 left-0 w-full z-40 border-b bg-background border-border py-2 shadow-md">
+      <nav className="fixed top-14 left-0 w-full z-40 border-b bg-background border-border py-2 shadow-md">
         <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
           <Link href="/" className="inline-block">
             <Image
@@ -87,7 +101,29 @@ export default function NavbarGuest() {
               )}
             </button>
 
-            <LanguageSwitcher />
+            <div
+                className="flex items-center space-x-2 cursor-pointer"
+                onClick={toggleLanguage}
+            >
+              <Image
+                  src={currentLang === 'en' ? '/flag-UK.svg' : '/flag-Cam.svg'}
+                  alt="flag"
+                  width={35}
+                  height={15}
+                  className="rounded-[8px]"
+              />
+              <span className="text-foreground font-medium">
+              {currentLang.toUpperCase()}
+            </span>
+            </div>
+
+            <Button
+                asChild
+                variant="outline"
+                className="font-semibold"
+            >
+              <Link href="/login?force=true">{t('login', 'Login')}</Link>
+            </Button>
 
             <Button
                 asChild
@@ -127,19 +163,40 @@ export default function NavbarGuest() {
                     >
                       {link.name}
                     </Link>
-                ))}
+                 ))}
                 <div className="flex items-center justify-between">
                   <button
                       onClick={toggleDarkMode}
                       className="p-2 rounded-full hover:bg-muted transition"
                   >
                     {isDarkMode ? (
-                        <Sun className="h-5 w-5 text-secondary" />
+                      <Sun className="h-5 w-5 text-secondary" />
                     ) : (
-                        <Moon className="h-5 w-5 text-secondary" />
+                      <Moon className="h-5 w-5 text-secondary" />
                     )}
                   </button>
-                  <LanguageSwitcher />
+                  <div
+                      className="flex items-center space-x-2 cursor-pointer"
+                      onClick={toggleLanguage}
+                  >
+                    <Image
+                        src={currentLang === 'en' ? '/flag-UK.svg' : '/flag-Cam.svg'}
+                        alt="flag"
+                        width={32}
+                        height={20}
+                        className="rounded-[6px]"
+                    />
+                    <span className="text-foreground font-medium">
+                  {currentLang.toUpperCase()}
+                </span>
+                  </div>
+                  <Button
+                      asChild
+                      variant="outline"
+                      className="font-semibold"
+                  >
+                    <Link href="/login?force=true">{t('login', 'Login')}</Link>
+                  </Button>
                   <Button
                       asChild
                       className="bg-accent text-white hover:bg-accent/90 font-semibold"

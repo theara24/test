@@ -8,6 +8,7 @@ interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  signIn: (email: string, password: string) => Promise<void>;
   login: (token: string, userData?: User) => void;
   logout: () => void;
   updateUser: (userData: User) => void;
@@ -105,6 +106,43 @@ export function AuthProvider({ children }: AuthProviderProps) {
       localStorage.setItem('user', JSON.stringify(userData));
     }
     setIsAuthenticated(true);
+    // Notify other tabs
+    window.dispatchEvent(new StorageEvent('storage', { key: 'access_token', newValue: token }));
+  };
+
+  // Perform credential sign-in against our Next API and then store token/user
+  const signIn = async (email: string, password: string) => {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    if (!res.ok) {
+      let text = '';
+      try { text = await res.text(); } catch {}
+      try {
+        const data = JSON.parse(text);
+        const msg = data?.error || data?.message || text || 'Login failed';
+        throw new Error(msg);
+      } catch {
+        throw new Error(text || 'Login failed');
+      }
+    }
+    const data = await res.json();
+    // Prefer access_token in response; cookies are httpOnly but we also keep a local copy for UI state
+    const token: string | undefined = data?.access_token || data?.token || data?.accessToken;
+    const userData: User | undefined = data?.user;
+    if (!token) {
+      // Fallback: rely on cookie only, but create a marker so context knows we're authenticated
+      localStorage.setItem('access_token', 'cookie');
+      setIsAuthenticated(true);
+      // Try to refetch profile to populate user
+      try { await refetchUser().unwrap(); } catch {}
+      return;
+    }
+    login(token, userData);
+    // Optionally refetch to ensure latest profile
+    try { await refetchUser().unwrap(); } catch {}
   };
 
   const updateUser = (userData: User) => {
@@ -122,6 +160,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     user,
     isAuthenticated,
     isLoading: !mounted,
+    signIn,
     login,
     logout,
     updateUser,

@@ -20,14 +20,14 @@ const ROUTES_WITHOUT_NAVBAR = {
   ],
   // Route prefixes (anything starting with these will exclude navbar)
   prefixes: [
-    '/student/',
+    // '/student/', // allow navbar on student pages
     '/mentor/',
     '/admin/',
     '/profile/'
   ],
   // Base routes (for backward compatibility)
   base: [
-    '/student',
+    // '/student', // allow navbar on student base route
     '/mentor',
     '/admin'
   ]

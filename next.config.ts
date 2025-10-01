@@ -2,6 +2,8 @@
 
 const nextConfig = {
   reactStrictMode: true,
+  // Explicitly set the project root to silence workspace root warnings
+  outputFileTracingRoot: __dirname,
   // Remove i18n for App Router compatibility
   // i18n, // This is not supported in App Router
   images: {
